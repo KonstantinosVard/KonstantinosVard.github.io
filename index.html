@@ -244,7 +244,8 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 .logo-dots i.on{background:hsl(var(--gold-h) 60% 45%);transform:scale(1.3)}
 
 /* ============ Grids ============ */
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:1.4rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+@media (max-width:760px){.grid-2{grid-template-columns:1fr}}
 .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:1.4rem}
 .subhead{
   font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--text);
@@ -576,6 +577,7 @@ footer{margin-top:0}
     aspect-ratio:var(--carousel-frame-ratio,220 / 126);
   }
 }
+
 </style>
 
 </head>
@@ -676,16 +678,39 @@ footer{margin-top:0}
 </article>
 <article class="panel" id="panel-publications-theses" data-section="experience">
 <div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">Experience</div><h2>Publications &amp; Theses</h2><p>Conference talks, manuscripts in preparation, and award-winning theses.</p></div><div class="logos panel-head-carousel" data-logos="publications-theses" aria-label="Experience organization logos"></div></div>
-<div class="card">
-          <h3>Publications &amp; Theses</h3>
-          <div class="org">Research output</div>
-          <ul>
-            <li><strong>Benzoxazole Thioether Photoinitiators Based on Xanthone and Thioxanthone Chromophores for Acrylic Polymerization</strong> — invited talk, <a href="https://polyconf15.gr/" target="_blank" rel="noopener">15th Hellenic Polymer Society International Conference</a>, 12/2025. Spectroscopy (NMR, FTIR, UV-vis, fluorescence) combined with DFT/TD-DFT to map ground- and excited-state reaction pathways.</li>
-            <li><strong>Novel Photoinitiators Based on Xanthone Chromophores</strong> — manuscript in preparation (2026), based on my Master's research: synthesis, photophysical characterization, and experimental validation of DFT predictions.</li>
-            <li><strong>No Contribution of Deuterium Isotope Effects on the Dissociation of Weak Acids in H₂O vs. D₂O: An NMR and DFT Perspective</strong> — manuscript in preparation (2026), showing pKa consistency across both solvents.</li>
-            <li><strong>MSc Thesis (Chemistry, 10.0/10.0):</strong> <a href="https://drive.google.com/file/d/16-D2CkScmRAmeEyvQ_W_ND9WnkRGl-0B/view?usp=drive_link" target="_blank" rel="noopener">Thioethers with Xanthone Chromophores as Type I Photoinitiators in MMA Polymerization</a> — synthesis, photophysics, and DFT theoretical study.</li>
-            <li><strong>BSc Thesis (Chemistry, 10.0/10.0):</strong> <a href="https://drive.google.com/file/d/1_ycx4JoWhZjddY4j-IHGLHoVM0qLhVjv/view?usp=drive_link" target="_blank" rel="noopener">Synthetic Strategies of Sulfur-Containing Peptides &amp; Proteins</a> — literature review on thioether, disulfide &amp; thioester synthesis.</li>
-          </ul>
+<div class="grid-2" aria-label="Publications and theses">
+      <div class="card proj">
+        <h4>Benzoxazole Thioether Photoinitiators Based on Xanthone and Thioxanthone Chromophores for Acrylic Polymerization</h4>
+        <p>Invited talk at the 15th Hellenic Polymer Society International Conference, 12/2025. Design, synthesis, and mechanistic study of type I photoinitiators — spectroscopy (NMR, FTIR, UV-vis, fluorescence) combined with DFT/TD-DFT to map ground- and excited-state reaction pathways in acrylic photopolymerization.</p>
+        <div class="proj-links">
+          <a href="https://polyconf15.gr/" target="_blank" rel="noopener"><i class="fas fa-book"></i> Conference</a>
+          <a href="https://drive.google.com/file/d/16J8A-Sta2yNmjqjYHyHTA3RPD_9966qY/view?usp=sharing" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Talk Slides</a>
+        </div>
+      </div>
+      <div class="card proj">
+        <h4>Novel Photoinitiators Based on Xanthone Chromophores</h4>
+        <p>Manuscript in preparation (expected 2026), based on my Master's research: synthesis and comprehensive photophysical characterization of thioether-containing xanthone photoinitiators, with experimental validation of DFT predictions and polymerization efficiency studies.</p>
+      </div>
+      <div class="card proj">
+        <h4>No Contribution of Deuterium Isotope Effects on the Dissociation of Weak Acids in H₂O vs. D₂O: An NMR and DFT Perspective</h4>
+        <p>Manuscript in preparation (expected 2026). Collaborative study from my Research Chemist work on lipids at varying pH levels, revealing no significant deuterium isotope effect — pKa remains consistent across both solvents.</p>
+      </div>
+      <div class="card proj">
+        <h4>MSc Thesis: Thioethers with Xanthone Chromophores as Type I Photoinitiators in MMA Polymerization</h4>
+        <p>Grade 10.0/10.0, 2024. Synthesis, experimental photophysics and photochemistry, and DFT calculations (M06-2X/B3LYP) decoding the mechanisms of novel photoinitiators with custom computational tools.</p>
+        <div class="proj-links">
+          <a href="https://drive.google.com/file/d/16-D2CkScmRAmeEyvQ_W_ND9WnkRGl-0B/view?usp=drive_link" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Thesis</a>
+          <a href="https://chem.uoi.gr/" target="_blank" rel="noopener"><i class="fas fa-university"></i> Department</a>
+        </div>
+      </div>
+      <div class="card proj">
+        <h4>BSc Thesis: Synthetic Strategies of Sulfur-Containing Peptides &amp; Proteins</h4>
+        <p>Grade 10.0/10.0, 2022. Literature review on sulfur bridge formation in bioactive molecules — thioether, disulfide &amp; thioester synthesis, their role in biological systems, and emerging protection-group-free strategies.</p>
+        <div class="proj-links">
+          <a href="https://drive.google.com/file/d/1_ycx4JoWhZjddY4j-IHGLHoVM0qLhVjv/view?usp=drive_link" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Thesis</a>
+          <a href="https://chem.uoi.gr/" target="_blank" rel="noopener"><i class="fas fa-university"></i> Department</a>
+        </div>
+      </div>
         </div>
 </article>
 <article class="panel" id="panel-masters-cs" data-section="education">
@@ -738,31 +763,89 @@ footer{margin-top:0}
 </article>
 <article class="panel" id="panel-certifications" data-section="education">
 <div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">Education</div><h2>Certifications</h2><p>Specializations from DeepLearning.AI, Stanford, IBM, and more.</p></div><div class="logos panel-head-carousel" data-logos="certifications" aria-label="Education organization logos"></div></div>
-<div class="card">
-          <h3>Certifications</h3>
-          <div class="org">Coursera · DeepLearning.AI · Stanford · IBM · Udemy</div>
-          <ul>
-            <li><a href="https://coursera.org/share/796f4e71f06fa5c5c26ae3f4bcda2114" target="_blank" rel="noopener"><strong>Mathematics for ML and Data Science</strong></a> — DeepLearning.AI, 08/2023. Linear algebra, calculus, probability &amp; statistics for ML.</li>
-            <li><a href="https://coursera.org/share/e9661e362aa9244e17b1aacfd6e86d43" target="_blank" rel="noopener"><strong>Machine Learning Specialization</strong></a> — DeepLearning.AI &amp; Stanford, 08/2023. Supervised learning, tree ensembles, neural networks, unsupervised learning; Python &amp; TensorFlow.</li>
-            <li><a href="https://coursera.org/share/e6736cbdf6992509deacaa02af05051c" target="_blank" rel="noopener"><strong>Deep Learning Specialization</strong></a> — DeepLearning.AI, 08/2023. Tuning, regularization, optimization, CNNs, and sequence models.</li>
-            <li><a href="https://coursera.org/share/065715abf76269950edaf734d6aa81f6" target="_blank" rel="noopener"><strong>AI for Medicine Specialization</strong></a> — DeepLearning.AI, 11/2024. Diagnosis, prognosis, and treatment with real clinical datasets.</li>
-            <li><a href="https://coursera.org/share/b4deed81d536c60faa0bf093372501af" target="_blank" rel="noopener"><strong>IBM Data Science Professional Certificate</strong></a> — IBM, 11/2024. Python, SQL, analysis, visualization, applied ML (12 parts).</li>
-            <li><a href="https://www.udemy.com/certificate/UC-2a9ce417-68d8-4c71-a7f6-0ef7cdbd047f/" target="_blank" rel="noopener"><strong>Feature Selection for Machine Learning</strong></a> — Udemy, 11/2024. Filter, wrapper, embedded, and hybrid methods.</li>
-          </ul>
+<div class="grid-2" aria-label="Certifications">
+      <div class="card proj">
+        <h4>Mathematics for Machine Learning and Data Science</h4>
+        <p>DeepLearning.AI · Coursera, 08/2023. Linear algebra (vectors, matrices, eigenvalues), calculus (derivatives, gradients, optimization), and probability &amp; statistics (distributions, sampling, inference, hypothesis testing) — applied to ML models and algorithms.</p>
+        <div class="proj-links">
+          <a href="https://coursera.org/share/796f4e71f06fa5c5c26ae3f4bcda2114" target="_blank" rel="noopener"><i class="fas fa-certificate"></i> Certificate</a>
+        </div>
+      </div>
+      <div class="card proj">
+        <h4>Machine Learning Specialization</h4>
+        <p>DeepLearning.AI · Stanford · Coursera, 08/2023. Supervised learning (regression, classification), advanced algorithms (tree ensembles, neural networks), and unsupervised learning (clustering, recommenders, RL basics) with Python &amp; TensorFlow.</p>
+        <div class="proj-links">
+          <a href="https://coursera.org/share/e9661e362aa9244e17b1aacfd6e86d43" target="_blank" rel="noopener"><i class="fas fa-certificate"></i> Certificate</a>
+        </div>
+      </div>
+      <div class="card proj">
+        <h4>Deep Learning Specialization</h4>
+        <p>DeepLearning.AI · Coursera, 08/2023. Five courses on neural networks, hyperparameter tuning, regularization and optimization, structuring ML projects, plus convolutional and sequence models for image, text, and time-series applications.</p>
+        <div class="proj-links">
+          <a href="https://coursera.org/share/e6736cbdf6992509deacaa02af05051c" target="_blank" rel="noopener"><i class="fas fa-certificate"></i> Certificate</a>
+        </div>
+      </div>
+      <div class="card proj">
+        <h4>AI for Medicine Specialization</h4>
+        <p>DeepLearning.AI · Coursera, 11/2024. Applying AI to healthcare — medical diagnosis, prognosis, and treatment planning — with emphasis on real-world clinical datasets and predictive modeling for patient care.</p>
+        <div class="proj-links">
+          <a href="https://coursera.org/share/065715abf76269950edaf734d6aa81f6" target="_blank" rel="noopener"><i class="fas fa-certificate"></i> Certificate</a>
+        </div>
+      </div>
+      <div class="card proj">
+        <h4>IBM Data Science Professional Certificate</h4>
+        <p>IBM · Coursera, 11/2024. Twelve-part program covering Python programming, SQL and databases, data analysis and visualization, and applied machine learning, with hands-on projects for real-world data tasks.</p>
+        <div class="proj-links">
+          <a href="https://coursera.org/share/b4deed81d536c60faa0bf093372501af" target="_blank" rel="noopener"><i class="fas fa-certificate"></i> Certificate</a>
+        </div>
+      </div>
+      <div class="card proj">
+        <h4>Feature Selection for Machine Learning</h4>
+        <p>Udemy · Dr. Soledad Galli, 11/2024. Practical dimensionality reduction: filter methods (correlation, Chi-square, ANOVA), wrapper methods (sequential selection), embedded methods (regularization, tree-based importance), and hybrid approaches.</p>
+        <div class="proj-links">
+          <a href="https://www.udemy.com/certificate/UC-2a9ce417-68d8-4c71-a7f6-0ef7cdbd047f/" target="_blank" rel="noopener"><i class="fas fa-certificate"></i> Certificate</a>
+        </div>
+      </div>
         </div>
 </article>
 <article class="panel" id="panel-additional-courses" data-section="education">
 <div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">Education</div><h2>Additional Courses</h2><p>Independent study with MIT, Cornell, and StatQuest.</p></div><div class="logos panel-head-carousel" data-logos="additional-courses" aria-label="Education organization logos"></div></div>
-<div class="card">
-          <h3>Additional Courses</h3>
-          <div class="org">MIT · Cornell · StatQuest</div>
-          <ul>
-            <li><strong>Linear Algebra</strong> — MIT OpenCourseWare, Prof. Gilbert Strang. Matrices, vector spaces, eigenvalues, orthogonality.</li>
-            <li><strong>Introduction to Machine Learning</strong> — MIT Open Learning Library, Prof. Leslie Kaelbling. Supervised learning, classification, regression, neural networks.</li>
-            <li><strong>Calculus 1A: Differentiation</strong> — MIT Open Learning Library, Profs. Jerison &amp; Staffilani. Limits, derivatives, optimization.</li>
-            <li><strong>Machine Learning for Intelligent Systems</strong> — Cornell CS4780, Prof. Kilian Weinberger. Decision trees, ensembles, SVMs, deep learning.</li>
-            <li><strong>StatQuest</strong> — Dr. Josh Starmer. Statistics, distributions, hypothesis testing, regression, PCA.</li>
-          </ul>
+<div class="grid-2" aria-label="Additional courses">
+      <div class="card proj">
+        <h4>Linear Algebra — MIT OpenCourseWare</h4>
+        <p>Prof. Gilbert Strang. A rigorous introduction to the backbone of ML and scientific computing: matrix operations, vector spaces, eigenvalues and eigenvectors, and orthogonality in data analysis.</p>
+        <div class="proj-links">
+          <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" rel="noopener"><i class="fas fa-link"></i> Course Page</a>
+        </div>
+      </div>
+      <div class="card proj">
+        <h4>Introduction to Machine Learning — MIT</h4>
+        <p>Prof. Leslie Kaelbling, MIT Open Learning Library. Theory balanced with practice: supervised learning, classification and regression, neural network foundations, and unsupervised methods like clustering and dimensionality reduction.</p>
+        <div class="proj-links">
+          <a href="https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/about" target="_blank" rel="noopener"><i class="fas fa-link"></i> Course Page</a>
+        </div>
+      </div>
+      <div class="card proj">
+        <h4>Calculus 1A: Differentiation — MIT</h4>
+        <p>Profs. David Jerison &amp; Gigliola Staffilani, MIT Open Learning Library. Single-variable calculus underpinning ML optimization: limits, derivatives, rates of change, and applied optimization problems.</p>
+        <div class="proj-links">
+          <a href="https://openlearninglibrary.mit.edu/courses/course-v1:MITx+18.01.1x+2T2019/course/" target="_blank" rel="noopener"><i class="fas fa-link"></i> Course Page</a>
+        </div>
+      </div>
+      <div class="card proj">
+        <h4>Machine Learning for Intelligent Systems — Cornell</h4>
+        <p>Prof. Kilian Weinberger, CS4780. Advanced algorithms with strong theory and implementation focus: decision trees, ensemble methods (bagging, boosting), support vector machines, and deep learning.</p>
+        <div class="proj-links">
+          <a href="https://www.cs.cornell.edu/courses/cs4780/2018fa/" target="_blank" rel="noopener"><i class="fas fa-link"></i> Course Page</a>
+        </div>
+      </div>
+      <div class="card proj">
+        <h4>StatQuest with Josh Starmer</h4>
+        <p>Dr. Joshua Starmer. Clear, practical coverage of core statistics and ML: probability distributions, hypothesis testing, linear regression, and principal component analysis for dimensionality reduction.</p>
+        <div class="proj-links">
+          <a href="https://statquest.org/" target="_blank" rel="noopener"><i class="fas fa-link"></i> StatQuest.org</a>
+        </div>
+      </div>
         </div>
 </article>
 <article class="panel" id="panel-proj-ml" data-section="projects">
