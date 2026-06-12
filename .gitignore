@@ -1,0 +1,10 @@
+# Python bytecode from running the setup scripts
+__pycache__/
+*.pyc
+
+# remove setup py files
+*.py
+
+# OS clutter
+.DS_Store
+Thumbs.db
