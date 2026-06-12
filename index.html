@@ -509,6 +509,75 @@ body{overflow-y:scroll}
 footer{margin-top:0}
 </style>
 
+
+
+<style>
+/* ============ Experience / Education header carousels ============ */
+.panel-head-copy{min-width:0}
+.panel-head.has-carousel{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(1.25rem,3.4vw,3rem);
+  min-height:132px;
+}
+.panel-head-carousel{
+  --carousel-frame-width:220px;
+  --carousel-frame-height:126px;
+  margin:0;
+  height:auto;
+  width:auto;
+  min-width:0;
+  justify-self:end;
+  align-items:center;
+  gap:.6rem;
+}
+.panel-head-carousel .frame{
+  position:relative;
+  flex:0 0 auto;
+  width:var(--carousel-frame-width);
+  height:var(--carousel-frame-height);
+  border:1px solid var(--line-strong);
+  border-radius:var(--r-lg);
+  background:
+    radial-gradient(circle at 80% 15%, hsl(var(--gold-h) 70% 70% / .18), transparent 42%),
+    hsl(45 24% 93%);
+  box-shadow:0 14px 34px hsl(0 0% 0% / .32);
+}
+.panel-head-carousel .frame a{position:absolute;inset:0;display:block}
+.panel-head-carousel .frame img{
+  position:absolute;
+  inset:0;
+  margin:auto;
+  width:calc(100% - 1.7rem);
+  height:calc(100% - 1.7rem);
+  max-width:none;
+  max-height:none;
+  object-fit:contain;
+  filter:drop-shadow(0 4px 9px hsl(0 0% 0% / .10));
+}
+.panel-head-carousel[data-shape="wide"] .frame{border-radius:var(--r-md)}
+.panel-head-carousel[data-shape="portrait"] .frame{border-radius:18px}
+.panel-head-carousel button{
+  background:hsl(var(--bg-h) 12% 8% / .72);
+  border-color:var(--line-strong);
+}
+.panel-head-carousel .logo-dots{bottom:7px}
+@media (max-width:700px){
+  .panel-head.has-carousel{
+    grid-template-columns:minmax(0,1fr);
+    align-items:start;
+    min-height:0;
+  }
+  .panel-head-carousel{justify-self:start;max-width:100%}
+  .panel-head-carousel .frame{
+    width:min(var(--carousel-frame-width),calc(100vw - (2 * var(--pad)) - 76px));
+    height:auto;
+    aspect-ratio:var(--carousel-frame-ratio,220 / 126);
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -566,7 +635,7 @@ footer{margin-top:0}
 
 </article>
 <article class="panel" id="panel-medlab" data-section="experience">
-<div class="panel-head"><div class="eyebrow">Experience</div><h2>AI Developer — MedLab</h2><p>Production MLOps for medical AI, funded by FORTH.</p></div>
+<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">Experience</div><h2>AI Developer — MedLab</h2><p>Production MLOps for medical AI, funded by FORTH.</p></div><div class="logos panel-head-carousel" data-logos="medlab" aria-label="Experience organization logos"></div></div>
 <div class="card">
           <h3>AI Developer</h3>
           <div class="org">Unit of Medical Technology and Intelligent Systems (MedLab)</div>
@@ -583,11 +652,10 @@ footer{margin-top:0}
           <div class="tagrow">
             <span class="tag">MLOps</span><span class="tag">DVC</span><span class="tag">MLflow</span><span class="tag">MinIO</span><span class="tag">Keycloak</span><span class="tag">Bias detection</span>
           </div>
-          <div class="logos" data-logos="medlab"></div>
         </div>
 </article>
 <article class="panel" id="panel-research-chemist" data-section="experience">
-<div class="panel-head"><div class="eyebrow">Experience</div><h2>Research Chemist</h2><p>Wet-lab research meets computational analysis at the University of Ioannina.</p></div>
+<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">Experience</div><h2>Research Chemist</h2><p>Wet-lab research meets computational analysis at the University of Ioannina.</p></div><div class="logos panel-head-carousel" data-logos="research-chemist" aria-label="Experience organization logos"></div></div>
 <div class="card">
           <h3>Research Chemist</h3>
           <div class="org">University of Ioannina</div>
@@ -604,11 +672,10 @@ footer{margin-top:0}
           <div class="tagrow">
             <span class="tag">NMR</span><span class="tag">Python modelling</span><span class="tag">Cell culture</span><span class="tag">Curve fitting</span>
           </div>
-          <div class="logos" data-logos="research-chemist"></div>
         </div>
 </article>
 <article class="panel" id="panel-publications-theses" data-section="experience">
-<div class="panel-head"><div class="eyebrow">Experience</div><h2>Publications &amp; Theses</h2><p>Conference talks, manuscripts in preparation, and award-winning theses.</p></div>
+<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">Experience</div><h2>Publications &amp; Theses</h2><p>Conference talks, manuscripts in preparation, and award-winning theses.</p></div><div class="logos panel-head-carousel" data-logos="publications-theses" aria-label="Experience organization logos"></div></div>
 <div class="card">
           <h3>Publications &amp; Theses</h3>
           <div class="org">Research output</div>
@@ -619,11 +686,10 @@ footer{margin-top:0}
             <li><strong>MSc Thesis (Chemistry, 10.0/10.0):</strong> <a href="https://drive.google.com/file/d/16-D2CkScmRAmeEyvQ_W_ND9WnkRGl-0B/view?usp=drive_link" target="_blank" rel="noopener">Thioethers with Xanthone Chromophores as Type I Photoinitiators in MMA Polymerization</a> — synthesis, photophysics, and DFT theoretical study.</li>
             <li><strong>BSc Thesis (Chemistry, 10.0/10.0):</strong> <a href="https://drive.google.com/file/d/1_ycx4JoWhZjddY4j-IHGLHoVM0qLhVjv/view?usp=drive_link" target="_blank" rel="noopener">Synthetic Strategies of Sulfur-Containing Peptides &amp; Proteins</a> — literature review on thioether, disulfide &amp; thioester synthesis.</li>
           </ul>
-          <div class="logos" data-logos="publications-theses"></div>
         </div>
 </article>
 <article class="panel" id="panel-masters-cs" data-section="education">
-<div class="panel-head"><div class="eyebrow">Education</div><h2>MSc in Computer Science &amp; Engineering</h2><p>Data Science and Engineering track — University of Ioannina, 2024–present.</p></div>
+<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">Education</div><h2>MSc in Computer Science &amp; Engineering</h2><p>Data Science and Engineering track — University of Ioannina, 2024–present.</p></div><div class="logos panel-head-carousel" data-logos="masters-cs" aria-label="Education organization logos"></div></div>
 <div class="card">
           <h3>MSc in Computer Science &amp; Engineering — Data Science and Engineering</h3>
           <div class="org">University of Ioannina</div>
@@ -638,11 +704,10 @@ footer{margin-top:0}
             <li><strong>Complex Data Management</strong> (Prof. Nikos Mamoulis, 8.5/10) — optimized data operations in Python; R-tree implementation and R-tree vs. Quad-tree comparison in C++.</li>
             <li>Teaching Assistant for the undergraduate lab course "Fundamentals of Circuits"; attended 10+ specialized ML and data science seminars.</li>
           </ul>
-          <div class="logos" data-logos="masters-cs"></div>
         </div>
 </article>
 <article class="panel" id="panel-masters-chem" data-section="education">
-<div class="panel-head"><div class="eyebrow">Education</div><h2>MSc in Chemistry</h2><p>Synthetic Chemistry, Biochemistry &amp; Bioactive Compounds — GPA 9.80/10.</p></div>
+<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">Education</div><h2>MSc in Chemistry</h2><p>Synthetic Chemistry, Biochemistry &amp; Bioactive Compounds — GPA 9.80/10.</p></div><div class="logos panel-head-carousel" data-logos="masters-chem" aria-label="Education organization logos"></div></div>
 <div class="card">
           <h3>MSc in Chemistry — Synthetic Chemistry, Biochemistry &amp; Bioactive Compounds</h3>
           <div class="org">University of Ioannina</div>
@@ -657,11 +722,10 @@ footer{margin-top:0}
             <li><strong>Polymerization mechanisms:</strong> efficiency depended on both bond-cleavage energy and monomer-mediated triplet quenching.</li>
             <li>Custom <strong>Python tools</strong> for extracting kinetic constants from complex spectra and optimizing theoretical models.</li>
           </ul>
-          <div class="logos" data-logos="masters-chem"></div>
         </div>
 </article>
 <article class="panel" id="panel-bachelor" data-section="education">
-<div class="panel-head"><div class="eyebrow">Education</div><h2>BSc in Chemistry</h2><p>University of Ioannina, class of 2022 — top 12% of the cohort.</p></div>
+<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">Education</div><h2>BSc in Chemistry</h2><p>University of Ioannina, class of 2022 — top 12% of the cohort.</p></div><div class="logos panel-head-carousel" data-logos="bachelor" aria-label="Education organization logos"></div></div>
 <div class="card">
           <h3>BSc in Chemistry</h3>
           <div class="org">University of Ioannina</div>
@@ -670,11 +734,10 @@ footer{margin-top:0}
             <span><i class="fas fa-star"></i>GPA 8.03/10 · Top 12% (16th/135) · Thesis 10.0/10.0</span>
           </div>
           <p><strong>Thesis:</strong> <em>Synthetic Strategies of Sulfur-Containing Peptides &amp; Proteins</em> — supervised by Prof. Vasileios Tsikaris. Comparative evaluation of thioether, disulfide &amp; thioester synthesis, sulfur's role in protein folding and metabolism, and emerging protection-group-free strategies.</p>
-          <div class="logos" data-logos="bachelor"></div>
         </div>
 </article>
 <article class="panel" id="panel-certifications" data-section="education">
-<div class="panel-head"><div class="eyebrow">Education</div><h2>Certifications</h2><p>Specializations from DeepLearning.AI, Stanford, IBM, and more.</p></div>
+<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">Education</div><h2>Certifications</h2><p>Specializations from DeepLearning.AI, Stanford, IBM, and more.</p></div><div class="logos panel-head-carousel" data-logos="certifications" aria-label="Education organization logos"></div></div>
 <div class="card">
           <h3>Certifications</h3>
           <div class="org">Coursera · DeepLearning.AI · Stanford · IBM · Udemy</div>
@@ -686,11 +749,10 @@ footer{margin-top:0}
             <li><a href="https://coursera.org/share/b4deed81d536c60faa0bf093372501af" target="_blank" rel="noopener"><strong>IBM Data Science Professional Certificate</strong></a> — IBM, 11/2024. Python, SQL, analysis, visualization, applied ML (12 parts).</li>
             <li><a href="https://www.udemy.com/certificate/UC-2a9ce417-68d8-4c71-a7f6-0ef7cdbd047f/" target="_blank" rel="noopener"><strong>Feature Selection for Machine Learning</strong></a> — Udemy, 11/2024. Filter, wrapper, embedded, and hybrid methods.</li>
           </ul>
-          <div class="logos" data-logos="certifications"></div>
         </div>
 </article>
 <article class="panel" id="panel-additional-courses" data-section="education">
-<div class="panel-head"><div class="eyebrow">Education</div><h2>Additional Courses</h2><p>Independent study with MIT, Cornell, and StatQuest.</p></div>
+<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">Education</div><h2>Additional Courses</h2><p>Independent study with MIT, Cornell, and StatQuest.</p></div><div class="logos panel-head-carousel" data-logos="additional-courses" aria-label="Education organization logos"></div></div>
 <div class="card">
           <h3>Additional Courses</h3>
           <div class="org">MIT · Cornell · StatQuest</div>
@@ -701,11 +763,10 @@ footer{margin-top:0}
             <li><strong>Machine Learning for Intelligent Systems</strong> — Cornell CS4780, Prof. Kilian Weinberger. Decision trees, ensembles, SVMs, deep learning.</li>
             <li><strong>StatQuest</strong> — Dr. Josh Starmer. Statistics, distributions, hypothesis testing, regression, PCA.</li>
           </ul>
-          <div class="logos" data-logos="additional-courses"></div>
         </div>
 </article>
 <article class="panel" id="panel-proj-ml" data-section="projects">
-<div class="panel-head"><div class="eyebrow">Projects</div><h2>Machine Learning</h2><p>Regression, dimensionality reduction, and model tuning.</p></div>
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Projects</div><h2>Machine Learning</h2><p>Regression, dimensionality reduction, and model tuning.</p></div></div>
 <div class="grid-2">
       <div class="card proj">
         <h4>Advanced Regression Analysis</h4>
@@ -726,7 +787,7 @@ footer{margin-top:0}
     </div>
 </article>
 <article class="panel" id="panel-proj-cdm" data-section="projects">
-<div class="panel-head"><div class="eyebrow">Projects</div><h2>Complex Data Management</h2><p>Spatial indexes, relational operators, and query engines.</p></div>
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Projects</div><h2>Complex Data Management</h2><p>Spatial indexes, relational operators, and query engines.</p></div></div>
 <div class="grid-2">
       <div class="card proj">
         <h4>Geospatial Data Structures</h4>
@@ -764,7 +825,7 @@ footer{margin-top:0}
     </div>
 </article>
 <article class="panel" id="panel-proj-ai" data-section="projects">
-<div class="panel-head"><div class="eyebrow">Projects</div><h2>Artificial Intelligence</h2><p>Search algorithms and adversarial games.</p></div>
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Projects</div><h2>Artificial Intelligence</h2><p>Search algorithms and adversarial games.</p></div></div>
 <div class="grid-2">
       <div class="card proj">
         <h4>Maze Search: UCS vs. A*</h4>
@@ -785,7 +846,7 @@ footer{margin-top:0}
     </div>
 </article>
 <article class="panel" id="panel-proj-chem" data-section="projects">
-<div class="panel-head"><div class="eyebrow">Projects</div><h2>Chemistry &amp; Optimization</h2><p>Kinetic modelling and genetic algorithms.</p></div>
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Projects</div><h2>Chemistry &amp; Optimization</h2><p>Kinetic modelling and genetic algorithms.</p></div></div>
 <div class="grid-2">
       <div class="card proj">
         <h4>Photodegradation Kinetics Modeling</h4>
@@ -805,7 +866,7 @@ footer{margin-top:0}
     </div>
 </article>
 <article class="panel" id="panel-rowing" data-section="life">
-<div class="panel-head"><div class="eyebrow">Life</div><h2>Competitive Rowing Legacy</h2></div>
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Life</div><h2>Competitive Rowing Legacy</h2></div></div>
 <div class="life-block">
       <div class="life-text">
         <h3><i class="fas fa-water" style="color:var(--gold);margin-right:.5rem"></i>Competitive Rowing Legacy</h3>
@@ -825,7 +886,7 @@ footer{margin-top:0}
     </div>
 </article>
 <article class="panel" id="panel-science" data-section="life">
-<div class="panel-head"><div class="eyebrow">Life</div><h2>The Science &amp; Data Awakening</h2></div>
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Life</div><h2>The Science &amp; Data Awakening</h2></div></div>
 <div class="life-block">
       <div class="life-text">
         <h3><i class="fas fa-atom" style="color:var(--gold);margin-right:.5rem"></i>The Science &amp; Data Awakening</h3>
@@ -838,7 +899,7 @@ footer{margin-top:0}
     </div>
 </article>
 <article class="panel" id="panel-active" data-section="life">
-<div class="panel-head"><div class="eyebrow">Life</div><h2>Staying Active</h2></div>
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Life</div><h2>Staying Active</h2></div></div>
 <div class="life-block">
       <div class="life-text">
         <h3><i class="fas fa-person-biking" style="color:var(--gold);margin-right:.5rem"></i>Staying Active</h3>
@@ -851,7 +912,7 @@ footer{margin-top:0}
     </div>
 </article>
 <article class="panel" id="panel-music" data-section="life">
-<div class="panel-head"><div class="eyebrow">Life</div><h2>Musical Discovery</h2></div>
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Life</div><h2>Musical Discovery</h2></div></div>
 <div class="life-block">
       <div class="life-text">
         <h3><i class="fas fa-guitar" style="color:var(--gold);margin-right:.5rem"></i>Musical Discovery</h3>
@@ -864,7 +925,7 @@ footer{margin-top:0}
     </div>
 </article>
 <article class="panel" id="panel-contact" data-section="contact">
-<div class="panel-head"><div class="eyebrow">Contact</div><h2>Get in touch</h2><p>Collaborations, questions about my work, or innovative applications of machine learning — I welcome it all.</p></div>
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Contact</div><h2>Get in touch</h2><p>Collaborations, questions about my work, or innovative applications of machine learning — I welcome it all.</p></div></div>
 <div class="contact-grid">
       <div class="card contact-card">
         <i class="fas fa-envelope"></i>
@@ -1539,43 +1600,43 @@ env.backends.onnx.wasm.numThreads = 1;
   /* ---------- logo carousels (crossfade) ---------- */
   const LOGOS = {
     "publications-theses": [
-      { href: "https://chem.uoi.gr/", img: "imgs/department_of_chemistry_uoi.png", alt: "Chemistry Department UOI" },
-      { href: "https://uoi.gr/en/featured/research-committee/", img: "imgs/uoi_research.png", alt: "UOI Research" },
-      { href: "https://olympias.lib.uoi.gr/", img: "imgs/olympias.png", alt: "Olympias Repository" }
+      { href: "https://chem.uoi.gr/", img: "imgs/department_of_chemistry_uoi.png", alt: "Chemistry Department UOI", width: 710, height: 227 },
+      { href: "https://uoi.gr/en/featured/research-committee/", img: "imgs/uoi_research.png", alt: "UOI Research", width: 212, height: 238 },
+      { href: "https://olympias.lib.uoi.gr/", img: "imgs/olympias.png", alt: "Olympias Repository", width: 355, height: 114 }
     ],
     medlab: [
-      { href: "https://medlab.cc.uoi.gr/", img: "imgs/medlab.png", alt: "MedLab" },
-      { href: "https://forth.gr/en/home/", img: "imgs/forth.png", alt: "FORTH" },
-      { href: "https://uoi.gr/en/featured/research-committee/", img: "imgs/uoi_research.png", alt: "UOI Research" }
+      { href: "https://medlab.cc.uoi.gr/", img: "imgs/medlab.png", alt: "MedLab", width: 588, height: 1005 },
+      { href: "https://forth.gr/en/home/", img: "imgs/forth.png", alt: "FORTH", width: 469, height: 107 },
+      { href: "https://uoi.gr/en/featured/research-committee/", img: "imgs/uoi_research.png", alt: "UOI Research", width: 212, height: 238 }
     ],
     "research-chemist": [
-      { href: "https://www.elidek.gr/en/homepage/", img: "imgs/hfri.png", alt: "H.F.R.I." },
-      { href: "https://uoi.gr/en/featured/research-committee/", img: "imgs/uoi_research.png", alt: "UOI Research" }
+      { href: "https://www.elidek.gr/en/homepage/", img: "imgs/hfri.png", alt: "H.F.R.I.", width: 332, height: 111 },
+      { href: "https://uoi.gr/en/featured/research-committee/", img: "imgs/uoi_research.png", alt: "UOI Research", width: 212, height: 238 }
     ],
     bachelor: [
-      { href: "https://chem.uoi.gr/", img: "imgs/department_of_chemistry_uoi.png", alt: "Chemistry UOI" },
-      { href: "https://sciences.ac.uoi.gr/", img: "imgs/positive_sciences_uoi.png", alt: "School of Sciences UOI" }
+      { href: "https://chem.uoi.gr/", img: "imgs/department_of_chemistry_uoi.png", alt: "Chemistry UOI", width: 710, height: 227 },
+      { href: "https://sciences.ac.uoi.gr/", img: "imgs/positive_sciences_uoi.png", alt: "School of Sciences UOI", width: 100, height: 100 }
     ],
     "masters-chem": [
-      { href: "https://chem.uoi.gr/", img: "imgs/department_of_chemistry_uoi.png", alt: "Chemistry UOI" },
-      { href: "https://sciences.ac.uoi.gr/", img: "imgs/positive_sciences_uoi.png", alt: "School of Sciences UOI" }
+      { href: "https://chem.uoi.gr/", img: "imgs/department_of_chemistry_uoi.png", alt: "Chemistry UOI", width: 710, height: 227 },
+      { href: "https://sciences.ac.uoi.gr/", img: "imgs/positive_sciences_uoi.png", alt: "School of Sciences UOI", width: 100, height: 100 }
     ],
     "masters-cs": [
-      { href: "https://cse.uoi.gr/", img: "imgs/cse_uoi.png", alt: "CSE UOI" },
-      { href: "https://engineering.uoi.gr/", img: "imgs/engineering_uoi.png", alt: "School of Engineering UOI" }
+      { href: "https://cse.uoi.gr/", img: "imgs/cse_uoi.png", alt: "CSE UOI", width: 225, height: 225 },
+      { href: "https://engineering.uoi.gr/", img: "imgs/engineering_uoi.png", alt: "School of Engineering UOI", width: 525, height: 225 }
     ],
     certifications: [
-      { href: "https://www.coursera.org/", img: "imgs/coursera.png", alt: "Coursera" },
-      { href: "https://www.udemy.com/", img: "imgs/udemy.png", alt: "Udemy" },
-      { href: "https://www.deeplearning.ai/", img: "imgs/deeplearning_ai.png", alt: "DeepLearning.AI" },
-      { href: "https://online.stanford.edu/", img: "imgs/stanford_online.png", alt: "Stanford Online" },
-      { href: "https://www.ibm.com/us-en", img: "imgs/ibm.png", alt: "IBM" }
+      { href: "https://www.coursera.org/", img: "imgs/coursera.png", alt: "Coursera", width: 859, height: 865 },
+      { href: "https://www.udemy.com/", img: "imgs/udemy.png", alt: "Udemy", width: 476, height: 673 },
+      { href: "https://www.deeplearning.ai/", img: "imgs/deeplearning_ai.png", alt: "DeepLearning.AI", width: 180, height: 121 },
+      { href: "https://online.stanford.edu/", img: "imgs/stanford_online.png", alt: "Stanford Online", width: 900, height: 900 },
+      { href: "https://www.ibm.com/us-en", img: "imgs/ibm.png", alt: "IBM", width: 340, height: 148 }
     ],
     "additional-courses": [
-      { href: "https://ocw.mit.edu/", img: "imgs/mit_ocw.png", alt: "MIT OpenCourseWare" },
-      { href: "https://openlearninglibrary.mit.edu/dashboard", img: "imgs/mit_ol.png", alt: "MIT Open Learning Library" },
-      { href: "https://www.cs.cornell.edu/", img: "imgs/cornell.png", alt: "Cornell" },
-      { href: "https://statquest.org/", img: "imgs/statquest.png", alt: "StatQuest" }
+      { href: "https://ocw.mit.edu/", img: "imgs/mit_ocw.png", alt: "MIT OpenCourseWare", width: 566, height: 89 },
+      { href: "https://openlearninglibrary.mit.edu/dashboard", img: "imgs/mit_ol.png", alt: "MIT Open Learning Library", width: 443, height: 114 },
+      { href: "https://www.cs.cornell.edu/", img: "imgs/cornell.png", alt: "Cornell", width: 977, height: 220 },
+      { href: "https://statquest.org/", img: "imgs/statquest.png", alt: "StatQuest", width: 225, height: 225 }
     ]
   };
 
@@ -1594,6 +1655,7 @@ env.backends.onnx.wasm.numThreads = 1;
     items.forEach((it, idx) => {
       const img = document.createElement("img");
       img.src = it.img; img.alt = it.alt; img.loading = "lazy";
+      if (it.width && it.height) { img.width = it.width; img.height = it.height; }
       if (idx === 0) img.classList.add("on");
       link.appendChild(img);
     });
@@ -1613,6 +1675,25 @@ env.backends.onnx.wasm.numThreads = 1;
     const imgs = [...link.querySelectorAll("img")];
     const dotEls = [...dots.children];
     let i = 0, timer = null;
+    /* Fixed frame: size each carousel once to the max width/height its
+       logos would need, then center every logo inside that box. */
+    const geometryFor = item => {
+      const ratio = item.width && item.height ? item.width / item.height : 1.6;
+      if (ratio >= 2.2) return { width: 286, height: 108 };
+      if (ratio >= 1.25) return { width: Math.max(170, Math.min(250, Math.round(126 * ratio))), height: 126 };
+      if (ratio >= 0.82) return { width: 136, height: 136 };
+      return { width: Math.max(112, Math.min(130, Math.round(146 * ratio))), height: 146 };
+    };
+    if (root.classList.contains("panel-head-carousel")) {
+      const geos = items.map(geometryFor);
+      const width = Math.max(...geos.map(g => g.width));
+      const height = Math.max(...geos.map(g => g.height));
+      const ratio = width / height;
+      root.style.setProperty("--carousel-frame-width", `${width}px`);
+      root.style.setProperty("--carousel-frame-height", `${height}px`);
+      root.style.setProperty("--carousel-frame-ratio", `${width} / ${height}`);
+      root.dataset.shape = ratio >= 2.2 ? "wide" : ratio >= 1.25 ? "landscape" : ratio >= 0.82 ? "square" : "portrait";
+    }
     link.href = items[0].href;
     const showL = idx => {
       i = (idx + items.length) % items.length;
