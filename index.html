@@ -263,13 +263,28 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 .proj{display:flex;flex-direction:column}
 
 /* ============ Life ============ */
-.life-block{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;margin-bottom:4rem}
-.life-list .life-block:nth-child(even){grid-template-columns:.85fr 1.15fr}
-.life-list .life-block:nth-child(even) .life-text{order:2}
-.life-text h3{font-size:1.5rem;margin-bottom:.8rem}
+.life-card{
+  display:grid;grid-template-columns:minmax(0,1fr) 300px;
+  gap:clamp(1.4rem,3.5vw,2.6rem);align-items:center;
+  border-left:3px solid var(--life-accent,var(--gold-dim));
+}
+.life-card:hover{border-left-color:var(--life-accent,var(--gold))}
+#panel-rowing .life-card{--life-accent:hsl(45 85% 62%)}
+#panel-science .life-card{--life-accent:hsl(205 75% 62%)}
+#panel-active .life-card{--life-accent:hsl(160 60% 48%)}
+#panel-music .life-card{--life-accent:hsl(262 70% 68%)}
+.life-card h3{font-size:1.35rem;margin-bottom:.8rem}
+.life-card h3 i{color:var(--life-accent,var(--gold));margin-right:.5rem}
+.life-card .tagrow{margin-top:1.4rem}
 .life-text p{color:var(--text-soft)}
-.life-media{display:grid;gap:1rem}
-.life-media figure{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line)}
+.life-text p:last-child{margin-bottom:0}
+.life-media{display:grid;gap:1rem;align-content:center;min-width:0}
+.life-media figure{
+  margin:0;position:relative;border-radius:var(--r-md);overflow:hidden;
+  border:1px solid var(--line);aspect-ratio:3/2;width:100%;
+}
+.life-media figure.tall{aspect-ratio:3/4}
+.life-media figure.square{aspect-ratio:1/1}
 .life-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .life-media figure:hover img{transform:scale(1.04)}
 .life-media figcaption{
@@ -277,15 +292,31 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
   font-size:.82rem;color:hsl(45 20% 90%);
   background:linear-gradient(transparent,hsl(0 0% 0% / .72));
 }
-.medals{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 1.4rem}
-.medal{
-  border:1px solid var(--line-strong);border-radius:var(--r-pill);
-  padding:.4rem 1rem;font-size:.85rem;font-family:var(--font-display);font-weight:500;
+/* competition results table */
+.comp-table{width:100%;border-collapse:collapse;margin:1.1rem 0 1.4rem;font-size:.9rem}
+.comp-table th{
+  text-align:left;font-family:var(--font-display);font-weight:600;
+  font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mute);
+  padding:.4rem .75rem .55rem;border-bottom:1px solid var(--line-strong);
 }
-.medal b{color:var(--gold);font-weight:600}
+.comp-table td{
+  padding:.55rem .75rem;border-bottom:1px solid var(--line);
+  color:var(--text-soft);vertical-align:top;
+}
+.comp-table tbody tr:last-child td{border-bottom:0}
+.comp-table td:first-child{font-family:var(--font-mono);font-size:.82rem;color:var(--gold-dim);white-space:nowrap}
+.comp-table td:last-child{color:var(--text);white-space:nowrap}
+.comp-table tbody tr{transition:background var(--t-fast)}
+.comp-table tbody tr:hover{background:hsl(var(--bg-h) 12% 11.5%)}
+@media (max-width:560px){
+  .comp-table .comp-loc{display:none}
+  .comp-table td:last-child{white-space:normal}
+}
 @media (max-width:760px){
-  .life-block,.life-list .life-block:nth-child(even){grid-template-columns:1fr}
-  .life-list .life-block:nth-child(even) .life-text{order:0}
+  .life-card{grid-template-columns:1fr}
+  .life-media{order:2}
+  .life-media figure.tall,
+  .life-media figure.square{max-width:320px;justify-self:center}
 }
 
 /* ============ Contact / footer ============ */
@@ -361,6 +392,15 @@ body{overflow-y:scroll}
 }
 .side-title{font-family:var(--font-mono);text-transform:none;letter-spacing:.05em;font-size:.85rem}
 .side-title .tilde{color:var(--gold-dim)}
+.side-home{
+  color:inherit;display:inline-flex;align-items:center;border-radius:var(--r-sm);
+  padding:.15rem .3rem;margin-left:-.3rem;
+  transition:color var(--t-fast),background var(--t-fast);
+}
+.side-home:hover,.side-home:focus-visible{
+  color:var(--gold);background:hsl(var(--gold-h) var(--gold-s) var(--gold-l) / .08);
+}
+.side-home:hover .tilde,.side-home:focus-visible .tilde{color:var(--gold)}
 /* panels */
 .panel{display:none}
 .panel.active{display:block;animation:panelFade .45s var(--ease)}
@@ -380,8 +420,8 @@ body{overflow-y:scroll}
   .about-grid .lede{margin-left:auto;margin-right:auto}
   .about-grid .hero-cta{justify-content:center}}
 .about-grid .portrait img{width:min(250px,60vw)}
-/* life panel: single block, no alternation */
-.panel .life-block{margin-bottom:0}
+/* life panel: card hover stays subtle inside scroll area */
+.panel .life-card{margin-bottom:0}
 .side,.side ul,#panels{min-width:0}
 /* ============ desktop app shell: fixed header+footer, scroll inside content ============ */
 @media (min-width:821px){
@@ -578,6 +618,36 @@ footer{margin-top:0}
   }
 }
 
+/* ============ Section overview (landing) pages ============ */
+.ov-lede{
+  color:var(--text-soft);max-width:46rem;
+  font-size:1.08rem;line-height:1.75;margin:0 0 1.6rem;
+}
+.ov-lede strong{color:var(--text)}
+/* a quiet cue pointing back to the sidebar tabs */
+.ov-nav{
+  display:inline-flex;align-items:center;gap:.6rem;margin:0;
+  font-family:var(--font-mono);font-size:.85rem;color:var(--text-mute);
+  padding:.55rem .9rem;border:1px solid var(--line);border-radius:var(--r-pill);
+  background:hsl(var(--bg-h) 12% 10% / .5);
+}
+.ov-nav i{
+  color:var(--gold-dim);
+  animation:ovNudge 1.8s var(--ease) infinite;
+}
+@keyframes ovNudge{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(-4px)}
+}
+@media (prefers-reduced-motion:reduce){.ov-nav i{animation:none}}
+
+/* sidebar title highlight when sitting on the section overview */
+.side-home.active{
+  color:var(--gold);
+  background:hsl(var(--gold-h) var(--gold-s) var(--gold-l) / .12);
+}
+.side-home.active .tilde{color:var(--gold)}
+
 </style>
 
 </head>
@@ -589,10 +659,10 @@ footer{margin-top:0}
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about" data-section="about">About</a></li>
-      <li><a href="#medlab" data-section="experience">Experience</a></li>
-      <li><a href="#masters-cs" data-section="education">Education</a></li>
-      <li><a href="#proj-ml" data-section="projects">Projects</a></li>
-      <li><a href="#rowing" data-section="life">Life</a></li>
+      <li><a href="#experience-overview" data-section="experience">Experience</a></li>
+      <li><a href="#education-overview" data-section="education">Education</a></li>
+      <li><a href="#projects-overview" data-section="projects">Projects</a></li>
+      <li><a href="#life-overview" data-section="life">Life</a></li>
       <li><a href="#contact" data-section="contact">Contact</a></li>
     </ul>
   </div>
@@ -635,6 +705,11 @@ footer{margin-top:0}
   <div class="term-hint">try: <code>help</code> · <code>ls</code> · <code>cd experience/medlab</code> · or just ask “what does he do at MedLab?”</div>
 </div>
 
+</article>
+<article class="panel" id="panel-experience-overview" data-section="experience">
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Experience</div><h2>Experience at a glance</h2></div></div>
+<p class="ov-lede">From the wet lab to production machine learning. Kostas began in <strong>experimental and computational chemistry</strong> — synthesis, NMR, and DFT — then moved into <strong>applied AI</strong>, building the MLOps tooling that keeps medical machine-learning traceable and reproducible.</p>
+<p class="ov-nav"><i class="fas fa-arrow-left"></i> Choose a role on the left to dive in.</p>
 </article>
 <article class="panel" id="panel-medlab" data-section="experience">
 <div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">Experience</div><h2>AI Developer — MedLab</h2><p>Production MLOps for medical AI, funded by FORTH.</p></div><div class="logos panel-head-carousel" data-logos="medlab" aria-label="Experience organization logos"></div></div>
@@ -712,6 +787,11 @@ footer{margin-top:0}
         </div>
       </div>
         </div>
+</article>
+<article class="panel" id="panel-education-overview" data-section="education">
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Education</div><h2>The academic journey</h2></div></div>
+<p class="ov-lede">A <strong>BSc</strong> and <strong>MSc in Chemistry</strong> at the University of Ioannina, then a second master's — an <strong>MSc in Computer Science &amp; Engineering</strong> on the Data Science track. A steady stream of specializations and open courses turned a chemist into a data scientist.</p>
+<p class="ov-nav"><i class="fas fa-arrow-left"></i> Choose a milestone on the left to dive in.</p>
 </article>
 <article class="panel" id="panel-masters-cs" data-section="education">
 <div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">Education</div><h2>MSc in Computer Science &amp; Engineering</h2><p>Data Science and Engineering track — University of Ioannina, 2024–present.</p></div><div class="logos panel-head-carousel" data-logos="masters-cs" aria-label="Education organization logos"></div></div>
@@ -848,6 +928,11 @@ footer{margin-top:0}
       </div>
         </div>
 </article>
+<article class="panel" id="panel-projects-overview" data-section="projects">
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Projects</div><h2>What he builds</h2></div></div>
+<p class="ov-lede">A portfolio that spans the stack — <strong>machine learning</strong>, <strong>data management</strong>, <strong>classical AI</strong>, and <strong>scientific computing</strong> — mixing Python modelling, low-level C/C++, and chemistry-driven optimization. Most live on GitHub with reports.</p>
+<p class="ov-nav"><i class="fas fa-arrow-left"></i> Pick a category on the left to dive in.</p>
+</article>
 <article class="panel" id="panel-proj-ml" data-section="projects">
 <div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Projects</div><h2>Machine Learning</h2><p>Regression, dimensionality reduction, and model tuning.</p></div></div>
 <div class="grid-2">
@@ -948,62 +1033,81 @@ footer{margin-top:0}
       </div>
     </div>
 </article>
+<article class="panel" id="panel-life-overview" data-section="life">
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Life</div><h2>Beyond the work</h2></div></div>
+<p class="ov-lede">The thread through everything is <strong>discipline and pattern</strong>: a decade of <strong>competitive rowing</strong>, a pull toward the <strong>sciences and data</strong>, and now <strong>cycling, weightlifting, and guitar</strong>.</p>
+<p class="ov-nav"><i class="fas fa-arrow-left"></i> Pick a chapter on the left to dive in.</p>
+</article>
 <article class="panel" id="panel-rowing" data-section="life">
 <div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Life</div><h2>Competitive Rowing Legacy</h2></div></div>
-<div class="life-block">
+<div class="card life-card">
       <div class="life-text">
-        <h3><i class="fas fa-water" style="color:var(--gold);margin-right:.5rem"></i>Competitive Rowing Legacy</h3>
+        <h3><i class="fas fa-water"></i>Competitive Rowing Legacy</h3>
         <p>Rowing runs in the Vardakas family. Following my father <a href="https://worldrowing.com/athlete/thomas-vardakas?id=35371" target="_blank" rel="noopener">Thomas Vardakas</a>, an accomplished competitive rower himself, I found my calling on the water at age 12 — and stayed for a decade of dedication, discipline, and achievement.</p>
-        <div class="medals">
-          <span class="medal"><b>17×</b> 🥇 Greek Gold</span>
-          <span class="medal"><b>6×</b> 🥈 Silver</span>
-          <span class="medal"><b>1×</b> 🥉 Bronze</span>
-          <span class="medal"><b>4th</b> 🌍 World Championships, Rio 2015</span>
-        </div>
-        <p>Balkan Championship titles in Kastoria, Bosnia, and Azerbaijan; podiums in Belgrade and Piedeluco. Rowing taught me precision, teamwork, and pushing beyond perceived limits — qualities that now fuel how I approach complex data problems. <a href="https://worldrowing.com/athlete/konstantinos-vardakas?id=46867" target="_blank" rel="noopener">World Rowing profile →</a></p>
+        <table class="comp-table" aria-label="Competition results">
+          <thead><tr><th>Year</th><th>Competition</th><th class="comp-loc">Location</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>2011–22</td><td>Greek National Championships</td><td class="comp-loc">Greece</td><td>17× 🥇 &nbsp;6× 🥈 &nbsp;1× 🥉</td></tr>
+            <tr><td>2016</td><td>Balkan Championships</td><td class="comp-loc">Kastoria, Greece</td><td>1st &amp; 2nd</td></tr>
+            <tr><td>2015</td><td>World Rowing Championships</td><td class="comp-loc">Rio de Janeiro, Brazil</td><td>4th</td></tr>
+            <tr><td>2015</td><td>World Regatta</td><td class="comp-loc">Piediluco, Italy</td><td>1st &amp; 3rd</td></tr>
+            <tr><td>2014</td><td>Balkan Championships</td><td class="comp-loc">Bosnia &amp; Azerbaijan</td><td>1st &amp; 3rd</td></tr>
+            <tr><td>2013</td><td>Balkan Championships</td><td class="comp-loc">Belgrade, Serbia</td><td>2× 2nd</td></tr>
+          </tbody>
+        </table>
+        <p>Rowing taught me precision, teamwork, and pushing beyond perceived limits — qualities that now fuel how I approach complex data problems. <a href="https://worldrowing.com/athlete/konstantinos-vardakas?id=46867" target="_blank" rel="noopener">World Rowing profile →</a></p>
       </div>
       <div class="life-media">
-        <figure><img src="imgs/rowing_action.jpeg" alt="Konstantinos rowing in competition" loading="lazy"><figcaption>In action during a championship race</figcaption></figure>
-        <figure><img src="imgs/award_ceremony.jpg" alt="Award ceremony moment" loading="lazy"><figcaption>Victory moment at the podium</figcaption></figure>
+        <figure><img src="imgs/rowing_action.jpeg" alt="Konstantinos rowing in competition" width="640" height="426" loading="lazy"><figcaption>In action during a championship race</figcaption></figure>
+        <figure><img src="imgs/award_ceremony.jpg" alt="Award ceremony moment" width="1184" height="666" loading="lazy"><figcaption>Victory moment at the podium</figcaption></figure>
       </div>
     </div>
 </article>
 <article class="panel" id="panel-science" data-section="life">
 <div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Life</div><h2>The Science &amp; Data Awakening</h2></div></div>
-<div class="life-block">
+<div class="card life-card">
       <div class="life-text">
-        <h3><i class="fas fa-atom" style="color:var(--gold);margin-right:.5rem"></i>The Science &amp; Data Awakening</h3>
+        <h3><i class="fas fa-atom"></i>The Science &amp; Data Awakening</h3>
         <p>After school I was drawn to the elegant complexity of the natural sciences and the power of data-driven discovery — not just the theories, but the systematic approach to intricate problems through experiment and computation.</p>
         <p>Chemistry became my gateway to how the world works at the molecular level; data science opened up extracting insight from complex datasets. The analytical mindset from rowing complemented both — and that dual passion naturally evolved into building predictive models and AI-driven solutions for real-world challenges.</p>
+        <div class="tagrow">
+          <span class="tag">Synthesis</span><span class="tag">NMR &amp; spectroscopy</span><span class="tag">DFT</span><span class="tag">Data analysis</span><span class="tag">Machine learning</span>
+        </div>
       </div>
       <div class="life-media">
-        <figure><img src="imgs/lab.jpg" alt="Konstantinos working in the laboratory" loading="lazy"><figcaption>Deep in research mode</figcaption></figure>
+        <figure class="tall"><img src="imgs/lab.jpg" alt="Konstantinos working in the laboratory" width="2328" height="3279" loading="lazy"><figcaption>Deep in research mode</figcaption></figure>
       </div>
     </div>
 </article>
 <article class="panel" id="panel-active" data-section="life">
 <div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Life</div><h2>Staying Active</h2></div></div>
-<div class="life-block">
+<div class="card life-card">
       <div class="life-text">
-        <h3><i class="fas fa-person-biking" style="color:var(--gold);margin-right:.5rem"></i>Staying Active</h3>
+        <h3><i class="fas fa-person-biking"></i>Staying Active</h3>
         <p>The competitive spirit never leaves you. My rowing days may be behind me, but the same energy now goes into cycling and weightlifting — the perfect counterbalance to long hours of coding and analysis.</p>
         <p>There's something therapeutic about the rhythm of a mountain ride or the focused intensity of lifting: my way of maintaining the physical and mental discipline rowing instilled in me.</p>
+        <div class="tagrow">
+          <span class="tag">Cycling</span><span class="tag">Weightlifting</span><span class="tag">Mountain routes</span>
+        </div>
       </div>
       <div class="life-media">
-        <figure><img src="imgs/bike.jpg" alt="Konstantinos cycling" loading="lazy"><figcaption>Weekend cycling adventures</figcaption></figure>
+        <figure class="square"><img src="imgs/bike.jpg" alt="Konstantinos cycling" width="3000" height="3139" loading="lazy"><figcaption>Weekend cycling adventures</figcaption></figure>
       </div>
     </div>
 </article>
 <article class="panel" id="panel-music" data-section="life">
 <div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Life</div><h2>Musical Discovery</h2></div></div>
-<div class="life-block">
+<div class="card life-card">
       <div class="life-text">
-        <h3><i class="fas fa-guitar" style="color:var(--gold);margin-right:.5rem"></i>Musical Discovery</h3>
+        <h3><i class="fas fa-guitar"></i>Musical Discovery</h3>
         <p>2024 brought an unexpected addition: the guitar. Casual curiosity became genuine passion — there's a beautiful parallel between learning musical patterns and data patterns. Both demand patience, practice, and the ability to hear harmony in complexity.</p>
         <p>It's a creative outlet completely different from my scientific work, yet surprisingly complementary: mastery in any field rests on the same fundamentals.</p>
+        <div class="tagrow">
+          <span class="tag">Acoustic guitar</span><span class="tag">Chord progressions</span><span class="tag">Since 2024</span>
+        </div>
       </div>
       <div class="life-media">
-        <figure><img src="imgs/guitar.jpeg" alt="Konstantinos with guitar" loading="lazy"><figcaption>Latest musical journey</figcaption></figure>
+        <figure class="tall"><img src="imgs/guitar.jpeg" alt="Konstantinos with guitar" width="1536" height="2040" loading="lazy"><figcaption>Latest musical journey</figcaption></figure>
       </div>
     </div>
 </article>
@@ -1062,21 +1166,25 @@ env.backends.onnx.wasm.numThreads = 1;
   const SECTIONS = {
     about:      { title: "About",      items: [{ id:"about", label:"About me", icon:"fa-user" }] },
     experience: { title: "Experience", items: [
+      { id:"experience-overview", label:"Overview", icon:"fa-list", hidden:true },
       { id:"medlab", label:"AI Developer · MedLab", icon:"fa-laptop-medical" },
       { id:"research-chemist", label:"Research Chemist", icon:"fa-flask" },
       { id:"publications-theses", label:"Publications & Theses", icon:"fa-feather-pointed" }]},
     education:  { title: "Education", items: [
+      { id:"education-overview", label:"Overview", icon:"fa-list", hidden:true },
       { id:"masters-cs", label:"MSc Computer Science", icon:"fa-laptop-code" },
       { id:"masters-chem", label:"MSc Chemistry", icon:"fa-atom" },
       { id:"bachelor", label:"BSc Chemistry", icon:"fa-graduation-cap" },
       { id:"certifications", label:"Certifications", icon:"fa-certificate" },
       { id:"additional-courses", label:"Additional Courses", icon:"fa-book-open" }]},
     projects:   { title: "Projects", items: [
+      { id:"projects-overview", label:"Overview", icon:"fa-list", hidden:true },
       { id:"proj-ml", label:"Machine Learning", icon:"fa-brain" },
       { id:"proj-cdm", label:"Data Management", icon:"fa-database" },
       { id:"proj-ai", label:"Artificial Intelligence", icon:"fa-robot" },
       { id:"proj-chem", label:"Chemistry & Optimization", icon:"fa-dna" }]},
     life:       { title: "Life", items: [
+      { id:"life-overview", label:"Overview", icon:"fa-list", hidden:true },
       { id:"rowing", label:"Rowing", icon:"fa-water" },
       { id:"science", label:"Science & Data", icon:"fa-atom" },
       { id:"active", label:"Staying Active", icon:"fa-person-biking" },
@@ -1097,9 +1205,16 @@ env.backends.onnx.wasm.numThreads = 1;
   /* ---------- sidebar render ---------- */
   function renderSide(section, activeId) {
     const sec = SECTIONS[section];
-    sideTitle.innerHTML = `<span class="tilde">~/</span>${section}`;
+    /* the section root: its overview if it has one, else its first panel.
+       making the title clickable gives a way back to the general view. */
+    const rootId = (sec.items.find(it => /-overview$/.test(it.id)) || sec.items[0]).id;
+    /* on the overview itself, mark the title active so it reads as "you are here". */
+    const onRoot = activeId === rootId && /-overview$/.test(rootId);
+    sideTitle.innerHTML =
+      `<a class="side-home${onRoot ? " active" : ""}" href="#${rootId}"><span class="tilde">~/</span>${section}</a>`;
     sideList.innerHTML = "";
     sec.items.forEach(it => {
+      if (it.hidden) return;
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = "#" + it.id;
@@ -1126,28 +1241,20 @@ env.backends.onnx.wasm.numThreads = 1;
     renderSide(section, id);
     topLinks.forEach(a => a.classList.toggle("active", a.dataset.section === section));
 
-    /* solo sections (single panel): hide sidebar, full width */
-    const solo = SECTIONS[section].items.length < 2;
+    /* solo sections (single visible panel): hide sidebar, full width */
+    const visibleCount = SECTIONS[section].items.filter(it => !it.hidden).length;
+    const solo = visibleCount < 2;
     document.querySelector(".app").classList.toggle("solo", solo);
 
-    /* directory breadcrumb: Section / Subcategory */
-    const crumbs = document.getElementById("crumbs");
-    if (solo) {
-      crumbs.innerHTML = "";
-    } else {
-      const first = SECTIONS[section].items[0].id;
-      crumbs.innerHTML =
-        `<span class="dollar">$</span>` +
-        `<a href="#about">~</a><span class="sep">/</span>` +
-        `<a href="#${first}">${section}</a><span class="sep">/</span>` +
-        `<span class="cur">${id}</span>`;
-    }
+    /* breadcrumb removed — sidebar carries the path; clear any stale content */
+    document.getElementById("crumbs").innerHTML = "";
 
     /* gradual appearance: stagger the panel's building blocks */
     if (!reduceMotion) {
       const units = target.querySelectorAll(
         ":scope > .panel-head, :scope > .card, .grid-2 > .card, " +
-        ".about-grid > *, :scope > .terminal, .life-block > *, .contact-grid > .card");
+        ":scope > .ov-lede, :scope > .ov-nav, " +
+        ".about-grid > *, :scope > .terminal, .contact-grid > .card");
       let k = 0;
       units.forEach(el => {
         el.style.animation = "none";
@@ -1566,13 +1673,17 @@ env.backends.onnx.wasm.numThreads = 1;
         case "ls": {
           if (!arg) { typeOut(Object.keys(SECTIONS).map(x => x + "/").join("  ")); return; }
           const sec = SECTIONS[arg.split("/")[0]];
-          typeOut(sec ? sec.items.map(it => it.id).join("  ") : "ls: cannot access '" + arg + "': No such directory");
+          typeOut(sec ? sec.items.filter(it => !it.hidden).map(it => it.id).join("  ") : "ls: cannot access '" + arg + "': No such directory");
           return;
         }
         case "cd": {
           if (!arg || arg === "~") { typeOut("already home :)"); return; }
           const target = PATHS[arg.toLowerCase()];
-          if (target) { typeOut("→ ~/" + (PANEL_TO_SECTION[target]) + "/" + target, () => show(target, true)); }
+          if (target) {
+            const sec = PANEL_TO_SECTION[target];
+            const path = /-overview$/.test(target) ? "~/" + sec : "~/" + sec + "/" + target;
+            typeOut("→ " + path, () => show(target, true));
+          }
           else typeOut("cd: no such file or directory: " + arg);
           return;
         }
