@@ -528,6 +528,11 @@ body{overflow-y:scroll}
 .cursor{display:inline-block;width:.6ch;height:1.05em;background:var(--gold);
   vertical-align:text-bottom;animation:blink 1.1s steps(1) infinite;margin-left:1px}
 @keyframes blink{50%{opacity:0}}
+/* while answering a (Y/n) prompt, hide the bottom input row so the answer reads
+   inline on the question line. kept in the DOM + focusable (not display:none). */
+#terminal.confirming .term-input-row{
+  position:absolute;left:-9999px;width:1px;height:0;overflow:hidden;opacity:0;
+}
 @media (prefers-reduced-motion:reduce){.cursor{animation:none}}
 .term-hint{border-top:1px solid var(--line);padding:.55rem 1.15rem .7rem;color:var(--text-mute);font-size:.75rem;font-family:var(--font-mono)}
 .term-hint code{color:var(--gold-dim)}
@@ -1014,7 +1019,7 @@ footer{margin-top:0}
     </div>
 </article>
 <article class="panel" id="panel-proj-chem" data-section="projects">
-<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Projects</div><h2>Chemistry &amp; Optimization</h2><p>Kinetic modelling and genetic algorithms.</p></div></div>
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Projects</div><h2>Computational Chemistry</h2><p>Kinetic modelling from spectroscopic data.</p></div></div>
 <div class="grid-2">
       <div class="card proj">
         <h4>Photodegradation Kinetics Modeling</h4>
@@ -1023,6 +1028,11 @@ footer{margin-top:0}
           <a href="https://github.com/KonstantinosVard/Photodegradation-Kinetics/tree/master" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
         </div>
       </div>
+    </div>
+</article>
+<article class="panel" id="panel-proj-opt" data-section="projects">
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">Projects</div><h2>Optimization</h2><p>Genetic algorithms and metaheuristics.</p></div></div>
+<div class="grid-2">
       <div class="card proj">
         <h4>Genetic Algorithms in C</h4>
         <p>GA implementations for the Travelling Salesman Problem, Vehicle Routing, N-Queens, and Image Reconstruction.</p>
@@ -1142,19 +1152,11 @@ footer{margin-top:0}
 </footer>
 
 <script type="module">
-import { pipeline, env } from "./vendor/transformers.min.js";
-
-env.localModelPath = new URL("./models/", document.baseURI).href;
-env.allowLocalModels = true;
-env.allowRemoteModels = false;
-// env.useBrowserCache = true;
-
-// Use the WASM runtime stored in ./vendor/
-env.backends.onnx.wasm.wasmPaths =
-  new URL("./vendor/", document.baseURI).href;
-
-// GitHub Pages is not cross-origin isolated.
-env.backends.onnx.wasm.numThreads = 1;
+// Question-answering lives in its own modules so it can grow without bloating
+// this file: qa-data.js (the Q&A entries) + qa-engine.js (the search model).
+// Both are preloaded as part of the module graph — no runtime fetch.
+import { answer } from "./qa-engine.js";
+import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js";
 
 (() => {
   "use strict";
@@ -1182,7 +1184,8 @@ env.backends.onnx.wasm.numThreads = 1;
       { id:"proj-ml", label:"Machine Learning", icon:"fa-brain" },
       { id:"proj-cdm", label:"Data Management", icon:"fa-database" },
       { id:"proj-ai", label:"Artificial Intelligence", icon:"fa-robot" },
-      { id:"proj-chem", label:"Chemistry & Optimization", icon:"fa-dna" }]},
+      { id:"proj-chem", label:"Computational Chemistry", icon:"fa-dna" },
+      { id:"proj-opt", label:"Optimization", icon:"fa-diagram-project" }]},
     life:       { title: "Life", items: [
       { id:"life-overview", label:"Overview", icon:"fa-list", hidden:true },
       { id:"rowing", label:"Rowing", icon:"fa-water" },
@@ -1193,6 +1196,27 @@ env.backends.onnx.wasm.numThreads = 1;
   };
   const PANEL_TO_SECTION = {};
   Object.entries(SECTIONS).forEach(([s, v]) => v.items.forEach(it => PANEL_TO_SECTION[it.id] = s));
+
+  /* Build the `cat` file map from the panels themselves, so the text shown by
+     `cat section/id.txt` always matches the page. Title + the head subtitle
+     (falling back to the first intro/body paragraph). Overviews are skipped. */
+  const SECTION_FILES = {};
+  document.querySelectorAll(".panel").forEach(panel => {
+    const id = panel.id.replace(/^panel-/, "");
+    const section = panel.dataset.section;
+    if (!section || /-overview$/.test(id)) return;
+    const norm = s => (s || "").replace(/\s+/g, " ").trim();
+    const title = norm(panel.querySelector(".panel-head h2")?.textContent) || id;
+    let sub = norm(panel.querySelector(".panel-head-copy > p")?.textContent);
+    if (!sub) sub = norm(panel.querySelector(".ov-lede")?.textContent);
+    if (!sub) sub = norm(panel.querySelector(".card p, p")?.textContent);
+    let text = sub ? title + " — " + sub : title;
+    if (id === "about") {
+      // the About panel has no head subtitle; give it a proper one-liner.
+      text = "Konstantinos Vardakas — Data Scientist & Machine Learning Engineer, with roots in chemistry.";
+    }
+    SECTION_FILES[section + "/" + id] = text;
+  });
 
   const panels = [...document.querySelectorAll(".panel")];
   const sideList = document.getElementById("sideList");
@@ -1229,6 +1253,9 @@ env.backends.onnx.wasm.numThreads = 1;
 
   /* ---------- panel switch ---------- */
   let current = null;
+  /* assigned by the terminal block; lets show() clear the terminal on returning to ~/about */
+  let resetTerminal = null;
+
   function show(id, push) {
     const target = document.getElementById("panel-" + id);
     if (!target || id === current) return;
@@ -1263,6 +1290,10 @@ env.backends.onnx.wasm.numThreads = 1;
       });
     }
     if (push && "#" + id !== location.hash) history.pushState(null, "", "#" + id);
+
+    /* returning to ~/about: reset the terminal to a clean slate */
+    if (id === "about" && typeof resetTerminal === "function") resetTerminal();
+
     const pane = document.getElementById("panels");
     const scroller = getComputedStyle(pane).overflowY === "auto" ? pane : window;
     scroller.scrollTo({ top: 0, behavior: push ? "smooth" : "auto" });
@@ -1302,273 +1333,12 @@ env.backends.onnx.wasm.numThreads = 1;
   if (termBody && termInput) {
     const PS1 = '<span class="u">visitor@kvardakas</span>:<span class="p">~/about</span>$ ';
 
-    /*
-      Semantic portfolio documents.
-
-      `searchText` is embedded by the local browser model and used for matching.
-      `answer` is the grounded response shown to the visitor. Keeping the answer
-      curated prevents the chatbot from inventing résumé facts.
-    */
-    const PORTFOLIO_DOCS = [
-      {
-        id: "about",
-        searchText: `
-          Who is Konstantinos Vardakas? Introduce Kostas and describe his background.
-          Konstantinos is a Data Scientist and Machine Learning Engineer at MedLab,
-          University of Ioannina. He has an MSc in Chemistry and is pursuing an MSc
-          in Computer Science, Data Science and Engineering. His background combines
-          chemistry, machine learning, data science, optimization and medical AI.
-        `,
-        answer: "Konstantinos Vardakas — Data Scientist & ML Engineer at MedLab (University of Ioannina).\nMSc in Chemistry (GPA 9.80/10), now pursuing an MSc in Computer Science: Data Science & Engineering.\nA chemist who learned to think in gradients and gradients of gradients."
-      },
-      {
-        id: "medlab",
-        searchText: `
-          What is his current job, work, role or employment? What does he do at MedLab?
-          Since March 2025 he has worked as an AI Developer at the Unit of Medical
-          Technology and Intelligent Systems, MedLab. He builds and tests AIPassport,
-          an MLOps library funded by FORTH. His work includes end-to-end ML pipelines,
-          DVC data versioning, MLflow experiment tracking, MinIO storage, Keycloak
-          authentication, traceability, reproducibility and bias detection.
-        `,
-        answer: "Since 03/2025 he's an AI Developer at MedLab, building and testing AIPassport —\nan MLOps library funded by FORTH. He runs end-to-end ML pipelines to validate the system:\ndata versioning (DVC), experiment tracking (MLflow), storage (MinIO), auth (Keycloak),\nplus a modular bias-detection component for fairness checks.\n→ cd experience/medlab"
-      },
-      {
-        id: "research-chemist",
-        searchText: `
-          What chemistry, wet-lab or NMR research has he done? Research Chemist work,
-          fatty acids, serum albumin, Bcl-2, cancer cell cytotoxicity, solvent isotope
-          effects, acid-base titration, pKa in water and heavy water, Python curve fitting.
-          In 2023 he worked on HFRI-funded in-cell NMR research and created a Python
-          model for single and dual sigmoid titration curves.
-        `,
-        answer: "In 2023 he worked as a Research Chemist (HFRI-funded): in-cell NMR studies of fatty acids\nwith serum albumin & Bcl-2, in vitro cytotoxicity in cancer cell lines, and a Python model\nfitting single/dual-sigmoid titration curves to resolve pKa values in H2O vs D2O.\n→ cd experience/research-chemist"
-      },
-      {
-        id: "education",
-        searchText: `
-          What did he study? Education, university, degrees and academic background.
-          University of Ioannina. BSc Chemistry completed in 2022, top twelve percent,
-          thesis ten out of ten. MSc Chemistry completed in 2024 with GPA 9.80 out of
-          ten and thesis ten out of ten. MSc Computer Science and Engineering, Data
-          Science and Engineering track, from 2024 to present.
-        `,
-        answer: "All at the University of Ioannina:\n  BSc Chemistry (2022, top 12%, thesis 10/10)\n  MSc Chemistry (2024, GPA 9.80/10, thesis 10/10)\n  MSc Computer Science — Data Science & Engineering (2024–present)\n→ cd education/masters-cs"
-      },
-      {
-        id: "publications",
-        searchText: `
-          Publications, papers, manuscripts, conference presentations, invited talks,
-          theses, xanthone photoinitiators, benzoxazole thioethers, acrylic or MMA
-          polymerization, spectroscopy, DFT, TD-DFT, deuterium isotope effects and pKa.
-          Invited talk at the Hellenic Polymer Society conference in December 2025 and
-          manuscripts in preparation during 2026.
-        `,
-        answer: "Invited talk at the 15th Hellenic Polymer Society Conference (12/2025) on benzoxazole\nthioether photoinitiators; two manuscripts in preparation (2026): xanthone photoinitiators\nand deuterium isotope effects on weak-acid dissociation (NMR + DFT).\n→ cd experience/publications-theses"
-      },
-      {
-        id: "certifications",
-        searchText: `
-          Certifications, online courses and independent learning. Coursera,
-          DeepLearning.AI, Stanford, IBM, Udemy, Machine Learning Specialization,
-          Deep Learning Specialization, AI for Medicine, Mathematics for Machine
-          Learning, IBM Data Science, feature selection, MIT OpenCourseWare,
-          Cornell CS4780, linear algebra, calculus and StatQuest.
-        `,
-        answer: "Specializations: Mathematics for ML, Machine Learning (Stanford/DLAI), Deep Learning,\nAI for Medicine, IBM Data Science Professional Certificate, Feature Selection (Udemy) —\nplus MIT OCW Linear Algebra & Calculus, Cornell CS4780, and a lot of StatQuest.\n→ cd education/certifications"
-      },
-      {
-        id: "projects",
-        searchText: `
-          What projects has he built? GitHub portfolio and coding projects. Advanced
-          regression, PCA, autoencoders, Fashion-MNIST, dimensionality reduction,
-          R-trees, Quad-trees, spatial indexes, relational algebra, containment and
-          relevance queries, UCS and A-star maze search, Minimax, photodegradation
-          kinetics and genetic algorithms in C for TSP, VRP, N-Queens and images.
-        `,
-        answer: "Highlights: advanced regression & dimensionality reduction (ML), R-trees vs Quad-trees,\nrelational algebra operators, containment/relevance queries (data management),\nUCS vs A* maze search, Minimax game (AI), photodegradation kinetics, and\ngenetic algorithms in C (TSP, VRP, N-Queens, image reconstruction).\n→ cd projects/proj-ml  |  github.com/KonstantinosVard"
-      },
-      {
-        id: "skills",
-        searchText: `
-          What are his technical skills, programming languages, tools and technology
-          stack? Python for modelling, machine learning and data science, C and C++
-          for algorithms and data structures, SQL, Linux, TensorFlow, DVC, MLflow,
-          MinIO, Keycloak, MLOps, DFT and scientific computing.
-        `,
-        answer: "Python (modelling, ML, data), C & C++ (algorithms, data structures), SQL,\nDVC · MLflow · MinIO · Keycloak, TensorFlow, DFT software, and enough Linux\nto feel at home in this terminal."
-      },
-      {
-        id: "rowing",
-        searchText: `
-          Did he row or compete as an athlete? Rowing career, sports, championships,
-          medals and results. A decade of competitive rowing, seventeen Greek gold
-          medals, six silver medals, one bronze medal, Balkan titles, father Thomas
-          Vardakas, and fourth place at the 2015 World Rowing Championships in Rio.
-        `,
-        answer: "A decade of competitive rowing (it runs in the family — his father Thomas rowed too):\n17 Greek golds, 6 silvers, 1 bronze; Balkan titles in 3 countries;\n4th place at the 2015 World Rowing Championships in Rio.\n→ cd life/rowing"
-      },
-      {
-        id: "music",
-        searchText: `
-          Does he play music or guitar? Musical hobbies and instruments. He started
-          learning guitar in 2024 and connects musical patterns with data patterns,
-          patience, practice, creativity and harmony.
-        `,
-        answer: "Since 2024 he's been learning guitar — he says musical patterns and data patterns\ndemand the same things: patience, practice, and hearing harmony in complexity.\n→ cd life/music"
-      },
-      {
-        id: "active",
-        searchText: `
-          What does he do in his free time? Hobbies, exercise, fitness, cycling,
-          mountain biking, gym, lifting and weightlifting. After competitive rowing,
-          he stays active through cycling and weight training, alongside guitar.
-        `,
-        answer: "Post-rowing energy goes into cycling through the mountains and weightlifting —\nthe counterbalance to long hours of coding. Plus guitar since 2024.\n→ cd life/active"
-      },
-      {
-        id: "contact",
-        searchText: `
-          How can someone contact, hire, reach or collaborate with Konstantinos?
-          Email, LinkedIn and GitHub contact details. Email kostasvard98@gmail.com,
-          LinkedIn profile and GitHub KonstantinosVard. Professional collaborations,
-          recruiting, hiring and machine learning discussions.
-        `,
-        answer: "email: kostasvard98@gmail.com\nlinkedin: linkedin.com/in/konstantinos-vardakas-a4536b295\ngithub: github.com/KonstantinosVard\nHe welcomes collaborations and ML conversations. → cd contact"
-      },
-      {
-        id: "location",
-        searchText: `
-          Where is he based, located or living? Konstantinos is based in Ioannina,
-          Greece, where the University of Ioannina and MedLab are located.
-        `,
-        answer: "Based in Ioannina, Greece — home of the University of Ioannina, MedLab, and\nsome excellent cycling routes around the lake."
-      },
-      {
-        id: "age",
-        searchText: `
-          How old is he? What is his age, birth year or birthday? Personal age question.
-          The portfolio does not explicitly state an exact birthday or age.
-        `,
-        answer: "His email hints at '98 ;) — but you'd have to ask him yourself."
-      },
-      {
-        id: "career-path",
-        searchText: `
-          Why did he move from chemistry to data science and machine learning? Career
-          transition, interdisciplinary path, molecules to models. Rowing developed
-          discipline, chemistry developed scientific rigor, and computational work
-          led naturally toward data, optimization, AI and machine learning.
-        `,
-        answer: "Rowing taught discipline, chemistry taught rigor, and both led to data:\nthe systematic decoding of complex systems. The move from molecules to models\nwas less a switch and more a natural reaction."
-      }
-    ];
-
-    // The INT8 file is about 23 MB, substantially smaller than the previous Q4 file.
-    const MODEL_ID = "Xenova/all-MiniLM-L6-v2";
-    const MODEL_DTYPE = "int8";
-    const CONFIDENCE_THRESHOLD = 0.28;
-    const INDEX_BATCH_SIZE = 4;
-    let semanticIndexPromise = null;
-    let semanticProgressListener = null;
-
-    function dotProduct(a, b) {
-      let total = 0;
-      for (let i = 0; i < a.length; i++) total += a[i] * b[i];
-      return total;
-    }
-
-    function formatBytes(value) {
-      if (!Number.isFinite(value) || value <= 0) return "";
-      const units = ["B", "KB", "MB", "GB"];
-      let size = value;
-      let unit = 0;
-      while (size >= 1024 && unit < units.length - 1) {
-        size /= 1024;
-        unit++;
-      }
-      return `${size.toFixed(unit >= 2 ? 1 : 0)} ${units[unit]}`;
-    }
-
-    function emitSemanticProgress(message) {
-      if (typeof semanticProgressListener === "function") {
-        semanticProgressListener(message);
-      }
-    }
-
-    function modelProgress(info) {
-      if (!info || typeof info !== "object") return;
-
-      if (info.status === "progress_total" || info.status === "progress") {
-        const percent = Number.isFinite(info.progress)
-          ? Math.max(0, Math.min(100, Math.round(info.progress)))
-          : null;
-        const loaded = formatBytes(info.loaded);
-        const total = formatBytes(info.total);
-        const amount = loaded && total ? ` · ${loaded} / ${total}` : "";
-        emitSemanticProgress(
-          `Loading model from this site${percent === null ? "" : `: ${percent}%`}${amount}`
-        );
-        return;
-      }
-
-      if (info.status === "initiate" || info.status === "download") {
-        emitSemanticProgress("Opening model files from this GitHub Pages site...");
-      } else if (info.status === "ready") {
-        emitSemanticProgress("Model loaded. Building the portfolio index...");
-      }
-    }
-
-    function allowBrowserPaint() {
-      return new Promise(resolve => requestAnimationFrame(() => resolve()));
-    }
-
-    async function createSemanticIndex() {
-      emitSemanticProgress("Starting the browser-only semantic model...");
-
-      const extractor = await pipeline("feature-extraction", MODEL_ID, {
-        dtype: MODEL_DTYPE,
-        device: "wasm",
-        progress_callback: modelProgress
-      });
-
-      const vectors = [];
-      const totalDocs = PORTFOLIO_DOCS.length;
-
-      // Smaller batches keep the page responsive and let the status text repaint.
-      for (let start = 0; start < totalDocs; start += INDEX_BATCH_SIZE) {
-        const end = Math.min(start + INDEX_BATCH_SIZE, totalDocs);
-        emitSemanticProgress(`Building portfolio index: ${start}/${totalDocs} sections...`);
-        await allowBrowserPaint();
-
-        const batchEmbeddings = await extractor(
-          PORTFOLIO_DOCS.slice(start, end).map(doc => doc.searchText),
-          { pooling: "mean", normalize: true }
-        );
-        vectors.push(...batchEmbeddings.tolist());
-      }
-
-      emitSemanticProgress(`Building portfolio index: ${totalDocs}/${totalDocs} sections...`);
-      await allowBrowserPaint();
-
-      return { extractor, vectors };
-    }
-
-    function getSemanticIndex(onProgress) {
-      semanticProgressListener = onProgress;
-
-      if (!semanticIndexPromise) {
-        semanticIndexPromise = createSemanticIndex().catch(error => {
-          // Permit another attempt if a temporary download or browser error occurs.
-          semanticIndexPromise = null;
-          throw error;
-        });
-      }
-
-      return semanticIndexPromise;
-    }
+    /* Q&A data + search engine now live in qa-data.js / qa-engine.js (answer is imported above). */
+    /* Built-in commands live in commands.js; build the name+alias lookup once. */
+    const COMMAND_INDEX = buildCommandIndex();
 
     const termRow = document.getElementById("termRow");
+    const terminal = document.getElementById("terminal");
     const print = (html, cls) => {
       const div = document.createElement("div");
       div.className = "term-line" + (cls ? " " + cls : "");
@@ -1586,7 +1356,7 @@ env.backends.onnx.wasm.numThreads = 1;
 
     let typing = false, finishTyping = null;
     function typeOut(text, done) {
-      if (reduceMotion) { print(linkify(text), "sys"); done && done(); return; }
+      if (reduceMotion) { const l = print(linkify(text), "sys"); done && done(); return l; }
       typing = true;
       const line = print("", "sys");
       let i = 0, timer = null;
@@ -1606,6 +1376,7 @@ env.backends.onnx.wasm.numThreads = 1;
         else finish();
       };
       step();
+      return line;
     }
 
     const PATHS = {};
@@ -1617,42 +1388,31 @@ env.backends.onnx.wasm.numThreads = 1;
       PATHS[sec] = v.items[0].id;
     });
 
-    async function answer(question, onProgress) {
-      const normalizedQuestion = question.trim().slice(0, 300);
-      if (!normalizedQuestion) return "Ask me something about Konstantinos.";
-
-      const { extractor, vectors } = await getSemanticIndex(onProgress);
-      onProgress("Understanding your question...");
-      await allowBrowserPaint();
-
-      const questionEmbedding = await extractor(normalizedQuestion, {
-        pooling: "mean",
-        normalize: true
-      });
-      const questionVector = questionEmbedding.tolist()[0];
-
-      let bestIndex = -1;
-      let bestScore = -Infinity;
-
-      for (let i = 0; i < vectors.length; i++) {
-        // Both vectors are normalized, so dot product equals cosine similarity.
-        const score = dotProduct(questionVector, vectors[i]);
-        if (score > bestScore) {
-          bestScore = score;
-          bestIndex = i;
-        }
-      }
-
-      if (bestIndex === -1 || bestScore < CONFIDENCE_THRESHOLD) {
-        return "Hmm, that's outside ~/about scope. I only answer questions about Kostas.\nTry: his work at MedLab, chemistry research, education, projects, rowing, or contact.\nOr type 'help' for commands.";
-      }
-
-      return PORTFOLIO_DOCS[bestIndex].answer;
-    }
+    /* when a command wants to navigate, we ask first; this holds the answer we're waiting for */
+    let pendingConfirm = null;
 
     async function run(raw) {
       const input = raw.trim();
+
+      /* ---- answering a pending "(Y/n)" confirmation ---- */
+      if (pendingConfirm) {
+        const { id, display, line, base } = pendingConfirm;
+        pendingConfirm = null;
+        terminal.classList.remove("confirming");
+        /* write the final answer inline on the question line (no caret) */
+        if (line) line.innerHTML = esc(base) + '<span class="cmd">' + esc(raw.trim()) + "</span>";
+        const ans = input.toLowerCase();
+        // capital Y is the default: empty input (just Enter) or y/yes accepts.
+        if (ans === "" || ans === "y" || ans === "yes") {
+          typeOut("→ " + display, () => show(id, true));
+        } else {
+          typeOut("cancelled — staying in ~/about.");
+        }
+        return;
+      }
+
       print(PS1 + '<span class="cmd">' + esc(input) + "</span>");
+
       if (!input) return;
       const [cmd, ...rest] = input.split(/\s+/);
       const arg = rest.join(" ").replace(/^~\/?/, "").replace(/\/+$/, "");
@@ -1661,109 +1421,129 @@ env.backends.onnx.wasm.numThreads = 1;
         .replace(/[?!.,]+$/g, "")
         .trim();
 
-      if (/^(what(?:'s| is) up|sup|how are you|how(?:'s| is) it going)$/.test(conversationalInput)) {
-        typeOut("all good here — browsing ~/about and ready to answer questions about Kostas.");
-        return;
+      /* small talk handled without the model */
+      for (const [re, reply] of SMALL_TALK) {
+        if (re.test(conversationalInput)) { typeOut(reply); return; }
       }
 
-      switch (cmd.toLowerCase()) {
-        case "help":
-          typeOut("ask anything about Kostas in plain words, or use:\n  ls [dir]          list sections / subsections\n  cd <dir>          jump there, e.g. cd experience/medlab\n  cat contact.txt   how to reach him\n  whoami · pwd · clear · sudo hire-kostas");
-          return;
-        case "ls": {
-          if (!arg) { typeOut(Object.keys(SECTIONS).map(x => x + "/").join("  ")); return; }
-          const sec = SECTIONS[arg.split("/")[0]];
-          typeOut(sec ? sec.items.filter(it => !it.hidden).map(it => it.id).join("  ") : "ls: cannot access '" + arg + "': No such directory");
+      /* ---- built-in commands (see commands.js) ---- */
+      const cmdDef = COMMAND_INDEX[cmd.toLowerCase()];
+      if (cmdDef) {
+        /* context handed to each command: pure data + small helpers, no DOM */
+        const ctx = {
+          arg, args: rest, rawInput: input,
+          dirs: () => Object.keys(SECTIONS),
+          listDir: name => {
+            const sec = SECTIONS[name];
+            return sec ? sec.items.filter(it => !it.hidden).map(it => it.id) : null;
+          },
+          resolve: path => {
+            const id = PATHS[path];
+            if (!id) return null;
+            const sec = PANEL_TO_SECTION[id];
+            const display = /-overview$/.test(id) ? "~/" + sec : "~/" + sec + "/" + id;
+            return { id, display };
+          },
+          files: SECTION_FILES,
+          contact: CONTACT
+        };
+
+        const result = cmdDef.run(ctx);
+        if (result != null) {
+          /* normalize: a bare string is just text; otherwise {text, then} */
+          const out = typeof result === "string" ? { text: result } : result;
+          const then = out.then;
+
+          /* perform any side effect the command asked for */
+          const doThen = () => {
+            if (!then) return;
+            if (then.type === "nav") {
+              /* ask before moving, then hide the bottom prompt and let the user
+                 answer "inline" on the question line. hide the row up-front (no
+                 flicker); arm the answer + caret once the question finishes typing. */
+              const sec = PANEL_TO_SECTION[then.id];
+              const display = /-overview$/.test(then.id) ? "~/" + sec : "~/" + sec + "/" + then.id;
+              const base = "Move to " + display + "? (Y/n) ";
+              terminal.classList.add("confirming");
+              const qline = typeOut(base.trimEnd(), () => {
+                pendingConfirm = { id: then.id, display, line: qline, base };
+                qline.innerHTML = esc(base) + '<span class="cursor"></span>';
+                termInput.value = "";
+                termInput.focus();
+              });
+            } else if (then.type === "clear") {
+              [...termBody.children].forEach(c => { if (c !== termRow) c.remove(); });
+            }
+          };
+
+          if (out.text != null && out.text !== "") typeOut(out.text, doThen);
+          else doThen();
           return;
         }
-        case "cd": {
-          if (!arg || arg === "~") { typeOut("already home :)"); return; }
-          const target = PATHS[arg.toLowerCase()];
-          if (target) {
-            const sec = PANEL_TO_SECTION[target];
-            const path = /-overview$/.test(target) ? "~/" + sec : "~/" + sec + "/" + target;
-            typeOut("→ " + path, () => show(target, true));
-          }
-          else typeOut("cd: no such file or directory: " + arg);
-          return;
-        }
-        case "cat":
-          if (/contact/.test(arg)) { typeOut("email: kostasvard98@gmail.com\nlinkedin: linkedin.com/in/konstantinos-vardakas-a4536b295\ngithub: github.com/KonstantinosVard"); }
-          else typeOut("cat: " + (arg || "") + ": No such file");
-          return;
-        case "pwd": typeOut("/home/visitor/about-kostas"); return;
-        case "whoami": typeOut("visitor — using a browser-only semantic search assistant about Kostas.\nNo backend, API key, or server-side inference is used."); return;
-        case "clear": [...termBody.children].forEach(c => { if (c !== termRow) c.remove(); }); return;
-        case "sudo": typeOut(/hire/.test(arg)
-          ? "[sudo] permission granted. Forwarding you to ~/contact ..."
-          : "visitor is not in the sudoers file. This incident will be reported (to Kostas).",
-          /hire/.test(arg) ? () => show("contact", true) : null); return;
-        case "exit": case "logout": typeOut("there's no escape — but you can browse the rest of the site ;)"); return;
-        case "echo": typeOut(rest.join(" ")); return;
-        case "hello": case "hi": case "hey": typeOut("hey! ask me anything about Kostas — try 'what does he do at MedLab?'"); return;
-        case "thanks": case "thank": typeOut("anytime. he's the one who did all the work though."); return;
-        default: {
-          const thinkingFrames = [
-            "thinking",
-            "thinking.",
-            "thinking..",
-            "thinking..."
-          ];
+        /* result == null → command declined; fall through to the model */
+      }
 
-          let thinkingFrame = 0;
-          const statusLine = print(thinkingFrames[thinkingFrame], "sys");
+      /* ---- nothing matched: ask the local AI model ---- */
+      {
+        const thinkingFrames = [
+          "asking konstantinos",
+          "asking konstantinos.",
+          "asking konstantinos..",
+          "asking konstantinos..."
+        ];
 
-          const thinkingTimer = window.setInterval(() => {
-            thinkingFrame = (thinkingFrame + 1) % thinkingFrames.length;
-            statusLine.textContent = thinkingFrames[thinkingFrame];
-            termBody.scrollTop = termBody.scrollHeight;
-          }, 450);
+        let thinkingFrame = 0;
+        const statusLine = print(thinkingFrames[thinkingFrame], "sys");
 
-          // Ignore detailed model download messages and keep showing "thinking..."
-          const updateStatus = () => {};
+        const thinkingTimer = window.setInterval(() => {
+          thinkingFrame = (thinkingFrame + 1) % thinkingFrames.length;
+          statusLine.textContent = thinkingFrames[thinkingFrame];
+          termBody.scrollTop = termBody.scrollHeight;
+        }, 450);
 
-          termInput.disabled = true;
-          termRow.setAttribute("aria-busy", "true");
-          termRow.style.opacity = ".45";
+        // Ignore detailed model download messages and keep showing "asking konstantinos..."
+        const updateStatus = () => {};
 
-          try {
-            const response = await answer(input, updateStatus);
+        termInput.disabled = true;
+        termRow.setAttribute("aria-busy", "true");
+        termRow.style.opacity = ".45";
 
-            window.clearInterval(thinkingTimer);
-            statusLine.remove();
+        try {
+          const response = await answer(input, updateStatus);
 
-            typeOut(response, () => {
-              termInput.disabled = false;
-              termRow.removeAttribute("aria-busy");
-              termRow.style.opacity = "";
-              termInput.focus();
-            });
-          } catch (error) {
-            window.clearInterval(thinkingTimer);
-            statusLine.remove();
+          window.clearInterval(thinkingTimer);
+          statusLine.remove();
 
-            console.error("Local semantic search failed:", error);
-
+          typeOut(response, () => {
             termInput.disabled = false;
             termRow.removeAttribute("aria-busy");
             termRow.style.opacity = "";
             termInput.focus();
+          });
+        } catch (error) {
+          window.clearInterval(thinkingTimer);
+          statusLine.remove();
 
-            const detail =
-              error instanceof Error ? error.message : String(error);
+          console.error("Local semantic search failed:", error);
 
-            typeOut(
-              "Something went wrong while thinking.\n" +
-              "Technical detail: " + detail + "\n" +
-              "The commands ls, cd, pwd and cat still work normally."
-            );
-          } finally {
-            window.clearInterval(thinkingTimer);
-            semanticProgressListener = null;
-          }
+          termInput.disabled = false;
+          termRow.removeAttribute("aria-busy");
+          termRow.style.opacity = "";
+          termInput.focus();
 
-          return;
+          const detail =
+            error instanceof Error ? error.message : String(error);
+
+          typeOut(
+            "Couldn't reach Konstantinos just now.\n" +
+            "Technical detail: " + detail + "\n" +
+            "The commands ls, cd, pwd and cat still work normally."
+          );
+        } finally {
+          window.clearInterval(thinkingTimer);
         }
+
+        return;
       }
     }
 
@@ -1783,12 +1563,34 @@ env.backends.onnx.wasm.numThreads = 1;
         if (hi < hist.length) { hi++; termInput.value = hist[hi] || ""; e.preventDefault(); }
       }
     });
+    /* while a (Y/n) is pending, mirror typing onto the question line in real time */
+    termInput.addEventListener("input", () => {
+      if (!pendingConfirm) return;
+      const { line, base } = pendingConfirm;
+      if (line) line.innerHTML = esc(base) + esc(termInput.value) + '<span class="cursor"></span>';
+    });
     document.getElementById("terminal").addEventListener("click", e => {
       if (!window.getSelection().toString() && e.target.tagName !== "A") termInput.focus();
     });
 
-    /* boot message */
-    typeOut("kvardakas-bot v2.2 — browser-only semantic search, fluent in one topic: Kostas.\nAsk in plain words ('does he row?') or type 'help' for commands. The first question loads about 23 MB from this site and caches it in the browser.");
+    /* boot message (also reused when the terminal is reset) */
+    const bootMessage = () =>
+      typeOut("kvardakas-bot v2.2 — browser-only semantic search, fluent in one topic: Kostas.\nAsk in plain words ('does he row?') or type 'help' for commands. The first question loads about 23 MB from this site and caches it in the browser.");
+
+    /* expose a reset so show() can clear the terminal on returning to ~/about */
+    resetTerminal = () => {
+      if (typing && finishTyping) finishTyping();
+      pendingConfirm = null;
+      terminal.classList.remove("confirming");
+      [...termBody.children].forEach(c => { if (c !== termRow) c.remove(); });
+      termInput.disabled = false;
+      termRow.removeAttribute("aria-busy");
+      termRow.style.opacity = "";
+      termInput.value = "";
+      bootMessage();
+    };
+
+    bootMessage();
   }
 
   /* ---------- logo carousels (crossfade) ---------- */

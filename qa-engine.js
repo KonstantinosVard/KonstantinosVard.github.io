@@ -1,0 +1,185 @@
+// qa-engine.js — browser-only semantic search over the portfolio Q&A.
+//
+// Loads the local embedding model (transformers.js, WASM), embeds every
+// PORTFOLIO_DOCS.searchText once, then answers a question by cosine similarity.
+// You normally don't need to touch this file — extend qa-data.js instead.
+//
+// Exports:
+//   answer(question, onProgress) -> Promise<string>   the grounded reply
+//   getSemanticIndex(onProgress) -> Promise<{extractor, vectors}>  (optional warm-up)
+
+import { pipeline, env } from "./vendor/transformers.min.js";
+import { PORTFOLIO_DOCS } from "./qa-data.js";
+
+// ---- transformers.js runtime config (local-only, no network model fetch) ----
+env.localModelPath = new URL("./models/", document.baseURI).href;
+env.allowLocalModels = true;
+env.allowRemoteModels = false;
+// env.useBrowserCache = true;
+
+// Use the WASM runtime stored in ./vendor/
+env.backends.onnx.wasm.wasmPaths = new URL("./vendor/", document.baseURI).href;
+
+// GitHub Pages is not cross-origin isolated.
+env.backends.onnx.wasm.numThreads = 1;
+
+// ---- search configuration ----
+// The INT8 file is about 23 MB, substantially smaller than the previous Q4 file.
+const MODEL_ID = "Xenova/all-MiniLM-L6-v2";
+const MODEL_DTYPE = "int8";
+const CONFIDENCE_THRESHOLD = 0.28;
+const INDEX_BATCH_SIZE = 4;
+
+// Shown when a question is off-topic (nothing about Kostas matched well).
+// Picked at random — edit / add freely to taste. Keep the playful "asking
+// Konstantinos" framing consistent with the loading state.
+const OFF_TOPIC = [
+  "Konstantinos doesn't know the answer to that one — he only briefed me on his own life.",
+  "No way I'm asking him that. Try something about his work, studies, projects, or rowing.",
+  "He's heads-down on a model right now — can't interrupt him for that.\nAsk me about his job, education, projects, or hobbies instead.",
+  "I'd rather not bug Konstantinos with that one. I only field questions about him —\ntry his MedLab work, chemistry research, education, projects, or life.",
+  "That's outside what he told me. I'm strictly a Kostas-only assistant.\nType 'help' for the things I can actually answer.",
+  "Hmm, he didn't prep me for that. I can talk about his career, degrees, projects, sports, or guitar though.",
+  "Asked him — he just gave me a blank stare. Let's stick to questions about Konstantinos."
+];
+
+let semanticIndexPromise = null;
+let semanticProgressListener = null;
+
+function dotProduct(a, b) {
+  let total = 0;
+  for (let i = 0; i < a.length; i++) total += a[i] * b[i];
+  return total;
+}
+
+function formatBytes(value) {
+  if (!Number.isFinite(value) || value <= 0) return "";
+  const units = ["B", "KB", "MB", "GB"];
+  let size = value;
+  let unit = 0;
+  while (size >= 1024 && unit < units.length - 1) {
+    size /= 1024;
+    unit++;
+  }
+  return `${size.toFixed(unit >= 2 ? 1 : 0)} ${units[unit]}`;
+}
+
+function emitSemanticProgress(message) {
+  if (typeof semanticProgressListener === "function") {
+    semanticProgressListener(message);
+  }
+}
+
+function modelProgress(info) {
+  if (!info || typeof info !== "object") return;
+
+  if (info.status === "progress_total" || info.status === "progress") {
+    const percent = Number.isFinite(info.progress)
+      ? Math.max(0, Math.min(100, Math.round(info.progress)))
+      : null;
+    const loaded = formatBytes(info.loaded);
+    const total = formatBytes(info.total);
+    const amount = loaded && total ? ` · ${loaded} / ${total}` : "";
+    emitSemanticProgress(
+      `Loading model from this site${percent === null ? "" : `: ${percent}%`}${amount}`
+    );
+    return;
+  }
+
+  if (info.status === "initiate" || info.status === "download") {
+    emitSemanticProgress("Opening model files from this GitHub Pages site...");
+  } else if (info.status === "ready") {
+    emitSemanticProgress("Model loaded. Building the portfolio index...");
+  }
+}
+
+function allowBrowserPaint() {
+  return new Promise(resolve => requestAnimationFrame(() => resolve()));
+}
+
+async function createSemanticIndex() {
+  emitSemanticProgress("Starting the browser-only semantic model...");
+
+  const extractor = await pipeline("feature-extraction", MODEL_ID, {
+    dtype: MODEL_DTYPE,
+    device: "wasm",
+    progress_callback: modelProgress
+  });
+
+  const vectors = [];
+  const totalDocs = PORTFOLIO_DOCS.length;
+
+  // Smaller batches keep the page responsive and let the status text repaint.
+  for (let start = 0; start < totalDocs; start += INDEX_BATCH_SIZE) {
+    const end = Math.min(start + INDEX_BATCH_SIZE, totalDocs);
+    emitSemanticProgress(`Building portfolio index: ${start}/${totalDocs} sections...`);
+    await allowBrowserPaint();
+
+    const batchEmbeddings = await extractor(
+      PORTFOLIO_DOCS.slice(start, end).map(doc => doc.searchText),
+      { pooling: "mean", normalize: true }
+    );
+    vectors.push(...batchEmbeddings.tolist());
+  }
+
+  emitSemanticProgress(`Building portfolio index: ${totalDocs}/${totalDocs} sections...`);
+  await allowBrowserPaint();
+
+  return { extractor, vectors };
+}
+
+export function getSemanticIndex(onProgress) {
+  semanticProgressListener = onProgress;
+
+  if (!semanticIndexPromise) {
+    semanticIndexPromise = createSemanticIndex().catch(error => {
+      // Permit another attempt if a temporary download or browser error occurs.
+      semanticIndexPromise = null;
+      throw error;
+    });
+  }
+
+  return semanticIndexPromise;
+}
+
+export async function answer(question, onProgress) {
+  const normalizedQuestion = question.trim().slice(0, 300);
+  if (!normalizedQuestion) return "Ask me something about Konstantinos.";
+
+  try {
+    const { extractor, vectors } = await getSemanticIndex(onProgress);
+    onProgress("Understanding your question...");
+    await allowBrowserPaint();
+
+    const questionEmbedding = await extractor(normalizedQuestion, {
+      pooling: "mean",
+      normalize: true
+    });
+    const questionVector = questionEmbedding.tolist()[0];
+
+    let bestIndex = -1;
+    let bestScore = -Infinity;
+
+    for (let i = 0; i < vectors.length; i++) {
+      // Both vectors are normalized, so dot product equals cosine similarity.
+      const score = dotProduct(questionVector, vectors[i]);
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = i;
+      }
+    }
+
+    if (bestIndex === -1 || bestScore < CONFIDENCE_THRESHOLD) {
+      return OFF_TOPIC[Math.floor(Math.random() * OFF_TOPIC.length)];
+    }
+
+    // an entry's `answer` may be a single string or an array of variants — pick one.
+    const reply = PORTFOLIO_DOCS[bestIndex].answer;
+    return Array.isArray(reply)
+      ? reply[Math.floor(Math.random() * reply.length)]
+      : reply;
+  } finally {
+    // progress callbacks are per-call; don't keep a stale terminal listener around.
+    semanticProgressListener = null;
+  }
+}
