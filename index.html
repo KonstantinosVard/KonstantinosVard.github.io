@@ -264,7 +264,7 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 
 /* ============ Life ============ */
 .life-card{
-  display:grid;grid-template-columns:minmax(0,1fr) 300px;
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,32%,300px);
   gap:clamp(1.4rem,3.5vw,2.6rem);align-items:center;
   border-left:3px solid var(--life-accent,var(--gold-dim));
 }
@@ -312,11 +312,27 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
   .comp-table .comp-loc{display:none}
   .comp-table td:last-child{white-space:normal}
 }
-@media (max-width:760px){
+/* Stack the life card based on the panel's own width (container query),
+   so the fix works regardless of whether the sidebar is present. */
+.panel{container-type:inline-size}
+@container (max-width:720px){
   .life-card{grid-template-columns:1fr}
-  .life-media{order:2}
+  .life-media{
+    order:2;
+    grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),340px));
+    justify-content:center;
+  }
   .life-media figure.tall,
   .life-media figure.square{max-width:320px;justify-self:center}
+}
+/* Fallback for browsers without container query support */
+@supports not (container-type:inline-size){
+  @media (max-width:1000px){
+    .life-card{grid-template-columns:1fr}
+    .life-media{order:2}
+    .life-media figure.tall,
+    .life-media figure.square{max-width:320px;justify-self:center}
+  }
 }
 
 /* ============ Contact / footer ============ */
@@ -555,9 +571,13 @@ body{overflow-y:scroll}
 /* mobile: main tabs live in the header, so the directory renders in the same
    style as the desktop sidebar (~/path + tree list), placed above the content */
 @media (max-width:820px){
-  .app{grid-template-columns:minmax(0,1fr);padding-top:92px;row-gap:1.2rem}
-  .side{position:static}
+  .app{grid-template-columns:minmax(0,1fr);padding-top:92px;row-gap:.75rem;align-content:start}
+  .side{position:static;border-bottom:1px solid var(--line);padding-bottom:.4rem}
   .crumbs{margin-bottom:1.1rem}
+  /* the ~/section tab keeps the same rhythm as the tabs below it */
+  .side-title{margin-bottom:.2rem}
+  /* clear the fixed header so the dashed ring around the portrait stays visible */
+  #panel-about .about-grid .portrait{margin-top:1rem}
 }
 /* top bar tabs use buttons-as-links semantics */
 .nav-links a{cursor:pointer}
@@ -624,9 +644,9 @@ footer{margin-top:0}
     align-items:start;
     min-height:0;
   }
-  .panel-head-carousel{justify-self:start;max-width:100%}
+  .panel-head-carousel{justify-self:center;max-width:100%}
   .panel-head-carousel .frame{
-    width:min(var(--carousel-frame-width),calc(100vw - (2 * var(--pad)) - 76px));
+    width:min(calc(var(--carousel-frame-width) * .8),calc(100vw - (2 * var(--pad)) - 76px));
     height:auto;
     aspect-ratio:var(--carousel-frame-ratio,220 / 126);
   }
