@@ -610,8 +610,9 @@ footer{margin-top:0}
 .panel-head-carousel .frame{
   position:relative;
   flex:0 0 auto;
-  width:var(--carousel-frame-width);
-  height:var(--carousel-frame-height);
+  width:min(var(--carousel-frame-width,220px), 36cqw);
+  height:auto;
+  aspect-ratio:var(--carousel-frame-ratio,220 / 126);
   border:1px solid var(--line-strong);
   border-radius:var(--r-lg);
   background:
@@ -638,7 +639,10 @@ footer{margin-top:0}
   border-color:var(--line-strong);
 }
 .panel-head-carousel .logo-dots{bottom:7px}
-@media (max-width:700px){
+/* stack the carousel under the title whenever the panel itself is narrow —
+   driven by the panel's width (container query), not the viewport, so it also
+   kicks in on mid-size screens where the sidebar eats horizontal space */
+@container (max-width:700px){
   .panel-head.has-carousel{
     grid-template-columns:minmax(0,1fr);
     align-items:start;
@@ -646,9 +650,21 @@ footer{margin-top:0}
   }
   .panel-head-carousel{justify-self:center;max-width:100%}
   .panel-head-carousel .frame{
-    width:min(calc(var(--carousel-frame-width) * .8),calc(100vw - (2 * var(--pad)) - 76px));
-    height:auto;
-    aspect-ratio:var(--carousel-frame-ratio,220 / 126);
+    width:min(calc(var(--carousel-frame-width,220px) * .8), calc(100cqw - 90px), 62cqw);
+  }
+}
+/* fallback for browsers without container query support */
+@supports not (container-type:inline-size){
+  @media (max-width:1000px){
+    .panel-head.has-carousel{
+      grid-template-columns:minmax(0,1fr);
+      align-items:start;
+      min-height:0;
+    }
+    .panel-head-carousel{justify-self:center;max-width:100%}
+    .panel-head-carousel .frame{
+      width:min(calc(var(--carousel-frame-width,220px) * .8),calc(100vw - (2 * var(--pad)) - 76px));
+    }
   }
 }
 
