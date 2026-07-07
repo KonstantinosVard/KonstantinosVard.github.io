@@ -99,17 +99,17 @@ main{position:relative;z-index:1}
 }
 .nav-links a:hover{color:var(--text)}
 .nav-links a.active{color:var(--gold);background:hsl(var(--gold-h) var(--gold-s) var(--gold-l) / .10)}
+.nav-links a i{display:none}
 .nav-toggle{display:none;background:none;border:0;color:var(--text);font-size:1.3rem;padding:.5rem;cursor:pointer}
 
 @media (max-width:820px){
-  .nav-toggle{display:block}
-  .nav-links{
-    position:fixed;top:68px;right:0;flex-direction:column;
-    background:hsl(var(--bg-h) var(--bg-s) 6% / .96);backdrop-filter:blur(16px);
-    padding:1rem;border-radius:0 0 0 var(--r-lg);border:1px solid var(--line);border-top:0;
-    transform:translateX(110%);transition:transform var(--t-med);min-width:200px;
-  }
-  .nav-links.open{transform:none}
+  .nav-toggle{display:none}
+  /* two-row header: brand on top, compact icon tabs beneath */
+  .nav-inner{height:auto;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.55rem;row-gap:.45rem}
+  .nav-links{width:100%;justify-content:space-between;gap:.3rem}
+  .nav-links a{padding:.45rem .7rem;font-size:1rem;text-align:center}
+  .nav-links a i{display:block;width:1.25rem;margin:0 auto}
+  .nav-links a span{display:none}
 }
 
 /* ============ Sections ============ */
@@ -392,7 +392,6 @@ body{overflow-y:scroll}
 }
 .side-title{font-family:var(--font-mono);text-transform:none;letter-spacing:.05em;font-size:.85rem}
 .side-title .tilde{color:var(--gold-dim)}
-.side-emoji{display:none;font-style:normal}
 .side-home{
   color:inherit;display:inline-flex;align-items:center;border-radius:var(--r-sm);
   padding:.15rem .3rem;margin-left:-.3rem;
@@ -553,25 +552,12 @@ body{overflow-y:scroll}
 @media (prefers-reduced-motion:reduce){.cursor{animation:none}}
 .term-hint{border-top:1px solid var(--line);padding:.55rem 1.15rem .7rem;color:var(--text-mute);font-size:.75rem;font-family:var(--font-mono)}
 .term-hint code{color:var(--gold-dim)}
-/* mobile: sidebar stays on the left as a compact icon rail */
+/* mobile: main tabs live in the header, so the directory renders in the same
+   style as the desktop sidebar (~/path + tree list), placed above the content */
 @media (max-width:820px){
-  .app{grid-template-columns:54px minmax(0,1fr);gap:.9rem;padding-top:86px}
-  .side ul{margin-left:0;padding-left:0;display:grid;gap:.4rem}
-  .side ul::before,.side li::before{display:none}
+  .app{grid-template-columns:minmax(0,1fr);padding-top:92px;row-gap:1.2rem}
+  .side{position:static}
   .crumbs{margin-bottom:1.1rem}
-  .side{position:sticky;top:86px;align-self:start}
-  /* section header collapses to its emoji */
-  .side-title{display:block;margin:0 0 .55rem 0}
-  .side-title .side-path{display:none}
-  .side-emoji{display:block;font-size:1.25rem;line-height:1;text-align:center}
-  .side-home{display:flex;justify-content:center;padding:.5rem 0;margin:0;width:100%;border:1px solid var(--line);border-radius:var(--r-md)}
-  .side-home.active,.side-home:hover{border-color:var(--gold)}
-  /* items collapse to their icons */
-  .side a{justify-content:center;padding:.6rem 0;border:1px solid var(--line);border-radius:var(--r-md)}
-  .side li a span{display:none}
-  .side a i{width:auto;font-size:1rem}
-  .side a.active::before{display:none}
-  .side a.active{border-color:var(--gold)}
 }
 /* top bar tabs use buttons-as-links semantics */
 .nav-links a{cursor:pointer}
@@ -686,12 +672,12 @@ footer{margin-top:0}
     <a class="brand" href="#about">Konstantinos <span>Vardakas</span></a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#about" data-section="about">About</a></li>
-      <li><a href="#experience-overview" data-section="experience">Experience</a></li>
-      <li><a href="#education-overview" data-section="education">Education</a></li>
-      <li><a href="#projects-overview" data-section="projects">Projects</a></li>
-      <li><a href="#life-overview" data-section="life">Life</a></li>
-      <li><a href="#contact" data-section="contact">Contact</a></li>
+      <li><a href="#about" data-section="about" aria-label="About" title="About"><i class="fas fa-user" aria-hidden="true"></i><span>About</span></a></li>
+      <li><a href="#experience-overview" data-section="experience" aria-label="Experience" title="Experience"><i class="fas fa-briefcase" aria-hidden="true"></i><span>Experience</span></a></li>
+      <li><a href="#education-overview" data-section="education" aria-label="Education" title="Education"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>Education</span></a></li>
+      <li><a href="#projects-overview" data-section="projects" aria-label="Projects" title="Projects"><i class="fas fa-rocket" aria-hidden="true"></i><span>Projects</span></a></li>
+      <li><a href="#life-overview" data-section="life" aria-label="Life" title="Life"><i class="fas fa-heart" aria-hidden="true"></i><span>Life</span></a></li>
+      <li><a href="#contact" data-section="contact" aria-label="Contact" title="Contact"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact</span></a></li>
     </ul>
   </div>
 </nav>
@@ -1189,33 +1175,33 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
 
   /* ---------- structure ---------- */
   const SECTIONS = {
-    about:      { title: "About",      emoji: "👤", items: [{ id:"about", label:"About me", icon:"fa-user" }] },
-    experience: { title: "Experience", emoji: "💼", items: [
+    about:      { title: "About",      items: [{ id:"about", label:"About me", icon:"fa-user" }] },
+    experience: { title: "Experience", items: [
       { id:"experience-overview", label:"Overview", icon:"fa-list", hidden:true },
       { id:"medlab", label:"AI Developer · MedLab", icon:"fa-laptop-medical" },
       { id:"research-chemist", label:"Research Chemist", icon:"fa-flask" },
       { id:"publications-theses", label:"Publications & Theses", icon:"fa-feather-pointed" }]},
-    education:  { title: "Education", emoji: "🎓", items: [
+    education:  { title: "Education", items: [
       { id:"education-overview", label:"Overview", icon:"fa-list", hidden:true },
       { id:"masters-cs", label:"MSc Computer Science", icon:"fa-laptop-code" },
       { id:"masters-chem", label:"MSc Chemistry", icon:"fa-atom" },
       { id:"bachelor", label:"BSc Chemistry", icon:"fa-graduation-cap" },
       { id:"certifications", label:"Certifications", icon:"fa-certificate" },
       { id:"additional-courses", label:"Additional Courses", icon:"fa-book-open" }]},
-    projects:   { title: "Projects", emoji: "🚀", items: [
+    projects:   { title: "Projects", items: [
       { id:"projects-overview", label:"Overview", icon:"fa-list", hidden:true },
       { id:"proj-ml", label:"Machine Learning", icon:"fa-brain" },
       { id:"proj-cdm", label:"Data Management", icon:"fa-database" },
       { id:"proj-ai", label:"Artificial Intelligence", icon:"fa-robot" },
       { id:"proj-chem", label:"Computational Chemistry", icon:"fa-dna" },
       { id:"proj-opt", label:"Optimization", icon:"fa-diagram-project" }]},
-    life:       { title: "Life", emoji: "🚣", items: [
+    life:       { title: "Life", items: [
       { id:"life-overview", label:"Overview", icon:"fa-list", hidden:true },
       { id:"rowing", label:"Rowing", icon:"fa-water" },
       { id:"science", label:"Science & Data", icon:"fa-atom" },
       { id:"active", label:"Staying Active", icon:"fa-person-biking" },
       { id:"music", label:"Music", icon:"fa-guitar" }]},
-    contact:    { title: "Contact", emoji: "✉️", items: [{ id:"contact", label:"Get in touch", icon:"fa-paper-plane" }] }
+    contact:    { title: "Contact", items: [{ id:"contact", label:"Get in touch", icon:"fa-paper-plane" }] }
   };
   const PANEL_TO_SECTION = {};
   Object.entries(SECTIONS).forEach(([s, v]) => v.items.forEach(it => PANEL_TO_SECTION[it.id] = s));
@@ -1258,9 +1244,7 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
     /* on the overview itself, mark the title active so it reads as "you are here". */
     const onRoot = activeId === rootId && /-overview$/.test(rootId);
     sideTitle.innerHTML =
-      `<a class="side-home${onRoot ? " active" : ""}" href="#${rootId}" aria-label="${sec.title} overview">` +
-      `<span class="side-emoji" aria-hidden="true">${sec.emoji || ""}</span>` +
-      `<span class="side-path"><span class="tilde">~/</span>${section}</span></a>`;
+      `<a class="side-home${onRoot ? " active" : ""}" href="#${rootId}" aria-label="${sec.title} overview"><span class="tilde">~/</span>${section}</a>`;
     sideList.innerHTML = "";
     sec.items.forEach(it => {
       if (it.hidden) return;
