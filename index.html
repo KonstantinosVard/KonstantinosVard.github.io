@@ -716,7 +716,7 @@ footer{margin-top:0}
 <div class="terminal" id="terminal">
   <div class="term-bar">
     <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-    <span class="term-title">visitor@kvardakas: ~/about — ask me anything (about Kostas)</span>
+    <span class="term-title">kvardakas-bot v3.14 — ask me anything (about Konstantinos)</span>
   </div>
   <div class="term-body" id="termBody" aria-live="polite">
     <div class="term-input-row" id="termRow">
@@ -729,22 +729,23 @@ footer{margin-top:0}
 
 </article>
 <article class="panel" id="panel-medlab" data-section="experience">
-<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">~/experience/medlab</div><h2>AI Developer — MedLab</h2><p>Production MLOps for medical AI, funded by FORTH.</p></div><div class="logos panel-head-carousel" data-logos="medlab" aria-label="Experience organization logos"></div></div>
+<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">~/experience/medlab</div><h2>Machine Learning Engineer — MedLab</h2><p>ML tooling, infrastructure, and clinical applications for the FAITH project.</p></div><div class="logos panel-head-carousel" data-logos="medlab" aria-label="Experience organization logos"></div></div>
 <div class="card">
-          <h3>AI Developer</h3>
+          <h3>Machine Learning Engineer</h3>
           <div class="org">Unit of Medical Technology and Intelligent Systems (MedLab)</div>
           <div class="meta">
             <span><i class="fas fa-calendar-alt"></i>03/2025 – Present</span>
             <span><i class="fas fa-university"></i><a href="https://medlab.cc.uoi.gr/" target="_blank" rel="noopener">medlab.cc.uoi.gr</a></span>
           </div>
-          <p>Backend development and testing of <strong>AIPassport</strong>, a comprehensive <strong>MLOps library</strong> funded by the <strong>Foundation for Research and Technology – Hellas (FORTH)</strong>. I build and execute end-to-end machine learning pipelines across diverse models, datasets, and libraries to validate and debug the system's functionality and performance.</p>
+          <p>At the Unit of Medical Technology and Intelligent Systems (MedLab), I develop the tools and systems that support the FAITH project’s <strong>AI Model Passport</strong> and healthcare pilot. My work connects machine learning experiments with the infrastructure for tracking, documenting, and presenting models, and extends to applications that enable clinicians to use our medical imaging models.</p>
           <ul>
-            <li>Integrated tooling for <strong>data versioning, experiment tracking, model registration, and bias detection</strong> — built on DVC, MLflow, MinIO, and Keycloak.</li>
-            <li>Pipelines ensure full <strong>traceability</strong> across data, code, and models, strengthening reproducibility and compliance in AI development.</li>
-            <li>Modular <strong>bias detection component</strong> designed to slot into broader AI workflows for fairness and reliability assessment.</li>
+            <li><strong>AIPassport:</strong> Maintain and develop the Python library, integrating DVC data versioning and MLflow tracking, with end-to-end validation across ML frameworks. Demonstrate the library and support researchers in adopting it.</li>
+            <li><strong>ML infrastructure:</strong> Set up and manage the MLflow server with PostgreSQL and MinIO, and collaborate on Keycloak authentication across services.</li>
+            <li><strong>Model Hub integration:</strong> Develop APIs and automated workflows that transfer experiment records into the FAITH Model Hub, contributing to its backend and interface.</li>
+            <li><strong>Clinical applications:</strong> Develop LSP6 for prostate segmentation, integrating DICOM anonymization, model execution, visualization, and results export. Present the application to clinicians and guide them through its use.</li>
           </ul>
           <div class="tagrow">
-            <span class="tag">MLOps</span><span class="tag">DVC</span><span class="tag">MLflow</span><span class="tag">MinIO</span><span class="tag">Keycloak</span><span class="tag">Bias detection</span>
+            <span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">MLOps</span><span class="tag">DVC</span><span class="tag">MLflow</span><span class="tag">PostgreSQL</span><span class="tag">MinIO</span><span class="tag">Keycloak</span><span class="tag">FastAPI</span><span class="tag">Docker</span>
           </div>
         </div>
 </article>
@@ -1167,7 +1168,7 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
   const SECTIONS = {
     about:      { title: "About",      items: [{ id:"about", label:"About me", icon:"fa-user" }] },
     experience: { title: "Experience", items: [
-      { id:"medlab", label:"AI Developer · MedLab", icon:"fa-laptop-medical" },
+      { id:"medlab", label:"Machine Learning Engineer · MedLab", icon:"fa-laptop-medical" },
       { id:"research-chemist", label:"Research Chemist", icon:"fa-flask" },
       { id:"publications-theses", label:"Publications & Theses", icon:"fa-feather-pointed" }]},
     education:  { title: "Education", items: [
@@ -1575,10 +1576,6 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
       if (!window.getSelection().toString() && e.target.tagName !== "A") termInput.focus();
     });
 
-    /* boot message (also reused when the terminal is reset) */
-    const bootMessage = () =>
-      typeOut("kvardakas-bot v2.2 — browser-only semantic search, fluent in one topic: Kostas.\nAsk in plain words ('does he row?') or type 'help' for commands. The first question loads about 23 MB from this site and caches it in the browser.");
-
     /* expose a reset so show() can clear the terminal on returning to ~/about */
     resetTerminal = () => {
       if (typing && finishTyping) finishTyping();
@@ -1589,10 +1586,8 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
       termRow.removeAttribute("aria-busy");
       termRow.style.opacity = "";
       termInput.value = "";
-      bootMessage();
     };
 
-    bootMessage();
   }
 
   /* ---------- logo carousels (crossfade) ---------- */
