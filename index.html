@@ -261,6 +261,7 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 .proj p{color:var(--text-soft);font-size:.95rem;margin-bottom:1rem}
 .proj-links{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:auto}
 .proj-links a{font-size:.88rem;font-weight:500;display:inline-flex;align-items:center;gap:.4rem}
+.proj-links button:disabled{font:inherit;font-size:.88rem;font-weight:500;display:inline-flex;align-items:center;gap:.4rem;color:var(--text-mute);background:none;border:0;padding:0;cursor:not-allowed}
 .proj{display:flex;flex-direction:column}
 
 /* ============ Life ============ */
@@ -776,7 +777,7 @@ footer{margin-top:0}
         <h4>Counterfactual explanations for kernel k-means clustering</h4>
         <div class="org"><em>Konstantinos Vardakas</em>, Georgios Vardakas, Aristidis Likas</div>
         <div class="org">Journal · Neurocomputing</div>
-        <p>A method for generating counterfactual explanations for kernel k-means through kernel evaluations, incorporating feature actionability and plausibility constraints. Covers five kernels with closed-form or numerical solutions, plus an iterative extension to multiple clusters. Experiments on synthetic and real-world datasets showed closer counterfactuals and generally lower computational costs than competing approaches.</p>
+        <p>Proposed a method for generating counterfactual explanations for kernel k-means through kernel evaluations, incorporating feature actionability and plausibility constraints. Covers five kernels with closed-form or numerical solutions, plus an iterative extension to multiple clusters. Experiments on synthetic and real-world datasets showed closer counterfactuals and generally lower computational costs than competing approaches.</p>
       </div>
       <div class="card proj">
         <h4>Benzoxazole Thioether Photoinitiators Based on Xanthone and Thioxanthone Chromophores for Acrylic Polymerization</h4>
@@ -843,6 +844,14 @@ footer{margin-top:0}
 <article class="panel" id="panel-theses" data-section="education">
 <div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">~/education/theses</div><h2>Theses</h2><p>Academic theses and research.</p></div><div class="logos panel-head-carousel" data-logos="theses" aria-label="Academic organization logos"></div></div>
 <div class="grid-2" aria-label="Theses">
+      <div class="card proj">
+        <h4>MSc Thesis: Counterfactual Explanations for Kernel-Based Machine Learning Models</h4>
+        <p>Methods for generating counterfactual explanations for kernel k-means clustering and SVM classification, balancing proximity, plausibility, and feature actionability. Includes formulations for five kernels, closed-form solutions for linear and cosine kernels, and extensions to multiple clusters and group explanations. Evaluated on synthetic and real-world datasets.</p>
+        <div class="proj-links">
+          <button type="button" disabled title="Under embargo pending further publications"><i class="fas fa-lock" aria-hidden="true"></i> Thesis (embargoed)</button>
+          <a href="https://www.cse.uoi.gr/" target="_blank" rel="noopener"><i class="fas fa-university"></i> Department</a>
+        </div>
+      </div>
       <div class="card proj">
         <h4>MSc Thesis: Thioethers with Xanthone Chromophores as Type I Photoinitiators in MMA Polymerization</h4>
         <p>Grade 10.0/10.0, 2024. Synthesis, experimental photophysics and photochemistry, and DFT calculations (M06-2X/B3LYP) decoding the mechanisms of novel photoinitiators with custom computational tools.</p>
