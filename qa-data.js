@@ -75,9 +75,9 @@ export const PORTFOLIO_DOCS = [
       What did he present at the polymer conference? His invited talk. Academic awards.
     `,
     answer: [
-      "Highlights: an invited talk at the 15th Hellenic Polymer Society International Conference (Dec 2025)\non benzoxazole-thioether Type I photoinitiators (xanthone/thioxanthone) for acrylic polymerization —\nNMR/FTIR/UV-vis/fluorescence plus DFT & TD-DFT. Add two theses, both scored a perfect 10/10.\n→ cd experience/publications-theses",
-      "He's given an invited conference talk (Hellenic Polymer Society, 2025) on photoinitiator design\nand mechanism, backed by spectroscopy and DFT/TD-DFT calculations. On top of that: two perfect-scored\ntheses — MSc on thioether-xanthone photoinitiators, BSc on sulfur-containing peptides & proteins.\n→ cd experience/publications-theses",
-      "On the academic side: an invited 2025 conference talk on novel photoinitiators (spectroscopy +\nDFT/TD-DFT), and two theses graded a flawless 10/10. Manuscripts from the work are in progress.\n→ cd experience/publications-theses"
+      "Highlights: an invited talk at the 15th Hellenic Polymer Society International Conference (Dec 2025)\non benzoxazole-thioether Type I photoinitiators (xanthone/thioxanthone) for acrylic polymerization —\nNMR/FTIR/UV-vis/fluorescence plus DFT & TD-DFT. Add two theses, both scored a perfect 10/10.\n→ cd experience/publications",
+      "He's given an invited conference talk (Hellenic Polymer Society, 2025) on photoinitiator design\nand mechanism, backed by spectroscopy and DFT/TD-DFT calculations. On top of that: two perfect-scored\ntheses — MSc on thioether-xanthone photoinitiators, BSc on sulfur-containing peptides & proteins.\n→ cd experience/publications",
+      "On the academic side: an invited 2025 conference talk on novel photoinitiators (spectroscopy +\nDFT/TD-DFT), and two theses graded a flawless 10/10. Manuscripts from the work are in progress.\n→ cd experience/publications"
     ]
   },
 
