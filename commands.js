@@ -168,7 +168,7 @@ export const COMMANDS = {
     desc: "where to find the full CV",
     run: () => ({
       text: "the whole site is the résumé — best seen under ~/experience.",
-      then: { type: "nav", id: "experience-overview" }
+      then: { type: "nav", id: "medlab" }
     })
   },
 
