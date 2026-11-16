@@ -90,8 +90,10 @@ main{position:relative;z-index:1}
   max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);
   height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem;
 }
-.brand{font-family:var(--font-display);font-weight:600;font-size:1.05rem;color:var(--text);letter-spacing:.01em}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:600;font-size:1.05rem;color:var(--text);letter-spacing:.01em}
+.brand-logo{width:32px;height:32px;object-fit:contain;flex-shrink:0}
 .brand span{color:var(--gold)}
+.brand .brand-name{color:inherit}
 .nav-links{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
 .nav-links a{
   display:block;padding:.45rem .85rem;border-radius:var(--r-pill);
@@ -287,6 +289,7 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 }
 .life-media figure.tall{aspect-ratio:3/4}
 .life-media figure.square{aspect-ratio:1/1}
+.life-media figure.guitar{aspect-ratio:1088/837}
 .life-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .life-media figure:hover img{transform:scale(1.04)}
 .life-media figcaption{
@@ -689,7 +692,7 @@ footer{margin-top:0}
 
 <nav class="nav scrolled" id="nav">
   <div class="nav-inner">
-    <a class="brand" href="#about">Konstantinos <span>Vardakas</span></a>
+    <a class="brand" href="#about"><img class="brand-logo" src="imgs/brand-logo.png" alt="" width="32" height="32"><span class="brand-name">Konstantinos <span>Vardakas</span></span></a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about" data-section="about" aria-label="About" title="About"><i class="fas fa-user" aria-hidden="true"></i><span>About</span></a></li>
@@ -719,7 +722,7 @@ footer{margin-top:0}
     <h1>Konstantinos Vardakas</h1>
     <div class="role" style="font-family:var(--font-display);color:var(--gold);font-weight:500;font-size:1.15rem;margin-bottom:1.3rem">Machine Learning &amp; Computational Chemistry</div>
     <p class="lede" style="color:var(--text-soft)">I am a <strong>machine learning engineer</strong> with an interdisciplinary background combining master’s degrees in <strong>Computer Science</strong> and <strong>Chemistry</strong>. In my role at the <strong>Unit of Medical Technology and Intelligent Systems (MedLab)</strong>, I develop <strong>MLOps tools</strong>, manage <strong>model tracking infrastructure</strong>, and integrate <strong>APIs and backend systems</strong>. I also develop applications that enable clinicians to use our <strong>medical imaging models</strong>.</p>
-    <p class="lede" style="color:var(--text-soft)">My research interests span <strong>explainable AI</strong> and <strong>computational chemistry</strong>. My academic work in machine learning includes developing methods for generating <strong>counterfactual explanations for kernel-based models</strong>. In chemistry, it combines the <strong>design and synthesis of novel photoinitiators</strong> with computational and experimental studies.</p>
+    <p class="lede" style="color:var(--text-soft)">My research interests span <strong>machine learning</strong>, <strong>explainable AI</strong> and <strong>computational chemistry</strong>. My academic work in machine learning includes developing methods for generating <strong>counterfactual explanations for kernel-based models</strong>. In chemistry, it combines the <strong>design and synthesis of novel photoinitiators with computational and experimental studies</strong>.</p>
   </div>
   <div class="portrait"><img src="imgs/me.png" alt="Portrait of Konstantinos Vardakas"></div>
 </div>
@@ -750,7 +753,7 @@ footer{margin-top:0}
           </div>
           <p>At the Unit of Medical Technology and Intelligent Systems (MedLab), I develop the tools and systems that support the FAITH project’s <strong>AI Model Passport</strong> and healthcare pilot. My work connects machine learning experiments with the infrastructure for tracking, documenting, and presenting models, and extends to applications that enable clinicians to use our medical imaging models.</p>
           <ul>
-            <li><strong>AIPassport:</strong> Maintain and develop the Python library, integrating DVC data versioning and MLflow tracking, with end-to-end validation across ML frameworks. Demonstrate the library and support researchers in adopting it.</li>
+            <li><strong>AIPassport:</strong> Develop and maintain the Python library, integrating DVC data versioning and MLflow tracking, with end-to-end validation across ML frameworks. Demonstrate the library and support researchers in adopting it.</li>
             <li><strong>ML infrastructure:</strong> Set up and manage the MLflow server with PostgreSQL and MinIO, and collaborate on Keycloak authentication across services.</li>
             <li><strong>Model Hub integration:</strong> Develop APIs and automated workflows that transfer experiment records into the FAITH Model Hub, contributing to its backend and interface.</li>
             <li><strong>Clinical applications:</strong> Develop LSP6 for prostate segmentation, integrating DICOM anonymization, model execution, visualization, and results export. Present the application to clinicians and guide them through its use.</li>
@@ -1148,7 +1151,7 @@ footer{margin-top:0}
         </div>
       </div>
       <div class="life-media">
-        <figure class="tall"><img src="imgs/guitar.jpeg" alt="Konstantinos with guitar" width="1536" height="2040" loading="lazy"><figcaption>Latest musical journey</figcaption></figure>
+        <figure class="guitar"><img src="imgs/guitar.png" alt="Konstantinos with guitar" width="1088" height="837" loading="lazy"><figcaption>Latest musical journey</figcaption></figure>
       </div>
     </div>
 </article>
