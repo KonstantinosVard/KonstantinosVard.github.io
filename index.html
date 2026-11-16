@@ -227,13 +227,13 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 .t-item:hover::before{border-color:var(--gold);box-shadow:0 0 0 6px hsl(var(--gold-h) 60% 60% / .12)}
 @media (max-width:560px){.t-item{padding-left:2rem}}
 
-/* logo carousel (crossfade) */
+/* logo carousel (directional slides) */
 .logos{
   position:relative;margin-top:1.4rem;height:74px;display:flex;align-items:center;gap:.6rem;
 }
 .logos .frame{
   position:relative;flex:1;height:100%;border-radius:var(--r-md);
-  background:hsl(45 25% 93%);overflow:hidden;
+  background:var(--bg-soft);overflow:hidden;
 }
 .logos .frame a{position:absolute;inset:0;display:block}
 .logos .frame img{
@@ -250,7 +250,7 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 .logos button:hover{color:var(--gold);border-color:var(--gold)}
 .logo-dots{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:2;pointer-events:none}
 .logo-dots i{width:5px;height:5px;border-radius:50%;background:hsl(var(--bg-h) 15% 60% / .45);transition:background var(--t-fast),transform var(--t-fast)}
-.logo-dots i.on{background:hsl(var(--gold-h) 60% 45%);transform:scale(1.3)}
+.logo-dots i.on{background:var(--gold);transform:scale(1.3)}
 
 /* ============ Grids ============ */
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
@@ -637,8 +637,8 @@ footer{margin-top:0}
   min-height:132px;
 }
 .panel-head-carousel{
-  --carousel-frame-width:220px;
-  --carousel-frame-height:126px;
+  --carousel-frame-width:300px;
+  --carousel-frame-ratio:3 / 2;
   margin:0;
   height:auto;
   width:auto;
@@ -650,30 +650,30 @@ footer{margin-top:0}
 .panel-head-carousel .frame{
   position:relative;
   flex:0 0 auto;
-  width:min(var(--carousel-frame-width,220px), 36cqw);
+  width:min(var(--carousel-frame-width), 36cqw);
   height:auto;
-  aspect-ratio:var(--carousel-frame-ratio,220 / 126);
+  aspect-ratio:var(--carousel-frame-ratio);
   border:1px solid var(--line-strong);
   border-radius:var(--r-lg);
   background:
-    radial-gradient(circle at 80% 15%, hsl(var(--gold-h) 70% 70% / .18), transparent 42%),
-    hsl(45 24% 93%);
+    radial-gradient(circle at 80% 15%, var(--gold-glow), transparent 65%),
+    var(--bg-soft);
   box-shadow:0 14px 34px hsl(0 0% 0% / .32);
 }
-.panel-head-carousel .frame a{position:absolute;inset:0;display:block}
+.panel-head-carousel .frame a{position:absolute;inset:1rem 1rem 1.8rem;display:block}
 .panel-head-carousel .frame img{
   position:absolute;
   inset:0;
   margin:auto;
-  width:calc(100% - 1.7rem);
-  height:calc(100% - 1.7rem);
+  width:100%;
+  height:100%;
   max-width:none;
   max-height:none;
   object-fit:contain;
-  filter:drop-shadow(0 4px 9px hsl(0 0% 0% / .10));
+  /* Preserve the original colors and internal detail of each logo. */
+  filter:none;
 }
-.panel-head-carousel[data-shape="wide"] .frame{border-radius:var(--r-md)}
-.panel-head-carousel[data-shape="portrait"] .frame{border-radius:18px}
+.panel-head-carousel .frame img.logo-dark-ink{filter:url("#carousel-light-ink")}
 .panel-head-carousel button{
   background:hsl(var(--bg-h) 12% 8% / .72);
   border-color:var(--line-strong);
@@ -690,7 +690,7 @@ footer{margin-top:0}
   }
   .panel-head-carousel{justify-self:center;max-width:100%}
   .panel-head-carousel .frame{
-    width:min(calc(var(--carousel-frame-width,220px) * .8), calc(100cqw - 90px), 62cqw);
+    width:min(var(--carousel-frame-width), calc(100cqw - 90px));
   }
 }
 /* fallback for browsers without container query support */
@@ -703,7 +703,7 @@ footer{margin-top:0}
     }
     .panel-head-carousel{justify-self:center;max-width:100%}
     .panel-head-carousel .frame{
-      width:min(calc(var(--carousel-frame-width,220px) * .8),calc(100vw - (2 * var(--pad)) - 76px));
+      width:min(var(--carousel-frame-width),calc(100vw - (2 * var(--pad)) - 76px));
     }
   }
 }
@@ -712,6 +712,27 @@ footer{margin-top:0}
 
 </head>
 <body>
+<!-- Lighten near-black ink while preserving color, transparency, and fine detail. -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+  <defs>
+    <filter id="carousel-light-ink" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <!-- Blend color smoothly, then apply the original alpha exactly once. -->
+      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="opaqueOriginal"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 0 1" result="redMask"/>
+      <feComponentTransfer in="redMask" result="darkRed"><feFuncA type="table" tableValues="0 0 0 0 .05 .25 .65 .95 1"/></feComponentTransfer>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -1 0 0 1" result="greenMask"/>
+      <feComponentTransfer in="greenMask" result="darkGreen"><feFuncA type="table" tableValues="0 0 0 0 .05 .25 .65 .95 1"/></feComponentTransfer>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 -1 0 1" result="blueMask"/>
+      <feComponentTransfer in="blueMask" result="darkBlue"><feFuncA type="table" tableValues="0 0 0 0 .05 .25 .65 .95 1"/></feComponentTransfer>
+      <feComposite in="darkRed" in2="darkGreen" operator="in" result="darkRG"/>
+      <feComposite in="darkRG" in2="darkBlue" operator="in" result="darkRGB"/>
+      <feFlood flood-color="#d8d3c5" result="lightInk"/>
+      <feComposite in="lightInk" in2="darkRGB" operator="in" result="replacementInk"/>
+      <feMerge result="recoloredOpaque"><feMergeNode in="opaqueOriginal"/><feMergeNode in="replacementInk"/></feMerge>
+      <feComposite in="recoloredOpaque" in2="SourceAlpha" operator="in"/>
+    </filter>
+  </defs>
+</svg>
 
 <nav class="nav scrolled" id="nav">
   <div class="nav-inner">
@@ -1754,6 +1775,11 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
   LOGOS.theses = LOGOS.publications;
 
   const INTERVAL = 3500;
+  const DARK_INK_LOGOS = new Set([
+    "imgs/medlab.png", "imgs/forth.png", "imgs/uoi_research.png",
+    "imgs/department_of_chemistry_uoi.png", "imgs/olympias.png",
+    "imgs/udemy.png", "imgs/mit_ocw.png", "imgs/mit_ol.png", "imgs/cornell.png"
+  ]);
   document.querySelectorAll(".logos").forEach(root => {
     const items = LOGOS[root.dataset.logos] || [];
     if (!items.length) { root.remove(); return; }
@@ -1768,7 +1794,8 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
     frame.appendChild(link);
     items.forEach((it, idx) => {
       const img = document.createElement("img");
-      img.src = it.img; img.alt = it.alt; img.loading = "lazy";
+      img.src = it.img; img.alt = it.alt; img.loading = "eager";
+      if (DARK_INK_LOGOS.has(it.img)) img.classList.add("logo-dark-ink");
       if (it.width && it.height) { img.width = it.width; img.height = it.height; }
       if (idx === 0) img.classList.add("on");
       img.setAttribute("aria-hidden", String(idx !== 0));
@@ -1792,25 +1819,7 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
     const dotEls = [...dots.children];
     let i = 0, timer = null, visible = false, hovered = false;
     let slideAnimations = [];
-    /* Fixed frame: size each carousel once to the max width/height its
-       logos would need, then center every logo inside that box. */
-    const geometryFor = item => {
-      const ratio = item.width && item.height ? item.width / item.height : 1.6;
-      if (ratio >= 2.2) return { width: 286, height: 108 };
-      if (ratio >= 1.25) return { width: Math.max(170, Math.min(250, Math.round(126 * ratio))), height: 126 };
-      if (ratio >= 0.82) return { width: 136, height: 136 };
-      return { width: Math.max(112, Math.min(130, Math.round(146 * ratio))), height: 146 };
-    };
-    if (root.classList.contains("panel-head-carousel")) {
-      const geos = items.map(geometryFor);
-      const width = Math.max(...geos.map(g => g.width));
-      const height = Math.max(...geos.map(g => g.height));
-      const ratio = width / height;
-      root.style.setProperty("--carousel-frame-width", `${width}px`);
-      root.style.setProperty("--carousel-frame-height", `${height}px`);
-      root.style.setProperty("--carousel-frame-ratio", `${width} / ${height}`);
-      root.dataset.shape = ratio >= 2.2 ? "wide" : ratio >= 1.25 ? "landscape" : ratio >= 0.82 ? "square" : "portrait";
-    }
+    // Every carousel uses the same responsive frame; object-fit preserves each logo.
     link.href = items[0].href;
     const showL = idx => {
       const previous = i;
