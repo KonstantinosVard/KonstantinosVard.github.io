@@ -181,12 +181,18 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 .card{
   background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
   padding:clamp(1.4rem,3vw,2.1rem);
-  transition:transform var(--t-med),border-color var(--t-med),background var(--t-med),box-shadow var(--t-med);
+  /* Keep hover movement independent of the entrance animation's transform. */
+  translate:0 0;
+  transition:translate .6s cubic-bezier(.4,0,.2,1),border-color .6s ease,background-color .6s ease,box-shadow .6s ease;
 }
 .card:hover{
-  transform:translateY(-4px);background:var(--card-hover);
+  translate:0 -4px;background:var(--card-hover);
   border-color:var(--line-strong);
   box-shadow:0 18px 44px hsl(0 0% 0% / .45);
+}
+@media (prefers-reduced-motion:reduce){
+  /* Keep the requested subtle hover lift smooth despite the global reset. */
+  .card{transition-duration:.6s!important}
 }
 .card h3{font-size:1.25rem;margin-bottom:.15rem}
 .card .org{color:var(--gold);font-weight:500;font-size:.98rem;font-family:var(--font-display)}
@@ -232,9 +238,9 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 .logos .frame a{position:absolute;inset:0;display:block}
 .logos .frame img{
   position:absolute;inset:0;margin:auto;max-height:78%;max-width:72%;width:auto;object-fit:contain;
-  opacity:0;transition:opacity .7s var(--ease);
+  opacity:0;
 }
-.logos .frame img.on{opacity:1}
+.logos .frame img.on{opacity:1;z-index:1}
 .logos button{
   background:none;border:1px solid var(--line);color:var(--text-mute);
   width:30px;height:30px;border-radius:50%;cursor:pointer;flex:none;
@@ -242,7 +248,7 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
   transition:color var(--t-fast),border-color var(--t-fast);
 }
 .logos button:hover{color:var(--gold);border-color:var(--gold)}
-.logo-dots{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+.logo-dots{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:2;pointer-events:none}
 .logo-dots i{width:5px;height:5px;border-radius:50%;background:hsl(var(--bg-h) 15% 60% / .45);transition:background var(--t-fast),transform var(--t-fast)}
 .logo-dots i.on{background:hsl(var(--gold-h) 60% 45%);transform:scale(1.3)}
 
@@ -277,6 +283,7 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 #panel-science .life-card{--life-accent:hsl(205 75% 62%)}
 #panel-active .life-card{--life-accent:hsl(160 60% 48%)}
 #panel-music .life-card{--life-accent:hsl(262 70% 68%)}
+#panel-homelab .life-card{--life-accent:var(--gold-dim)}
 .life-card h3{font-size:1.35rem;margin-bottom:.8rem}
 .life-card h3 i{color:var(--life-accent,var(--gold));margin-right:.5rem}
 .life-card .tagrow{margin-top:1.4rem}
@@ -289,9 +296,18 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 }
 .life-media figure.tall{aspect-ratio:3/4}
 .life-media figure.square{aspect-ratio:1/1}
+.life-media figure.homelab-logo{
+  aspect-ratio:1940/2032;max-width:340px;justify-self:center;
+  padding:6%;background:#fff;
+}
+.life-media figure.homelab-logo img{object-fit:contain}
 .life-media figure.guitar{aspect-ratio:1088/837}
-.life-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.life-media img{width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform .7s cubic-bezier(.4,0,.2,1)}
 .life-media figure:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){
+  /* Preserve the requested smooth image hover, as with the cards. */
+  .life-media img{transition-duration:.7s!important}
+}
 .life-media figcaption{
   position:absolute;left:0;right:0;bottom:0;padding:.9rem 1.1rem .8rem;
   font-size:.82rem;color:hsl(45 20% 90%);
@@ -1155,6 +1171,23 @@ footer{margin-top:0}
       </div>
     </div>
 </article>
+<article class="panel" id="panel-homelab" data-section="life">
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">~/life/homelab</div><h2>Homelab</h2></div></div>
+<div class="card life-card">
+      <div class="life-text">
+        <h3><i class="fas fa-server" aria-hidden="true"></i>Old Hardware, New Possibilities</h3>
+        <p>There's something satisfying about giving forgotten hardware a second life. An old laptop running Alpine Linux became the starting point for my homelab — a small, evolving corner of the house where curiosity turns into hands-on experiments with Linux, networking, and self-hosting.</p>
+        <p>With Nginx in the setup, a homepage, and services like Overleaf and RustDesk running, I'm gradually making it useful day to day. I connect other old devices to it too, exploring how the hardware I already have can work together. SSH stays on the internal network, while Tailscale lets me reach the setup privately when I'm away.</p>
+        <p>Like learning an instrument or working through an experiment, the appeal is in figuring things out one step at a time. Next come experimental apps for the house — still ideas beyond the homepage for now — and, later, a free dynamic DNS service such as DuckDNS for anything I choose to share publicly.</p>
+        <div class="tagrow">
+          <span class="tag">Alpine Linux</span><span class="tag">Nginx</span><span class="tag">SSH</span><span class="tag">Tailscale</span><span class="tag">Self-hosting</span><span class="tag">Overleaf</span><span class="tag">RustDesk</span>
+        </div>
+      </div>
+      <div class="life-media">
+        <figure class="homelab-logo"><img src="imgs/homelab-logo.jpg" alt="Home Lab. Overengineered solutions to artificial problems." width="1940" height="2032" loading="lazy"></figure>
+      </div>
+    </div>
+</article>
 <article class="panel" id="panel-contact" data-section="contact">
 <div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">~/contact</div><h2>Let’s connect</h2></div></div>
 <div class="contact-layout">
@@ -1233,7 +1266,8 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
       { id:"rowing", label:"Rowing", icon:"fa-water" },
       { id:"science", label:"Science & Data", icon:"fa-atom" },
       { id:"active", label:"Staying Active", icon:"fa-person-biking" },
-      { id:"music", label:"Music", icon:"fa-guitar" }]},
+      { id:"music", label:"Music", icon:"fa-guitar" },
+      { id:"homelab", label:"Homelab", icon:"fa-server" }]},
     contact:    { title: "Contact", items: [{ id:"contact", label:"Get in touch", icon:"fa-paper-plane" }] }
   };
   const PANEL_TO_SECTION = {};
@@ -1687,6 +1721,7 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
     const items = LOGOS[root.dataset.logos] || [];
     if (!items.length) { root.remove(); return; }
     const prev = document.createElement("button");
+    prev.type = "button";
     prev.innerHTML = '<i class="fas fa-chevron-left"></i>';
     prev.setAttribute("aria-label", "Previous logo");
     const frame = document.createElement("div");
@@ -1699,6 +1734,7 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
       img.src = it.img; img.alt = it.alt; img.loading = "lazy";
       if (it.width && it.height) { img.width = it.width; img.height = it.height; }
       if (idx === 0) img.classList.add("on");
+      img.setAttribute("aria-hidden", String(idx !== 0));
       link.appendChild(img);
     });
     const dots = document.createElement("div");
@@ -1710,13 +1746,15 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
     });
     frame.appendChild(dots);
     const next = document.createElement("button");
+    next.type = "button";
     next.innerHTML = '<i class="fas fa-chevron-right"></i>';
     next.setAttribute("aria-label", "Next logo");
     if (items.length > 1) root.append(prev, frame, next); else root.append(frame);
 
     const imgs = [...link.querySelectorAll("img")];
     const dotEls = [...dots.children];
-    let i = 0, timer = null;
+    let i = 0, timer = null, visible = false, hovered = false;
+    let slideAnimations = [];
     /* Fixed frame: size each carousel once to the max width/height its
        logos would need, then center every logo inside that box. */
     const geometryFor = item => {
@@ -1738,18 +1776,50 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
     }
     link.href = items[0].href;
     const showL = idx => {
+      const previous = i;
+      const direction = idx >= i ? 1 : -1;
       i = (idx + items.length) % items.length;
-      imgs.forEach((im, k) => im.classList.toggle("on", k === i));
+      slideAnimations.forEach(animation => animation.cancel());
+      slideAnimations = [];
+      imgs.forEach((im, k) => {
+        im.classList.toggle("on", k === i);
+        im.setAttribute("aria-hidden", String(k !== i));
+      });
       dotEls.forEach((dd, k) => dd.classList.toggle("on", k === i));
       link.href = items[i].href;
+      link.setAttribute("aria-label", items[i].alt);
+      if (i !== previous) {
+        const distance = frame.clientWidth * direction;
+        const timing = { duration: 650, easing: "cubic-bezier(.4,0,.2,1)" };
+        // Explicit slide animations also avoid the global CSS duration reset.
+        slideAnimations = [
+          imgs[previous].animate([
+            { transform: "translateX(0)", opacity: 1 },
+            { transform: `translateX(${-distance}px)`, opacity: 0 }
+          ], timing),
+          imgs[i].animate([
+            { transform: `translateX(${distance}px)`, opacity: 0 },
+            { transform: "translateX(0)", opacity: 1 }
+          ], timing)
+        ];
+      }
     };
-    const play = () => { if (items.length < 2 || reduceMotion) return; stop(); timer = setInterval(() => showL(i + 1), INTERVAL); };
-    const stop = () => { if (timer) clearInterval(timer), timer = null; };
+    const stop = () => { if (timer !== null) clearInterval(timer); timer = null; };
+    const play = () => {
+      stop();
+      if (items.length < 2 || !visible || hovered || document.hidden) return;
+      timer = setInterval(() => showL(i + 1), INTERVAL);
+    };
+    showL(0);
     prev.addEventListener("click", () => { showL(i - 1); play(); });
     next.addEventListener("click", () => { showL(i + 1); play(); });
-    root.addEventListener("mouseenter", stop);
-    root.addEventListener("mouseleave", play);
-    new IntersectionObserver(([en]) => en.isIntersecting ? play() : stop(), { threshold: 0.2 }).observe(root);
+    root.addEventListener("mouseenter", () => { hovered = true; stop(); });
+    root.addEventListener("mouseleave", () => { hovered = false; play(); });
+    document.addEventListener("visibilitychange", play);
+    new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting && en.intersectionRatio >= 0.2;
+      play();
+    }, { threshold: 0.2 }).observe(root);
   });
 })();
 </script>

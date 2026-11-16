@@ -279,6 +279,15 @@ export const PORTFOLIO_DOCS = [
     ]
   },
 
+  {
+    id: "homelab",
+    searchText: `
+      Does he have a homelab? What does he self-host? Tell me about his home server.
+      Alpine Linux laptop, Nginx, SSH, Tailscale, Overleaf, RustDesk, DuckDNS, old devices, household apps.
+    `,
+    answer: "He gives old hardware a second life: an Alpine Linux laptop is the starting point for his homelab, with Nginx, a homepage, and services including Overleaf and RustDesk. He also connects other old devices to the setup, learning Linux administration and networking along the way. SSH stays on the internal network, with Tailscale for private remote access. Beyond the homepage, household apps are still planned; later, he intends to use free dynamic DNS such as DuckDNS for anything he chooses to share publicly.\n→ cd life/homelab"
+  },
+
   // ── generic / personality catch-alls (these make the bot feel human) ──
   {
     id: "hobbies-interests",
