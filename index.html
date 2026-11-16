@@ -993,9 +993,25 @@ footer{margin-top:0}
       </div>
         </div>
 </article>
-<article class="panel" id="panel-proj-ml" data-section="projects">
-<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">~/projects/machine-learning</div><h2>Machine Learning</h2><p>Regression, dimensionality reduction, and model tuning.</p></div></div>
+<article class="panel" id="panel-machine-learning" data-section="projects">
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">~/projects/machine-learning</div><h2>Machine Learning</h2><p>Predictive modelling across text, graphs, biomedical signals, and tabular data.</p></div></div>
 <div class="grid-2">
+      <div class="card proj">
+        <h4>Citation Prediction in Academic Networks</h4>
+        <p><strong>1st place in the MSc NLP class challenge on Kaggle.</strong> Predicted citations between scientific papers by combining text embeddings, citation-graph structure, and author features. Compared boosted trees, MLPs, Siamese networks, and GNNs, then combined ten models with a mixture-of-experts ensemble.</p>
+        <div class="proj-links">
+          <a href="https://github.com/KonstantinosVard/Citation-Prediction" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+          <a href="reports/citation-prediction.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Report</a>
+          <a href="reports/citation-prediction-slides.pdf" target="_blank" rel="noopener"><i class="fas fa-display"></i> Slides</a>
+        </div>
+      </div>
+      <div class="card proj">
+        <h4>Fetal Health Classification from CTG Signals</h4>
+        <p>Built a biomedical ML pipeline using fetal heart-rate recordings from the PhysioNet Brno dataset. Compared signal-reconstruction methods, extracted heart-rate variability, Haar wavelet, and entropy features, and evaluated classifiers with cross-validation. Investigated limited class separability and the difficulty of detecting abnormal cases.</p>
+        <div class="proj-links">
+          <a href="reports/fetal-health-classification.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Report</a>
+        </div>
+      </div>
       <div class="card proj">
         <h4>Advanced Regression Analysis</h4>
         <p>End-to-end ML project on a house-prices dataset: EDA, preprocessing, feature selection, and hyperparameter tuning. Top performance via advanced regression techniques.</p>
@@ -1014,8 +1030,38 @@ footer{margin-top:0}
       </div>
     </div>
 </article>
-<article class="panel" id="panel-proj-cdm" data-section="projects">
-<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">~/projects/data-management</div><h2>Complex Data Management</h2><p>Spatial indexes, relational operators, and query engines.</p></div></div>
+<article class="panel" id="panel-algorithms-optimization" data-section="projects">
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">~/projects/algorithms-optimization</div><h2>Algorithms &amp; Optimization</h2><p>Pathfinding, adversarial search, and evolutionary optimization.</p></div></div>
+<div class="grid-2">
+      <div class="card proj">
+        <h4>Maze Search: UCS vs. A*</h4>
+        <p>Optimal pathfinding in NxN mazes with teleportation mechanics. A* with an admissible heuristic dramatically outperformed UCS while staying optimal.</p>
+        <div class="proj-links">
+          <a href="https://github.com/KonstantinosVard/Maze-Search-UCS-Vs-A-" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+          <a href="https://github.com/KonstantinosVard/Maze-Search-UCS-Vs-A-/blob/main/report_english.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Report</a>
+        </div>
+      </div>
+      <div class="card proj">
+        <h4>Minimax Custom Game</h4>
+        <p>Two-player 4×3 grid game with triplet-based win conditions, using Minimax for optimal computer moves.</p>
+        <div class="proj-links">
+          <a href="https://github.com/KonstantinosVard/Minimax-Custom-Game" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+          <a href="https://github.com/KonstantinosVard/Minimax-Custom-Game/blob/main/report_english.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Report</a>
+        </div>
+      </div>
+
+      <div class="card proj">
+        <h4>Genetic Algorithms in C</h4>
+        <p>GA implementations for the Travelling Salesman Problem, Vehicle Routing, N-Queens, and Image Reconstruction.</p>
+        <div class="proj-links">
+          <a href="https://github.com/KonstantinosVard/Genetic-Algorithms-in-C" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+          <a href="https://drive.google.com/file/d/15bzloY_yPwKDc9HdxozpHjReynsH11PV/view?usp=sharing" target="_blank" rel="noopener"><i class="fas fa-play"></i> Demo</a>
+        </div>
+      </div>
+    </div>
+</article>
+<article class="panel" id="panel-data-systems" data-section="projects">
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">~/projects/data-systems</div><h2>Data Systems</h2><p>Spatial indexes, relational operators, and query engines.</p></div></div>
 <div class="grid-2">
       <div class="card proj">
         <h4>Geospatial Data Structures</h4>
@@ -1052,48 +1098,22 @@ footer{margin-top:0}
       </div>
     </div>
 </article>
-<article class="panel" id="panel-proj-ai" data-section="projects">
-<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">~/projects/ai</div><h2>Artificial Intelligence</h2><p>Search algorithms and adversarial games.</p></div></div>
+<article class="panel" id="panel-scientific-computing" data-section="projects">
+<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">~/projects/scientific-computing</div><h2>Scientific Computing</h2><p>Open-source scientific software and modelling from experimental data.</p></div></div>
 <div class="grid-2">
       <div class="card proj">
-        <h4>Maze Search: UCS vs. A*</h4>
-        <p>Optimal pathfinding in NxN mazes with teleportation mechanics. A* with an admissible heuristic dramatically outperformed UCS while staying optimal.</p>
+        <h4>OCC — Open Source Contribution</h4>
+        <p>Contributed build-time optimizations to Open Computational Chemistry, a C++ quantum chemistry and crystallography project. The work covered unused-header cleanup, forward declarations, CMake unity builds, and optional ccache/LLD integration. Project benchmarks reduced average clean-build time from about 22 to 6.5 minutes on an Intel i7-3740QM with 16 GB RAM — roughly 70% less build time.</p>
         <div class="proj-links">
-          <a href="https://github.com/KonstantinosVard/Maze-Search-UCS-Vs-A-" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-          <a href="https://github.com/KonstantinosVard/Maze-Search-UCS-Vs-A-/blob/main/report_english.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Report</a>
+          <a href="https://github.com/peterspackman/occ/pull/45" target="_blank" rel="noopener"><i class="fas fa-code-pull-request"></i> Contribution · PR #45</a>
+          <a href="https://github.com/peterspackman/occ/" target="_blank" rel="noopener"><i class="fab fa-github"></i> OCC repository</a>
         </div>
       </div>
-      <div class="card proj">
-        <h4>Minimax Custom Game</h4>
-        <p>Two-player 4×3 grid game with triplet-based win conditions, using Minimax for optimal computer moves.</p>
-        <div class="proj-links">
-          <a href="https://github.com/KonstantinosVard/Minimax-Custom-Game" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-          <a href="https://github.com/KonstantinosVard/Minimax-Custom-Game/blob/main/report_english.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Report</a>
-        </div>
-      </div>
-    </div>
-</article>
-<article class="panel" id="panel-proj-chem" data-section="projects">
-<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">~/projects/comp-chem</div><h2>Computational Chemistry</h2><p>Kinetic modelling from spectroscopic data.</p></div></div>
-<div class="grid-2">
       <div class="card proj">
         <h4>Photodegradation Kinetics Modeling</h4>
         <p>Kinetic modelling of photoinitiator photodegradation from UV-vis spectra. Leverages isosbestic points to accurately determine the dissociation constant k — key to assessing polymerization efficiency.</p>
         <div class="proj-links">
           <a href="https://github.com/KonstantinosVard/Photodegradation-Kinetics/tree/master" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-        </div>
-      </div>
-    </div>
-</article>
-<article class="panel" id="panel-proj-opt" data-section="projects">
-<div class="panel-head"><div class="panel-head-copy"><div class="eyebrow">~/projects/optimization</div><h2>Optimization</h2><p>Genetic algorithms and metaheuristics.</p></div></div>
-<div class="grid-2">
-      <div class="card proj">
-        <h4>Genetic Algorithms in C</h4>
-        <p>GA implementations for the Travelling Salesman Problem, Vehicle Routing, N-Queens, and Image Reconstruction.</p>
-        <div class="proj-links">
-          <a href="https://github.com/KonstantinosVard/Genetic-Algorithms-in-C" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-          <a href="https://drive.google.com/file/d/15bzloY_yPwKDc9HdxozpHjReynsH11PV/view?usp=sharing" target="_blank" rel="noopener"><i class="fas fa-play"></i> Demo</a>
         </div>
       </div>
     </div>
@@ -1257,11 +1277,10 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
       { id:"certifications", label:"Certifications", icon:"fa-certificate" },
       { id:"additional-courses", label:"Additional Courses", icon:"fa-book-open" }]},
     projects:   { title: "Projects", items: [
-      { id:"proj-ml", label:"Machine Learning", icon:"fa-brain" },
-      { id:"proj-cdm", label:"Data Management", icon:"fa-database" },
-      { id:"proj-ai", label:"Artificial Intelligence", icon:"fa-robot" },
-      { id:"proj-chem", label:"Computational Chemistry", icon:"fa-dna" },
-      { id:"proj-opt", label:"Optimization", icon:"fa-diagram-project" }]},
+      { id:"machine-learning", label:"Machine Learning", icon:"fa-brain" },
+      { id:"algorithms-optimization", label:"Algorithms & Optimization", icon:"fa-diagram-project" },
+      { id:"data-systems", label:"Data Systems", icon:"fa-database" },
+      { id:"scientific-computing", label:"Scientific Computing", icon:"fa-flask" }]},
     life:       { title: "Life", items: [
       { id:"rowing", label:"Rowing", icon:"fa-water" },
       { id:"science", label:"Science & Data", icon:"fa-atom" },
@@ -1334,7 +1353,12 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
     "publications-theses": "publications",
     "experience-overview": "medlab",
     "education-overview": "masters-cs",
-    "projects-overview": "proj-ml",
+    "projects-overview": "machine-learning",
+    "proj-ml": "machine-learning",
+    "proj-ai": "algorithms-optimization",
+    "proj-opt": "algorithms-optimization",
+    "proj-cdm": "data-systems",
+    "proj-chem": "scientific-computing",
     "life-overview": "rowing"
   };
 
@@ -1470,6 +1494,12 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
         PATHS[it.id] = it.id;
       });
       PATHS[sec] = v.items[0].id;
+    });
+    Object.entries(LEGACY_ROUTES).forEach(([oldId, id]) => {
+      if (PANEL_TO_SECTION[id] !== "projects") return;
+      PATHS[oldId] = id;
+      PATHS["projects/" + oldId] = id;
+      SECTION_FILES["projects/" + oldId] = SECTION_FILES["projects/" + id];
     });
 
     /* when a command wants to navigate, we ask first; this holds the answer we're waiting for */

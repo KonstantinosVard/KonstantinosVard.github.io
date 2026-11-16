@@ -167,66 +167,76 @@ export const PORTFOLIO_DOCS = [
       What is on his GitHub? What kind of projects does he work on? List his projects.
     `,
     answer: [
-      "A broad mix on GitHub: ML (advanced regression; PCA & autoencoders on Fashion-MNIST),\nData Management (R-trees vs Quad-trees, query engines), AI (UCS/A* maze search, a Minimax game),\nComputational Chemistry (photodegradation kinetics), and Optimization (genetic algorithms in C).\n→ cd projects",
+      "His portfolio covers Machine Learning (a winning MSc Kaggle citation-prediction project, CTG signal classification, regression, PCA and autoencoders),\nAlgorithms & Optimization (UCS/A* maze search, Minimax, genetic algorithms in C),\nData Systems (R-trees, spatial indexes, query engines), and Scientific Computing (an open-source OCC contribution and photodegradation kinetics).\n→ cd projects",
       "His projects span the stack — Python ML, low-level C/C++ data structures and algorithms, and\nscience-flavored computing. Greatest hits: a from-scratch R-tree with range & k-NN queries,\ngenetic algorithms in C, and UV-vis photodegradation kinetics modelling. Most ship with reports.\n→ cd projects",
-      "Five flavors of project: machine learning, complex data management, classical AI search,\ncomputational chemistry, and optimization — Python where it fits, C/C++ where speed matters.\nMost live on GitHub with write-ups.\n→ cd projects"
+      "Four project areas: Machine Learning, Algorithms & Optimization, Data Systems,\nand Scientific Computing — Python where it fits, C/C++ where speed matters.\nMost live on GitHub with write-ups.\n→ cd projects"
     ]
   },
   {
-    id: "proj-ml",
+    id: "machine-learning",
     searchText: `
-      His machine learning projects. His ML projects. Any regression projects? Dimensionality reduction, PCA, autoencoders.
-      The house prices regression. The Fashion MNIST project.
+      His machine learning projects. His ML portfolio. What predictive models has he built?
+      House-price regression, dimensionality reduction, PCA, autoencoders, Fashion-MNIST.
     `,
     answer: [
-      "ML projects: an end-to-end Advanced Regression pipeline (EDA → preprocessing → feature selection\n→ tuning) on house prices, and a Dimensionality Reduction suite (PCA + autoencoders) on Fashion-MNIST\nfocused on clustering and classification performance.\n→ cd projects/proj-ml",
-      "On the ML side he's built a full regression pipeline (house prices: EDA, feature selection,\nhyperparameter tuning) and a dimensionality-reduction study comparing PCA against autoencoders on\nFashion-MNIST. Practical, end-to-end work.\n→ cd projects/proj-ml"
+      "His ML projects include citation prediction (1st place in his MSc NLP class challenge on Kaggle), fetal-health classification from CTG signals, a house-price regression pipeline, and PCA/autoencoders on Fashion-MNIST. Reports are linked from the project cards.\n→ cd projects/machine-learning"
     ]
   },
   {
-    id: "proj-cdm",
+    id: "citation-prediction",
     searchText: `
-      His data management projects. Database and data structure projects. Spatial indexes, R-tree, quad-tree.
+      Did he win a Kaggle challenge? Citation prediction in academic networks, MSc NLP class competition.
+      Seek & Exploit. Scientific paper citations, SciBERT, Siamese networks, graph neural networks, ensemble.
+    `,
+    answer: "He won his MSc NLP class challenge on Kaggle with Citation Prediction in Academic Networks, under the team name Seek & Exploit (JH et al 1983). The pipeline combined abstract embeddings (TF-IDF, BM25, SciBERT), author features, and citation-graph features across 138,499 papers. He compared boosted trees, MLPs, Siamese networks, and GNNs, then combined ten models using a mixture-of-experts ensemble. The final ensemble achieved 0.0940 log-loss on a held-out validation subset; that is a validation result, not a leaderboard score. GitHub, report, and slides are linked from the card.\n→ cd projects/machine-learning"
+  },
+  {
+    id: "fetal-health-classification",
+    searchText: `
+      His biomedical project. Fetal health classification, cardiotocography, CTG, fetal heart rate variability.
+      PhysioNet Brno, signal reconstruction, Haar wavelets, entropy, abnormal cases.
+    `,
+    answer: "His MSc biomedical-data project classified fetal health from CTG recordings in the PhysioNet Brno dataset. He compared signal-reconstruction approaches, extracted heart-rate variability, Haar wavelet, and entropy features, and evaluated classifiers with cross-validation. Performance was limited, especially for detecting abnormal cases, so he also investigated class separability and the limits of the feature set. The report is linked from the project card.\n→ cd projects/machine-learning"
+  },
+  {
+    id: "data-systems",
+    searchText: `
+      His data systems and data management projects. Database and data structure projects. Spatial indexes, R-tree, quad-tree.
       Geospatial data project. Query engine project. Relational algebra operators.
     `,
     answer: [
-      "Data-management projects: an R-tree vs Quad-tree performance study on U.S. geospatial data,\na from-scratch R-tree (Z-order bulk loading + range & k-NN queries), relational-algebra operators\nover sorted/unsorted TSVs, and a containment/relevance query engine (signature files, bitslice,\ninverted files, IDF scoring).\n→ cd projects/proj-cdm",
-      "He's gone deep on spatial and relational data structures: R-trees and Quad-trees (incl. a\nhand-built R-tree with range and k-NN queries), relational-algebra operators over TSV files, and a\ncontainment/relevance query engine using signature and inverted files.\n→ cd projects/proj-cdm"
+      "Data Systems projects: an R-tree vs Quad-tree performance study on U.S. geospatial data,\na from-scratch R-tree (Z-order bulk loading + range & k-NN queries), relational-algebra operators\nover sorted/unsorted TSVs, and a containment/relevance query engine (signature files, bitslice,\ninverted files, IDF scoring).\n→ cd projects/data-systems",
+      "He's gone deep on spatial and relational data structures: R-trees and Quad-trees (incl. a\nhand-built R-tree with range and k-NN queries), relational-algebra operators over TSV files, and a\ncontainment/relevance query engine using signature and inverted files.\n→ cd projects/data-systems"
     ]
   },
   {
-    id: "proj-ai",
+    id: "algorithms-optimization",
     searchText: `
-      His AI projects. What artificial intelligence projects has he built. Search algorithms and pathfinding.
-      UCS and A star maze. Game AI, Minimax, adversarial search. The maze solver project.
+      His algorithms and optimization projects. AI coursework, search algorithms, pathfinding.
+      UCS, A star maze, Minimax, adversarial games. Genetic algorithms in C, metaheuristics.
+      Travelling salesman, vehicle routing, N-Queens, image reconstruction.
     `,
-    answer: [
-      "AI projects: optimal pathfinding in NxN mazes (with teleportation tiles) comparing UCS vs A*\n— A* wins big with an admissible heuristic while staying optimal — and a two-player 4x3 grid\ngame driven by Minimax with custom triplet win conditions.\n→ cd projects/proj-ai",
-      "Classic AI: a maze solver pitting Uniform Cost Search against A* (with teleportation tiles and an\nadmissible heuristic), plus a two-player grid game powered by Minimax. Search and adversarial search,\nimplemented from the ground up.\n→ cd projects/proj-ai"
-    ]
+    answer: "Algorithms & Optimization brings together UCS vs A* maze pathfinding, a Minimax-driven grid game, and genetic algorithms in C for the Travelling Salesman Problem, vehicle routing, N-Queens, and image reconstruction. The search and game projects originated in his MSc Artificial Intelligence course.\n→ cd projects/algorithms-optimization"
   },
   {
-    id: "proj-chem",
+    id: "scientific-computing",
     searchText: `
-      His computational chemistry projects. Kinetics modelling from spectra. Photodegradation kinetics code.
+      His scientific computing and computational chemistry projects. Scientific software contributions and kinetics modelling.
       Determining rate constants from UV-vis. Spectroscopy data analysis project.
     `,
     answer: [
-      "Computational chemistry: a UV-vis photodegradation-kinetics method that uses isosbestic points\nto extract the dissociation rate constant (k) of photoinitiators — turning raw spectra into a clean\nkinetic measurement that predicts polymerization efficiency.\n→ cd projects/proj-chem",
-      "His chemistry-coding project models photoinitiator photodegradation from UV-vis spectra, exploiting\nisosbestic points to pin down the rate constant k. A neat example of squeezing rigorous numbers out\nof messy experimental data.\n→ cd projects/proj-chem"
+      "Scientific Computing includes an open-source contribution to OCC (Open Computational Chemistry), focused on reducing C++ build times, and photodegradation-kinetics modelling from UV-vis spectra using isosbestic points to estimate the rate constant k.\n→ cd projects/scientific-computing"
     ]
   },
   {
-    id: "proj-opt",
+    id: "occ-contribution",
     searchText: `
-      His optimization projects. Genetic algorithms. Metaheuristics. Evolutionary algorithms in C.
-      Travelling salesman problem TSP. Vehicle routing VRP. N-Queens. Image reconstruction with GA.
+      Has he contributed to open source? OCC, Open Computational Chemistry, pull request 45.
+      C++ build-time optimization, refactoring, CMake unity builds, header cleanup, ccache, LLD.
     `,
-    answer: [
-      "Optimization: genetic algorithms written in C, applied to the Travelling Salesman Problem, the\nVehicle Routing Problem, N-Queens, and even image reconstruction — classic hard problems tackled\nwith evolutionary search, low-level and fast.\n→ cd projects/proj-opt",
-      "He's implemented genetic algorithms from scratch in C and turned them loose on TSP, vehicle routing,\nN-Queens, and image reconstruction. Metaheuristics where exact solutions don't scale.\n→ cd projects/proj-opt"
-    ]
+    answer: "He contributed build-time optimizations to OCC, the open-source C++ quantum chemistry and crystallography project. The collaborative work covered unused-header cleanup, forward declarations, CMake unity builds, and optional ccache/LLD integration. Project benchmarks on an Intel i7-3740QM with 16 GB RAM reduced average clean-build time from about 22 to 6.5 minutes (roughly 70% less time). His project card links directly to PR #45 and the upstream repository.\n→ cd projects/scientific-computing"
   },
+
 
   // ───────────────────────────── LIFE / PERSONAL ─────────────────────────────
   {
