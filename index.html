@@ -553,12 +553,19 @@ body{overflow-y:scroll}
 
 /* ============ terminal chatbot ============ */
 .terminal{
+  position:relative;isolation:isolate;
   margin-top:clamp(1.2rem,2.5vh,2rem);
   background:hsl(var(--bg-h) 14% 4.5%);
   border:1px solid var(--line-strong);border-radius:var(--r-lg);
   overflow:hidden;font-family:var(--font-mono);font-size:.875rem;line-height:1.65;
   box-shadow:0 18px 50px hsl(0 0% 0% / .45);
 }
+.terminal::before{
+  content:"";position:absolute;inset:3rem 1rem 2.8rem;z-index:0;
+  background:url("imgs/brand-logo.png") center / min(65%,500px) auto no-repeat;
+  opacity:.07;pointer-events:none;
+}
+.terminal > *{position:relative;z-index:1}
 .term-bar{
   display:flex;align-items:center;gap:.5rem;padding:.65rem 1rem;
   background:hsl(var(--bg-h) 12% 8%);border-bottom:1px solid var(--line);
