@@ -233,7 +233,7 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 }
 .logos .frame{
   position:relative;flex:1;height:100%;border-radius:var(--r-md);
-  background:var(--bg-soft);overflow:hidden;
+  background:transparent;overflow:hidden;
 }
 .logos .frame a{position:absolute;inset:0;display:block}
 .logos .frame img{
@@ -637,7 +637,7 @@ footer{margin-top:0}
   min-height:132px;
 }
 .panel-head-carousel{
-  --carousel-frame-width:300px;
+  --carousel-frame-width:250px;
   --carousel-frame-ratio:3 / 2;
   margin:0;
   height:auto;
@@ -655,10 +655,7 @@ footer{margin-top:0}
   aspect-ratio:var(--carousel-frame-ratio);
   border:1px solid var(--line-strong);
   border-radius:var(--r-lg);
-  background:
-    radial-gradient(circle at 80% 15%, var(--gold-glow), transparent 65%),
-    var(--bg-soft);
-  box-shadow:0 14px 34px hsl(0 0% 0% / .32);
+  background:transparent;
 }
 .panel-head-carousel .frame a{position:absolute;inset:1rem 1rem 1.8rem;display:block}
 .panel-head-carousel .frame img{
