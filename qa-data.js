@@ -296,7 +296,7 @@ export const PORTFOLIO_DOCS = [
       Does he have a homelab? What does he self-host? Tell me about his home server.
       Alpine Linux laptop, Nginx, SSH, Tailscale, Overleaf, RustDesk, DuckDNS, old devices, household apps.
     `,
-    answer: "He gives old hardware a second life: an Alpine Linux laptop is the starting point for his homelab, with Nginx, a homepage, and services including Overleaf and RustDesk. He also connects other old devices to the setup, learning Linux administration and networking along the way. SSH stays on the internal network, with Tailscale for private remote access. Beyond the homepage, household apps are still planned; later, he intends to use free dynamic DNS such as DuckDNS for anything he chooses to share publicly.\n→ cd life/homelab"
+    answer: "His homelab started with an old Alpine Linux laptop, now the central gateway. Nginx provides application access, and Tailscale enables remote access to the whole setup through SSH or port forwarding. Homemade household tools and Dockerized services such as Overleaf run across the laptop and other repurposed devices, with a homepage bringing the available apps together. DuckDNS is planned for anything he wants to make public.\n→ cd life/homelab"
   },
 
   // ── generic / personality catch-alls (these make the bot feel human) ──
@@ -308,7 +308,7 @@ export const PORTFOLIO_DOCS = [
     `,
     answer: [
       "Outside work, he enjoys cycling, weightlifting, and guitar, which he picked up in 2024. He's also building a homelab around an old Alpine Linux laptop, self-hosting services and connecting other old devices. Before all that, he spent about a decade in competitive rowing.\n→ cd life",
-      "His interests range from mountain rides and the gym to learning guitar and experimenting with his home server. The homelab currently runs a homepage, Nginx, Overleaf, and RustDesk; household apps are still planned.\n→ cd life"
+      "His interests range from mountain rides and the gym to learning guitar and experimenting with his homelab. An Alpine Linux laptop acts as the gateway to homemade household tools and Dockerized services running across repurposed devices, with Nginx, a central homepage, and Tailscale for remote access.\n→ cd life"
     ]
   },
   {
