@@ -330,8 +330,23 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 .comp-table tbody tr{transition:background var(--t-fast)}
 .comp-table tbody tr:hover{background:hsl(var(--bg-h) 12% 11.5%)}
 @media (max-width:560px){
-  .comp-table .comp-loc{display:none}
-  .comp-table td:last-child{white-space:normal}
+  .comp-table{display:block;font-size:.95rem}
+  .comp-table thead{
+    position:absolute;width:1px;height:1px;padding:0;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap;
+  }
+  .comp-table tbody{display:block}
+  .comp-table tbody tr{
+    display:grid;grid-template-columns:4.25rem minmax(0,1fr);column-gap:.65rem;
+    padding:.85rem 0;border-bottom:1px solid var(--line);
+  }
+  .comp-table tbody tr:last-child{border-bottom:0}
+  .comp-table td{display:block;border:0;padding:0;min-width:0;line-height:1.55}
+  .comp-table td:first-child{grid-column:1;grid-row:1 / span 3;font-size:.8rem;padding-top:.1rem}
+  .comp-table td:nth-child(2){grid-column:2;font-weight:500;color:var(--text)}
+  .comp-table td.comp-loc{display:block;grid-column:2;font-size:.82rem;color:var(--text-mute);padding-top:.2rem}
+  .comp-table td:last-child{grid-column:2;white-space:normal;padding-top:.35rem;color:var(--gold)}
+  .comp-table td:last-child::before{content:"Result: ";font-size:.8rem;color:var(--text-mute)}
 }
 /* Stack the life card based on the panel's own width (container query),
    so the fix works regardless of whether the sidebar is present. */
@@ -707,6 +722,43 @@ footer{margin-top:0}
 
 </style>
 
+<style>
+/* Phone readability: preserve the original navigation and use normal page flow. */
+@media (max-width:820px){
+  :root{--maxw:100%;--pad:1rem;--text-soft:hsl(45 15% 78%)}
+  html{height:auto;-webkit-text-size-adjust:100%;scroll-padding-top:128px}
+  body{height:auto;overflow-y:auto;font-weight:400;font-size:1rem}
+  .nav{position:fixed}
+  .nav-inner{height:auto;min-height:104px}
+  .nav-links a{min-height:44px;display:grid;place-items:center}
+  .nav-links a span{display:none}
+  .app,.app.solo{
+    display:block;width:100%;height:auto;min-height:0;
+    padding:128px var(--pad) 2rem;overflow:visible;
+  }
+  .side{position:static;height:auto;max-height:none;margin-bottom:1.5rem;overflow:visible}
+  .side a{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+  #panels{display:block;width:100%;height:auto;max-height:none;overflow:visible;padding:0}
+  .panel{height:auto;max-height:none;overflow-wrap:anywhere}
+  .panel.active{display:block}
+  .app.solo #panel-about.active{display:block;height:auto;min-height:0;overflow:visible}
+  .about-grid{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .about-grid .portrait img{width:min(180px,55vw)}
+  .grid-2,.grid-3,.life-card{grid-template-columns:minmax(0,1fr)}
+  .card{padding:1rem;min-width:0}
+  .proj p,.card .org{font-size:1rem;line-height:1.7}
+  .proj h4{font-size:1.15rem;line-height:1.4}
+  .proj-links a{min-height:44px;padding:.4rem 0;font-size:.95rem}
+  .eyebrow{font-size:.8rem}
+  .terminal{min-width:0}
+  .term-body{height:clamp(360px,65svh,640px);max-height:none}
+  .term-bar .term-title{min-width:0;overflow-wrap:anywhere}
+  .term-input-row{flex-wrap:wrap}
+  .term-input{flex:1 1 100%;width:100%;min-height:44px;margin-left:0;font-size:16px}
+  .contact-field input,.contact-field textarea{font-size:16px}
+  footer{position:static;height:auto}
+}
+</style>
 </head>
 <body>
 <!-- Lighten near-black ink while preserving color, transparency, and fine detail. -->
