@@ -260,9 +260,8 @@ export const PORTFOLIO_DOCS = [
       What sparked his interest in research? What motivates him about science. Why does he love data.
     `,
     answer: [
-      "What pulls him is systematic problem-solving. Chemistry was his way into how the world works at the\nmolecular level; data science scratched the same itch from the other direction — finding signal in\nmessy data. The rowing-bred analytical mindset tied both together.\n→ cd life/science",
-      "He's drawn to the elegant complexity of natural systems and the power of data. Chemistry and\nmachine learning are, to him, two lenses on the same habit: break an intricate problem down, model it\ncarefully, and let evidence decide. That's why a chemist ended up training neural nets.\n→ cd life/science",
-      "The throughline is curiosity about how things work — molecules first, then data. Chemistry gave him\nthe rigor; machine learning gave him scale. Both reward the same patient, evidence-first thinking.\n→ cd life/science"
+      "Chemistry drew him toward understanding the world at the molecular level. A demanding laboratory programme gave him experience with experiments, measurements, and interpreting results, while physical chemistry connected observations to mathematical models. His research brought together synthesis, spectroscopy, DFT, and Python analysis of spectra and reaction kinetics, leading toward data science, machine learning, and explainable AI.\n→ cd life/science",
+      "His move from chemistry to data grew out of connecting experiment and theory: laboratory work and physical chemistry first, then DFT calculations and Python-based analysis. Working with spectra and reaction kinetics drew him toward machine learning, and later toward explaining why models make their predictions.\n→ cd life/science"
     ]
   },
   {
