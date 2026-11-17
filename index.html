@@ -283,6 +283,19 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 #panel-science .life-card{--life-accent:hsl(205 75% 62%)}
 #panel-active .life-card{--life-accent:hsl(160 60% 48%)}
 #panel-music .life-card{--life-accent:hsl(262 70% 68%)}
+@media (min-width:821px){
+  #panel-science .life-media figure.tall{max-width:200px;justify-self:center}
+  #panel-active .life-card,#panel-music .life-card{
+    max-width:900px;margin-inline:auto;
+    grid-template-columns:minmax(0,1fr) minmax(180px,220px);
+    gap:clamp(1.5rem,3vw,2.5rem);
+  }
+  #panel-active .life-text p,#panel-music .life-text p{font-size:1.1rem;line-height:1.8}
+  @container (max-width:720px){
+    #panel-active .life-card,#panel-music .life-card{grid-template-columns:minmax(0,1fr)}
+    #panel-active .life-media,#panel-music .life-media{width:min(100%,220px);justify-self:center}
+  }
+}
 #panel-homelab .life-card{--life-accent:var(--gold-dim)}
 .life-card h3{font-size:1.35rem;margin-bottom:.8rem}
 .life-card h3 i{color:var(--life-accent,var(--gold));margin-right:.5rem}
