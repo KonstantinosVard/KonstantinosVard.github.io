@@ -22,10 +22,8 @@ export const PORTFOLIO_DOCS = [
       Who are you? Give me a summary, an overview, an elevator pitch. His background, his bio.
     `,
     answer: [
-      "Konstantinos Vardakas — Data Scientist & ML Engineer at MedLab (University of Ioannina).\nMSc in Chemistry (GPA 9.80/10), now doing an MSc in Computer Science: Data Science & Engineering.\nA chemist who learned to think in gradients — and gradients of gradients.",
-      "Kostas is a Data Scientist & ML Engineer with a rare combo: a chemistry master's plus\na computer-science master's in progress. By day he builds medical-AI tooling at MedLab;\nby background he's a synthetic chemist and a decade-long competitive rower.",
-      "Short version: chemist turned machine-learning engineer. He pairs lab-grade rigor with\nmodern data science, currently at MedLab (University of Ioannina) building MLOps tools.\nLong version: ask about his work, education, projects, or life — or 'cd' around the site.",
-      "Meet Kostas: a Greek scientist-engineer who went from synthesizing molecules to training\nmodels. MSc in Chemistry, second MSc in Computer Science underway, and a day job in medical AI.\nFormer national-level rower, current guitarist-in-training."
+      "Konstantinos Vardakas is a Machine Learning Engineer at MedLab, University of Ioannina. His background combines an MSc in Data Science & Engineering (GPA 9.71/10), an MSc in Synthetic Chemistry, Biochemistry & Bioactive Compounds (9.80/10), and a BSc in Chemistry. His work spans MLOps, explainable AI, and computational chemistry.",
+      "Kostas connects chemistry and machine learning: two master's degrees at Ioannina, research on counterfactual explanations for kernel models, and a role at MedLab building ML tooling, infrastructure, and clinical imaging applications. Outside work: rowing, cycling, weightlifting, guitar, and a growing homelab."
     ]
   },
 
@@ -37,10 +35,8 @@ export const PORTFOLIO_DOCS = [
       What does he do for a living these days? What does he do at MedLab? What is AIPassport? His MLOps work.
     `,
     answer: [
-      "Since 03/2025 he's an AI Developer at MedLab, building and testing AIPassport — an MLOps\nlibrary funded by FORTH. He runs end-to-end ML pipelines to validate the system:\ndata versioning (DVC), experiment tracking (MLflow), storage (MinIO), auth (Keycloak),\nplus a modular bias-detection component for fairness checks.\n→ cd experience/medlab",
-      "His day job: AI Developer at MedLab (University of Ioannina), on AIPassport, an MLOps\nlibrary funded by FORTH. Think traceability and reproducibility across data, code, and models —\nDVC + MLflow + MinIO + Keycloak — with a bias-detection module bolted in for fairness.\n→ cd experience/medlab",
-      "At MedLab he develops the backend of AIPassport (FORTH-funded MLOps). The goal is AI you\ncan trust and reproduce: versioned data, tracked experiments, registered models, and built-in\nbias detection. He stress-tests the whole thing with real end-to-end pipelines.\n→ cd experience/medlab",
-      "He works at MedLab (Unit of Medical Technology & Intelligent Systems) as an AI Developer,\nshipping AIPassport — MLOps plumbing for medical AI. Day to day: building reproducible pipelines\nand a fairness/bias-detection module, all backed by DVC, MLflow, MinIO and Keycloak.\n→ cd experience/medlab"
+      "Since March 2025, he has worked as a Machine Learning Engineer at MedLab on the FAITH project's AI Model Passport and healthcare pilot. He develops the AIPassport Python library with DVC and MLflow integration, manages MLflow/PostgreSQL/MinIO infrastructure, and collaborates on Keycloak authentication. He also builds Model Hub APIs and workflows, and LSP6 for prostate segmentation—from DICOM anonymization to visualization and results export.\n→ cd experience/medlab",
+      "At MedLab he connects ML experiments with usable systems: AIPassport development and validation, experiment-tracking infrastructure, FAITH Model Hub integration, and clinical imaging applications. He supports researchers adopting the library and demonstrates LSP6 to clinicians.\n→ cd experience/medlab"
     ]
   },
   {
@@ -51,9 +47,7 @@ export const PORTFOLIO_DOCS = [
       What jobs did he have before? How did his career evolve? What was he before he moved into AI?
     `,
     answer: [
-      "His path: he started in chemistry — a 2023 research-chemist role doing in-cell NMR and cancer\ncytotoxicity work — then moved into machine learning. Since March 2025 he's been an AI Developer at\nMedLab building MLOps tooling. Chemistry first, AI now.\n→ cd experience",
-      "Before his current AI work, he was a Research Chemist (2023, University of Ioannina) on funded NMR\nresearch. That lab-and-Python combination pulled him toward data science, and in 2025 he joined MedLab\nas an AI Developer. So: bench chemistry → medical AI.\n→ cd experience",
-      "Career in short: trained as a chemist (BSc + MSc), did funded chemistry research in 2023, then\npivoted into machine learning — now an AI Developer at MedLab since 2025. The throughline is rigorous,\nmodel-driven problem-solving, whether the subject was molecules or data.\n→ cd experience"
+      "He worked as a Research Chemist at the University of Ioannina from April to December 2023 on HFRI-funded research, focusing on cancer-cell cytotoxicity and Python titration analysis. Since March 2025, he has been a Machine Learning Engineer at MedLab, developing MLOps tools and clinical applications.\n→ cd experience"
     ]
   },
   {
@@ -71,14 +65,28 @@ export const PORTFOLIO_DOCS = [
   {
     id: "publications-theses",
     searchText: `
-      Has he published anything? Any publications or papers? Conference talks and presentations.
-      What did he present at the polymer conference? His invited talk. Academic awards.
+      His publications and papers. Neurocomputing journal article, kernel k-means clustering paper.
+      PolyConf15 conference talk and oral presentation, polymer conference, photoinitiators.
     `,
     answer: [
-      "Highlights: an invited talk at the 15th Hellenic Polymer Society International Conference (Dec 2025)\non benzoxazole-thioether Type I photoinitiators (xanthone/thioxanthone) for acrylic polymerization —\nNMR/FTIR/UV-vis/fluorescence plus DFT & TD-DFT. Add two theses, both scored a perfect 10/10.\n→ cd experience/publications",
-      "He's given an invited conference talk (Hellenic Polymer Society, 2025) on photoinitiator design\nand mechanism, backed by spectroscopy and DFT/TD-DFT calculations. On top of that: two perfect-scored\ntheses — MSc on thioether-xanthone photoinitiators, BSc on sulfur-containing peptides & proteins.\n→ cd experience/publications",
-      "On the academic side: an invited 2025 conference talk on novel photoinitiators (spectroscopy +\nDFT/TD-DFT), and two theses graded a flawless 10/10. Manuscripts from the work are in progress.\n→ cd experience/publications"
+      "His listed research includes 'Counterfactual explanations for kernel k-means clustering' with Georgios Vardakas and Aristidis Likas (Neurocomputing; paper link forthcoming). He also gave an oral presentation at PolyConf15 in December 2025 on benzoxazole-thioether photoinitiators based on xanthone and thioxanthone chromophores. The conference certificate and presentation are linked on the site.\n→ cd experience/publications"
     ]
+  },
+
+  {
+    id: "counterfactual-thesis",
+    searchText: "What is his MSc thesis about? Counterfactual explanations for kernel-based machine learning models. Any kernel, general formulations, kernel-specific methods, closed-form solutions, feature space, SVMs, immutable features, plausibility, actionability, group explanations.",
+    answer: "His MSc thesis, 'Counterfactual Explanations for Kernel-Based Machine Learning Models', was supervised by Prof. Aristidis Likas. It proposes two optimization formulations for actionable, plausible explanations of kernel k-means and SVMs. Both general formulations apply to any kernel function, balancing proximity and plausibility while keeping immutable features fixed. As additional work, he derived specialized methods for Linear, Cosine, RBF, Laplacian, and Polynomial kernels, including closed-form solutions for Linear and Cosine. Extensions cover multi-cluster kernel k-means and representative group explanations for SVMs, evaluated on synthetic and real-world data.\n→ cd education/masters-cs"
+  },
+  {
+    id: "academic-highlights",
+    searchText: "Was he a teaching assistant? How long did he teach? Fundamentals of Circuits laboratory, academic highlights, teaching experience, seminars attended.",
+    answer: "During his Data Science & Engineering MSc, he served for two years as a Teaching Assistant for the undergraduate 'Fundamentals of Circuits' laboratory course and attended 10+ specialized ML and data science seminars. He also won 1st place in the MSc NLP class competition hosted on Kaggle with his citation-prediction project.\n→ cd education/masters-cs"
+  },
+  {
+    id: "theses",
+    searchText: "List his theses and dissertations. What theses has he written? Are the theses available to read? Thesis access, embargo, dissertation links.",
+    answer: "His theses cover three areas: counterfactual explanations for kernel-based machine learning models (Data Science & Engineering MSc), thioether-xanthone photoinitiators for MMA polymerization (Chemistry MSc), and synthetic strategies for sulfur-containing peptides and proteins (Chemistry BSc). The CS thesis is listed as embargoed pending further publications; the Chemistry MSc and BSc theses have links on the site.\n→ cd experience/theses"
   },
 
   // ───────────────────────────── EDUCATION ─────────────────────────────
@@ -90,22 +98,19 @@ export const PORTFOLIO_DOCS = [
       What is his educational background? Did he go to university? What did he get his degree in.
     `,
     answer: [
-      "His education, in order: a BSc in Chemistry (Ioannina, 2022, top 12%), an MSc in Chemistry\n(GPA 9.80/10), and now an MSc in Computer Science — Data Science & Engineering (in progress).\nAll three at the University of Ioannina. Add a stack of online specializations on top.\n→ cd education",
-      "He studied entirely at the University of Ioannina: Chemistry for his bachelor's and first master's,\nthen a computer-science master's (Data Science & Engineering) he's doing now — backed by certificates\nfrom DeepLearning.AI, Stanford, IBM, and self-study from MIT/Cornell.\n→ cd education",
-      "Academic path: Chemistry BSc → Chemistry MSc (9.80/10) → Computer Science MSc, Data Science track\n(current). A chemist who retrained as a data scientist, mostly at Ioannina. Ask about any one\nspecifically — bachelor's, chemistry master's, CS master's, certifications, or self-study.\n→ cd education"
+      "All three degrees are from the University of Ioannina: BSc in Chemistry (2022, GPA 8.03/10, 16th of 135), MSc in Synthetic Chemistry, Biochemistry & Bioactive Compounds (2022–2024, GPA 9.80/10), and MSc in Data & Computer Systems Engineering, specializing in Data Science and Engineering (2024–2026, GPA 9.71/10).\n→ cd education",
+      "His academic path runs from Chemistry to Data Science & Engineering, all at Ioannina. His master's research covers photoinitiator chemistry and counterfactual explanations for kernel-based ML models. Alongside his degrees, he completed online specializations and independent courses.\n→ cd education"
     ]
   },
   {
     id: "masters-cs",
     searchText: `
-      What is his computer science master? His CS master and masters degree. His data science masters.
-      What is he studying right now in computer science. His current postgraduate CS program.
-      Tell me about his computer science postgraduate. The data science and engineering MSc.
+      His computer science master's degree. MSc in Data Science and Engineering.
+      Data and Computer Systems Engineering, postgraduate qualification, master's GPA, graduation.
     `,
     answer: [
-      "Right now: an MSc in Computer Science & Engineering — Data Science & Engineering track at the\nUniversity of Ioannina (2024–present, GPA 9.50/10). Coursework spans AI (A*/Minimax in C),\nMachine Learning (regression, PCA/autoencoders on Fashion-MNIST), Complex Data Management\n(R-trees in C++), and Biomedical Data Analysis (CTG signal classification with Haar wavelets).\n→ cd education/masters-cs",
-      "He's doing a Data Science & Engineering MSc (CS & Engineering) at Ioannina, GPA 9.50/10.\nNotable courses: Artificial Intelligence (Prof. Likas), Machine Learning (Profs. Likas & Blekas),\nComplex Data Management (Prof. Mamoulis), and Biomedical Data Analysis (Prof. Manis). He's also a\nTA for the 'Fundamentals of Circuits' lab and has sat through 15 ML/data-science seminars.\n→ cd education/masters-cs",
-      "His current degree is a computer-science master's (Data Science & Engineering, 9.50/10). The\nhighlight reel: A* search and Minimax in C, PCA & autoencoders on Fashion-MNIST, R-trees in C++,\nand biomedical signal classification — plus a teaching-assistant gig on the side.\n→ cd education/masters-cs"
+      "His MSc in Data & Computer Systems Engineering, specializing in Data Science and Engineering, is from the University of Ioannina (2024–2026), with GPA 9.71/10. His thesis, supervised by Prof. Aristidis Likas, proposed two optimization formulations for actionable, plausible counterfactual explanations of kernel k-means and SVMs. Both apply to any kernel; specialized methods for five kernels are additional contributions.\n→ cd education/masters-cs",
+      "His Data Science & Engineering MSc combines explainable-AI research with practical work. The thesis develops general counterfactual formulations for kernel k-means and SVMs, plus kernel-specific methods and multi-cluster/group extensions. He also served two years as a teaching assistant, attended 10+ seminars, and won his MSc NLP class competition on Kaggle. GPA: 9.71/10.\n→ cd education/masters-cs"
     ]
   },
   {
@@ -116,9 +121,8 @@ export const PORTFOLIO_DOCS = [
       His graduate degree in chemistry. The synthetic chemistry, biochemistry and bioactive compounds master.
     `,
     answer: [
-      "His MSc in Chemistry (Synthetic Chemistry, Biochemistry & Bioactive Compounds) — Ioannina,\n2022–2024, GPA 9.80/10. The thesis (perfect 10/10, under Prof. Siskos) combined synthesis,\nphotophysical/photochemical characterization, and DFT (M06-2X/B3LYP) to decode novel photoinitiators,\nwith custom Python tooling to pull kinetic constants from messy spectra.\n→ cd education/masters-chem",
-      "Chemistry master's: GPA 9.80/10 at the University of Ioannina (2022–2024). Thesis scored 10/10 —\na deep dive into thioether-xanthone photoinitiators where he found M06-2X beat B3LYP on these big\nmolecules, mapped triplet-state dynamics via Boltzmann distributions, and linked polymerization\nefficiency to bond-cleavage energy and monomer-mediated quenching.\n→ cd education/masters-chem",
-      "His first master's was in Chemistry (9.80/10, Ioannina). The 10/10 thesis fused lab synthesis,\nspectroscopy, and quantum-chemistry calculations to explain how a family of photoinitiators works —\nthe project that pulled him toward computation in the first place.\n→ cd education/masters-chem"
+      "His MSc in Synthetic Chemistry, Biochemistry & Bioactive Compounds is from the University of Ioannina (2022–2024), GPA 9.80/10. Supervised by Prof. Michael Siskos, his thesis combined synthesis, photophysical/photochemical characterization, and DFT calculations to study thioether-xanthone photoinitiators for MMA polymerization.\n→ cd education/masters-chem",
+      "In his Chemistry MSc, he studied photoinitiator mechanisms through lab experiments, M06-2X/B3LYP calculations, and custom Python tools for kinetic analysis. The work examined triplet-state conformations, bond-cleavage energy, and monomer-mediated quenching. GPA: 9.80/10.\n→ cd education/masters-chem"
     ]
   },
   {
@@ -129,9 +133,8 @@ export const PORTFOLIO_DOCS = [
       What university for his bachelor. His bachelor thesis. His undergraduate rank. His BSc studies.
     `,
     answer: [
-      "His foundation: a BSc in Chemistry from the University of Ioannina (2022), GPA 8.03/10, finishing\n16th of 135 — top 12% of the cohort. The thesis (10/10, under Prof. Tsikaris) reviewed sulfur-bridge\nchemistry in bioactive molecules: thioethers, disulfides, thioesters, and protection-group-free routes.\n→ cd education/bachelor",
-      "Undergrad was Chemistry at Ioannina, class of 2022, top 12% (16th/135), with a perfect-scored\nthesis on synthetic strategies for sulfur-containing peptides & proteins. It's where the\n'understand the world at the molecular level' itch really took hold.\n→ cd education/bachelor",
-      "His bachelor's: Chemistry, University of Ioannina, graduated 2022 in the top 12% of the class.\nThe 10/10 BSc thesis surveyed how sulfur bonds (thioethers, disulfides, thioesters) shape peptides\nand proteins — his first taste of bioactive-molecule research.\n→ cd education/bachelor"
+      "His BSc in Chemistry is from the University of Ioannina, completed in 2022 with GPA 8.03/10 and a ranking of 16th out of 135 (top 12%). Supervised by Prof. Vasileios Tsikaris, his thesis was a literature review of synthetic strategies for sulfur-containing peptides and proteins.\n→ cd education/bachelor",
+      "His undergraduate thesis reviewed thioether, disulfide, and thioester synthesis, sulfur linkages in protein folding and metabolism, and emerging protection-group-free strategies and coupling reagents. BSc Chemistry, Ioannina, 2022; GPA 8.03/10, top 12%.\n→ cd education/bachelor"
     ]
   },
   {
@@ -246,10 +249,8 @@ export const PORTFOLIO_DOCS = [
       What medals or championships has he won? Did he go to the world championships? Rowing career.
     `,
     answer: [
-      "Yes — a decade of competitive rowing, and it's a family thing (his dad, Thomas Vardakas, rowed too).\nHe started at 12 and racked up 17 Greek golds, 6 silvers, and a bronze, plus Balkan titles and a\n4th place at the 2015 World Rowing Championships in Rio.\n→ cd life/rowing",
-      "Rowing is in the blood. Following his father Thomas, he competed for ~10 years: 17 gold / 6 silver /\n1 bronze at Greek championships (2011–2022), Balkan medals across the region, and a 4th-place finish\nat the 2015 Worlds in Rio. It's where the discipline behind his data work comes from.\n→ cd life/rowing",
-      "He's a former competitive rower — 17 Greek national golds and a 4th at the 2015 World Championships\nin Rio, among many podiums. A decade on the water taught him precision, teamwork, and pushing past\nperceived limits; he says it still shapes how he attacks hard problems.\n→ cd life/rowing",
-      "Sports? Rowing, seriously — about ten years of it, following his dad Thomas onto the water. The\ntally: 17 Greek golds, Balkan medals, and 4th at the 2015 World Championships in Rio de Janeiro.\n→ cd life/rowing"
+      "He started rowing at 12, following his father Thomas Vardakas, and competed for about a decade. His listed Greek National Championship results are 14 gold, 6 silver, and 2 bronze medals (2011–2022), alongside Balkan medals and 4th place at the 2015 World Rowing Championships in Rio.\n→ cd life/rowing",
+      "A decade of competitive rowing: 14 Greek national golds, 6 silvers, and 2 bronzes, Balkan Championship podiums, and 4th place at the 2015 Worlds. His father Thomas was also a competitive rower. The full results and World Rowing profile are on the site.\n→ cd life/rowing"
     ]
   },
   {
@@ -306,10 +307,8 @@ export const PORTFOLIO_DOCS = [
       What does he enjoy in his free time? What does he do outside of work? His pastimes.
     `,
     answer: [
-      "Outside work he's got range: a decade of competitive rowing behind him, plus cycling, weightlifting,\nand — since 2024 — guitar. And he genuinely enjoys 'fun' optimization and data puzzles for their own sake.\nHe thinks diverse pursuits make better problem-solvers.\n→ cd life",
-      "For fun: mountain biking, lifting, learning guitar, and (only half-jokingly) wrestling with\noptimization problems. The throughline is discipline and pattern — whether it's a chord, a race, or a model.\n→ cd life",
-      "He likes things that reward practice and pattern-recognition — guitar, cycling, the gym, and the\nrowing world he came from. Each one, he says, teaches lessons that cross-pollinate into the others.\n→ cd life",
-      "Off the clock: cycling, the gym, guitar since 2024, and the lingering competitive itch from years\nof rowing. He's the type who finds optimization puzzles genuinely relaxing.\n→ cd life"
+      "Outside work, he enjoys cycling, weightlifting, and guitar, which he picked up in 2024. He's also building a homelab around an old Alpine Linux laptop, self-hosting services and connecting other old devices. Before all that, he spent about a decade in competitive rowing.\n→ cd life",
+      "His interests range from mountain rides and the gym to learning guitar and experimenting with his home server. The homelab currently runs a homepage, Nginx, Overleaf, and RustDesk; household apps are still planned.\n→ cd life"
     ]
   },
   {
@@ -331,9 +330,8 @@ export const PORTFOLIO_DOCS = [
       What programming languages does he use? What frameworks and libraries. His toolkit.
     `,
     answer: [
-      "Technically: Python (his main tool), plus C, C++, SQL, and JavaScript. ML/data with scikit-learn,\nTensorFlow/PyTorch basics, pandas, and MLOps tooling (DVC, MLflow, MinIO, Keycloak). On the science\nside: NMR, DFT, synthesis, and kinetics. Ask 'skills' in the terminal for the quick stack.",
-      "His toolkit spans two worlds: software/ML (Python, C/C++, SQL, scikit-learn, TensorFlow, pandas,\nMLflow + DVC for MLOps) and chemistry (NMR, DFT calculations, synthetic methods, reaction kinetics).\nThe overlap — rigorous, model-driven thinking — is the real skill.",
-      "Languages: Python first, then C, C++, SQL, JavaScript. ML & data: scikit-learn, TensorFlow/PyTorch,\npandas, and an MLOps stack (DVC, MLflow, MinIO, Keycloak). Plus a chemist's toolkit — NMR, DFT, kinetics."
+      "His software stack includes Python, TypeScript/JavaScript, C/C++, and SQL. At MedLab he uses DVC, MLflow, PostgreSQL, MinIO, Keycloak, FastAPI, and Docker for ML tooling and applications. His research spans kernel methods, counterfactual explanations, DFT, spectroscopy, and kinetic modelling.",
+      "He works across ML/software and chemistry: Python and TypeScript for tools and applications, C/C++ for algorithms and scientific software, and MLOps infrastructure built around DVC and MLflow. His chemistry toolkit includes synthesis, NMR, DFT calculations, and kinetics."
     ]
   },
   {

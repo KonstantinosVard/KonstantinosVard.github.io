@@ -150,15 +150,15 @@ export const COMMANDS = {
   history: {
     desc: "a very short version of Kostas' story",
     run: () =>
-      "chemistry (BSc) → chemistry, deeper (MSc) → computer science (MSc, now)\n" +
-      "molecules → models. rowing taught the discipline; data got the obsession."
+      "Chemistry (BSc, 2022) → Synthetic Chemistry, Biochemistry & Bioactive Compounds (MSc, 2024)\n" +
+      "→ Data Science & Engineering (MSc, 2026). Now a Machine Learning Engineer at MedLab."
   },
 
   skills: {
     desc: "the short stack",
     run: () =>
-      "languages : Python, C, C++, SQL, JavaScript\n" +
-      "ml/data   : scikit-learn, PyTorch basics, pandas, MLOps tooling\n" +
+      "languages : Python, TypeScript/JavaScript, C, C++, SQL\n" +
+      "ml/tools  : DVC, MLflow, PostgreSQL, MinIO, Keycloak, FastAPI, Docker\n" +
       "science   : NMR, DFT, synthesis, kinetics\n" +
       "for the long version, just ask — e.g. 'what tools does he use?'"
   },

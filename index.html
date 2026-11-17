@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Konstantinos Vardakas — Data Scientist & ML Engineer</title>
+<title>Konstantinos Vardakas</title>
 <link rel="icon" type="image/png" href="./favicon.png">
 <meta name="description" content="Konstantinos Vardakas — Data Scientist and Machine Learning Engineer at MedLab, University of Ioannina. Chemistry meets machine learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -204,6 +204,10 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 .card ul{margin:.6rem 0 0;padding-left:1.15rem;color:var(--text-soft)}
 .card ul li{margin-bottom:.45rem}
 .card ul li::marker{color:var(--gold-dim)}
+.card .thesis-intro{margin-bottom:.3rem}
+.academic-highlights{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.academic-highlights h4{font-size:1rem;margin-bottom:.45rem}
+.academic-highlights p{margin:0;color:var(--text-soft)}
 .tagrow{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem}
 .tag{
   font-size:.76rem;font-weight:500;letter-spacing:.02em;color:var(--text-soft);
@@ -271,6 +275,12 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 .proj-links a{font-size:.88rem;font-weight:500;display:inline-flex;align-items:center;gap:.4rem}
 .proj-links button:disabled{font:inherit;font-size:.88rem;font-weight:500;display:inline-flex;align-items:center;gap:.4rem;color:var(--text-mute);background:none;border:0;padding:0;cursor:not-allowed}
 .proj{display:flex;flex-direction:column}
+.course-meta{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .85rem;
+  margin:.1rem 0 .9rem;font-size:.86rem;line-height:1.6;
+}
+.course-provider{font-weight:500;color:var(--gold-dim)}
+.course-meta time{color:var(--text-mute);white-space:nowrap;font-family:var(--font-mono);font-size:.8rem}
 
 /* ============ Life ============ */
 .life-card{
@@ -946,35 +956,41 @@ footer{margin-top:0}
 </div>
 </article>
 <article class="panel" id="panel-masters-cs" data-section="education">
-<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">~/education/msc-cs</div><h2>MSc in Computer Science &amp; Engineering</h2><p>Data Science and Engineering track — University of Ioannina, 2024–2026.</p></div><div class="logos panel-head-carousel" data-logos="masters-cs" aria-label="Education organization logos"></div></div>
+<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">~/education/msc-cs</div><h2>MSc in Data Science &amp; Engineering</h2><p>Department of Computer Science &amp; Engineering · University of Ioannina</p></div><div class="logos panel-head-carousel" data-logos="masters-cs" aria-label="Education organization logos"></div></div>
 <div class="card">
-          <h3>MSc in Computer Science &amp; Engineering — Data Science and Engineering</h3>
+          <h3>MSc in Data &amp; Computer Systems Engineering — Data Science and Engineering</h3>
           <div class="org">University of Ioannina</div>
           <div class="meta">
             <span><i class="fas fa-calendar-alt"></i>2024 – 2026</span>
-            <span><i class="fas fa-star"></i>GPA 9.71/10 · Thesis 10.0/10.0</span>
+            <span><i class="fas fa-star"></i>GPA 9.71/10</span>
             <span><i class="fas fa-university"></i><a href="https://www.cse.uoi.gr/" target="_blank" rel="noopener">cse.uoi.gr</a></span>
           </div>
-          <p>Advanced studies in machine learning, data science, and computational methods.</p>
+          <p class="thesis-intro"><strong>Thesis:</strong> <em>Counterfactual Explanations for Kernel-Based Machine Learning Models</em> — supervised by Prof. Aristidis Likas.</p>
+          <p>Proposed two optimization formulations for actionable, plausible counterfactual explanations of kernel-based machine learning models, namely kernel k-means and SVMs. Both formulations apply to any kernel function.</p>
           <ul>
-            <li><strong>Artificial Intelligence</strong> (Prof. Aristidis Likas) — UCS and A* in C for robot pathfinding; Minimax for a custom Tic-Tac-Toe variant.</li>
-            <li><strong>Machine Learning</strong> (Profs. Likas &amp; Blekas) — advanced regression with EDA and hyperparameter tuning; PCA and autoencoders on Fashion-MNIST.</li>
-            <li><strong>Complex Data Management</strong> (Prof. Nikos Mamoulis) — optimized data operations in Python; R-tree implementation and R-tree vs. Quad-tree comparison in C++.</li>
-            <li>Teaching Assistant for the undergraduate lab course "Fundamentals of Circuits"; attended 10+ specialized ML and data science seminars.</li>
+            <li><strong>Counterfactual generation:</strong> formulated constrained optimization problems balancing proximity and plausibility while keeping immutable features fixed.</li>
+            <li><strong>Kernel-specific methods:</strong> additionally derived specialized formulations for five kernels, including closed-form solutions for Linear and Cosine kernels.</li>
+            <li><strong>Extensions:</strong> developed a multi-cluster procedure for kernel k-means and representative group explanations for SVMs.</li>
+            <li><strong>Evaluation:</strong> assessed explanation validity, proximity, and computational performance on synthetic and real-world datasets.</li>
           </ul>
+          <div class="academic-highlights">
+            <h4>Other academic highlights</h4>
+            <p>Served for <strong>two years as a Teaching Assistant</strong> for the undergraduate laboratory course "Fundamentals of Circuits" and attended 10+ specialized ML and data science seminars. Won <a href="#machine-learning">1st place in the MSc NLP class competition on Kaggle</a>.</p>
+          </div>
         </div>
 </article>
 <article class="panel" id="panel-masters-chem" data-section="education">
-<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">~/education/msc-chemistry</div><h2>MSc in Chemistry</h2><p>Synthetic Chemistry, Biochemistry &amp; Bioactive Compounds — GPA 9.80/10.</p></div><div class="logos panel-head-carousel" data-logos="masters-chem" aria-label="Education organization logos"></div></div>
+<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">~/education/msc-chemistry</div><h2>MSc in Synthetic Chemistry, Biochemistry &amp; Bioactive Compounds</h2><p>Department of Chemistry · University of Ioannina</p></div><div class="logos panel-head-carousel" data-logos="masters-chem" aria-label="Education organization logos"></div></div>
 <div class="card">
           <h3>MSc in Chemistry — Synthetic Chemistry, Biochemistry &amp; Bioactive Compounds</h3>
           <div class="org">University of Ioannina</div>
           <div class="meta">
             <span><i class="fas fa-calendar-alt"></i>2022 – 2024</span>
-            <span><i class="fas fa-star"></i>GPA 9.80/10 · Thesis 10.0/10.0</span>
+            <span><i class="fas fa-star"></i>GPA 9.80/10</span>
             <span><i class="fas fa-university"></i><a href="https://www.chem.uoi.gr/en/" target="_blank" rel="noopener">chem.uoi.gr</a></span>
           </div>
-          <p><strong>Thesis:</strong> <em>Synthesis and DFT Study of Thioether-Xanthone Photoinitiators for MMA Polymerization</em> — supervised by Prof. Michael Siskos. Synthesis, photophysical/photochemical characterization, and DFT (M06-2X/B3LYP) calculations to decode the mechanisms of novel photoinitiators.</p>
+          <p class="thesis-intro"><strong>Thesis:</strong> <em>Synthesis and DFT Study of Thioether-Xanthone Photoinitiators for MMA Polymerization</em> — supervised by Prof. Michael Siskos.</p>
+          <p>Synthesis, photophysical/photochemical characterization, and DFT (M06-2X/B3LYP) calculations to decode the mechanisms of novel photoinitiators.</p>
           <ul>
             <li><strong>Computational modelling:</strong> M06-2X outperformed B3LYP for these large molecules thanks to superior dispersion treatment.</li>
             <li><strong>Triplet-state dynamics:</strong> multiple triplet conformations revealed; Boltzmann distributions dictated kinetics, enabling more controlled reactivity.</li>
@@ -984,15 +1000,21 @@ footer{margin-top:0}
         </div>
 </article>
 <article class="panel" id="panel-bachelor" data-section="education">
-<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">~/education/bsc-chemistry</div><h2>BSc in Chemistry</h2><p>University of Ioannina, class of 2022 — top 12% of the cohort.</p></div><div class="logos panel-head-carousel" data-logos="bachelor" aria-label="Education organization logos"></div></div>
+<div class="panel-head has-carousel"><div class="panel-head-copy"><div class="eyebrow">~/education/bsc-chemistry</div><h2>BSc in Chemistry</h2><p>Department of Chemistry · University of Ioannina</p></div><div class="logos panel-head-carousel" data-logos="bachelor" aria-label="Education organization logos"></div></div>
 <div class="card">
           <h3>BSc in Chemistry</h3>
           <div class="org">University of Ioannina</div>
           <div class="meta">
             <span><i class="fas fa-calendar-alt"></i>Graduated 2022</span>
-            <span><i class="fas fa-star"></i>GPA 8.03/10 · Top 12% (16th/135) · Thesis 10.0/10.0</span>
+            <span><i class="fas fa-star"></i>GPA 8.03/10 · Top 12% (16th/135)</span>
           </div>
-          <p><strong>Thesis:</strong> <em>Synthetic Strategies of Sulfur-Containing Peptides &amp; Proteins</em> — supervised by Prof. Vasileios Tsikaris. Comparative evaluation of thioether, disulfide &amp; thioester synthesis, sulfur's role in protein folding and metabolism, and emerging protection-group-free strategies.</p>
+          <p class="thesis-intro"><strong>Thesis:</strong> <em>Synthetic Strategies of Sulfur-Containing Peptides &amp; Proteins</em> — supervised by Prof. Vasileios Tsikaris.</p>
+          <p>Literature review of sulfur bridge formation in bioactive molecules.</p>
+          <ul>
+            <li><strong>Synthetic methods:</strong> compared approaches to forming thioether, disulfide, and thioester bonds.</li>
+            <li><strong>Biological roles:</strong> examined sulfur linkages in protein folding and metabolic pathways.</li>
+            <li><strong>Emerging strategies:</strong> reviewed protection-group-free synthesis and novel coupling reagents.</li>
+          </ul>
         </div>
 </article>
 
@@ -1001,42 +1023,48 @@ footer{margin-top:0}
 <div class="grid-2" aria-label="Certifications">
       <div class="card proj">
         <h4>Mathematics for Machine Learning and Data Science</h4>
-        <p>DeepLearning.AI · Coursera, 08/2023. Linear algebra (vectors, matrices, eigenvalues), calculus (derivatives, gradients, optimization), and probability &amp; statistics (distributions, sampling, inference, hypothesis testing) — applied to ML models and algorithms.</p>
+        <div class="course-meta"><span class="course-provider"><a href="https://www.deeplearning.ai/" target="_blank" rel="noopener">DeepLearning.AI</a> · <a href="https://www.coursera.org/" target="_blank" rel="noopener">Coursera</a></span><time datetime="2023-08">08/2023</time></div>
+        <p>Linear algebra (vectors, matrices, eigenvalues), calculus (derivatives, gradients, optimization), and probability &amp; statistics (distributions, sampling, inference, hypothesis testing) — applied to ML models and algorithms.</p>
         <div class="proj-links">
           <a href="https://coursera.org/share/796f4e71f06fa5c5c26ae3f4bcda2114" target="_blank" rel="noopener"><i class="fas fa-certificate"></i> Certificate</a>
         </div>
       </div>
       <div class="card proj">
         <h4>Machine Learning Specialization</h4>
-        <p>DeepLearning.AI · Stanford · Coursera, 08/2023. Supervised learning (regression, classification), advanced algorithms (tree ensembles, neural networks), and unsupervised learning (clustering, recommenders, RL basics) with Python &amp; TensorFlow.</p>
+        <div class="course-meta"><span class="course-provider"><a href="https://www.deeplearning.ai/" target="_blank" rel="noopener">DeepLearning.AI</a> · <a href="https://www.stanford.edu/" target="_blank" rel="noopener">Stanford</a> · <a href="https://www.coursera.org/" target="_blank" rel="noopener">Coursera</a></span><time datetime="2023-08">08/2023</time></div>
+        <p>Supervised learning (regression, classification), advanced algorithms (tree ensembles, neural networks), and unsupervised learning (clustering, recommenders, RL basics) with Python &amp; TensorFlow.</p>
         <div class="proj-links">
           <a href="https://coursera.org/share/e9661e362aa9244e17b1aacfd6e86d43" target="_blank" rel="noopener"><i class="fas fa-certificate"></i> Certificate</a>
         </div>
       </div>
       <div class="card proj">
         <h4>Deep Learning Specialization</h4>
-        <p>DeepLearning.AI · Coursera, 08/2023. Five courses on neural networks, hyperparameter tuning, regularization and optimization, structuring ML projects, plus convolutional and sequence models for image, text, and time-series applications.</p>
+        <div class="course-meta"><span class="course-provider"><a href="https://www.deeplearning.ai/" target="_blank" rel="noopener">DeepLearning.AI</a> · <a href="https://www.coursera.org/" target="_blank" rel="noopener">Coursera</a></span><time datetime="2023-08">08/2023</time></div>
+        <p>Five courses on neural networks, hyperparameter tuning, regularization and optimization, structuring ML projects, plus convolutional and sequence models for image, text, and time-series applications.</p>
         <div class="proj-links">
           <a href="https://coursera.org/share/e6736cbdf6992509deacaa02af05051c" target="_blank" rel="noopener"><i class="fas fa-certificate"></i> Certificate</a>
         </div>
       </div>
       <div class="card proj">
         <h4>AI for Medicine Specialization</h4>
-        <p>DeepLearning.AI · Coursera, 11/2024. Applying AI to healthcare — medical diagnosis, prognosis, and treatment planning — with emphasis on real-world clinical datasets and predictive modeling for patient care.</p>
+        <div class="course-meta"><span class="course-provider"><a href="https://www.deeplearning.ai/" target="_blank" rel="noopener">DeepLearning.AI</a> · <a href="https://www.coursera.org/" target="_blank" rel="noopener">Coursera</a></span><time datetime="2024-11">11/2024</time></div>
+        <p>Applying AI to healthcare — medical diagnosis, prognosis, and treatment planning — with emphasis on real-world clinical datasets and predictive modeling for patient care.</p>
         <div class="proj-links">
           <a href="https://coursera.org/share/065715abf76269950edaf734d6aa81f6" target="_blank" rel="noopener"><i class="fas fa-certificate"></i> Certificate</a>
         </div>
       </div>
       <div class="card proj">
         <h4>IBM Data Science Professional Certificate</h4>
-        <p>IBM · Coursera, 11/2024. Twelve-part program covering Python programming, SQL and databases, data analysis and visualization, and applied machine learning, with hands-on projects for real-world data tasks.</p>
+        <div class="course-meta"><span class="course-provider"><a href="https://www.ibm.com/" target="_blank" rel="noopener">IBM</a> · <a href="https://www.coursera.org/" target="_blank" rel="noopener">Coursera</a></span><time datetime="2024-11">11/2024</time></div>
+        <p>Twelve-part program covering Python programming, SQL and databases, data analysis and visualization, and applied machine learning, with hands-on projects for real-world data tasks.</p>
         <div class="proj-links">
           <a href="https://coursera.org/share/b4deed81d536c60faa0bf093372501af" target="_blank" rel="noopener"><i class="fas fa-certificate"></i> Certificate</a>
         </div>
       </div>
       <div class="card proj">
         <h4>Feature Selection for Machine Learning</h4>
-        <p>Udemy · Dr. Soledad Galli, 11/2024. Practical dimensionality reduction: filter methods (correlation, Chi-square, ANOVA), wrapper methods (sequential selection), embedded methods (regularization, tree-based importance), and hybrid approaches.</p>
+        <div class="course-meta"><span class="course-provider"><a href="https://www.udemy.com/" target="_blank" rel="noopener">Udemy</a> · <a href="https://www.udemy.com/user/soledad-galli/" target="_blank" rel="noopener">Dr. Soledad Galli</a></span><time datetime="2024-11">11/2024</time></div>
+        <p>Practical dimensionality reduction: filter methods (correlation, Chi-square, ANOVA), wrapper methods (sequential selection), embedded methods (regularization, tree-based importance), and hybrid approaches.</p>
         <div class="proj-links">
           <a href="https://www.udemy.com/certificate/UC-2a9ce417-68d8-4c71-a7f6-0ef7cdbd047f/" target="_blank" rel="noopener"><i class="fas fa-certificate"></i> Certificate</a>
         </div>
@@ -1048,35 +1076,40 @@ footer{margin-top:0}
 <div class="grid-2" aria-label="Additional courses">
       <div class="card proj">
         <h4>Linear Algebra — MIT OpenCourseWare</h4>
-        <p>Prof. Gilbert Strang. A rigorous introduction to the backbone of ML and scientific computing: matrix operations, vector spaces, eigenvalues and eigenvectors, and orthogonality in data analysis.</p>
+        <div class="course-meta"><span class="course-provider"><a href="https://math.mit.edu/~gs/" target="_blank" rel="noopener">Prof. Gilbert Strang</a></span></div>
+        <p>A rigorous introduction to the backbone of ML and scientific computing: matrix operations, vector spaces, eigenvalues and eigenvectors, and orthogonality in data analysis.</p>
         <div class="proj-links">
           <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" rel="noopener"><i class="fas fa-link"></i> Course Page</a>
         </div>
       </div>
       <div class="card proj">
         <h4>Introduction to Machine Learning — MIT</h4>
-        <p>Prof. Leslie Kaelbling, MIT Open Learning Library. Theory balanced with practice: supervised learning, classification and regression, neural network foundations, and unsupervised methods like clustering and dimensionality reduction.</p>
+        <div class="course-meta"><span class="course-provider"><a href="https://www.csail.mit.edu/person/leslie-kaelbling" target="_blank" rel="noopener">Prof. Leslie Kaelbling</a>, <a href="https://openlearninglibrary.mit.edu/" target="_blank" rel="noopener">MIT Open Learning Library</a></span></div>
+        <p>Theory balanced with practice: supervised learning, classification and regression, neural network foundations, and unsupervised methods like clustering and dimensionality reduction.</p>
         <div class="proj-links">
           <a href="https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/about" target="_blank" rel="noopener"><i class="fas fa-link"></i> Course Page</a>
         </div>
       </div>
       <div class="card proj">
         <h4>Calculus 1A: Differentiation — MIT</h4>
-        <p>Profs. David Jerison &amp; Gigliola Staffilani, MIT Open Learning Library. Single-variable calculus underpinning ML optimization: limits, derivatives, rates of change, and applied optimization problems.</p>
+        <div class="course-meta"><span class="course-provider"><a href="https://math.mit.edu/directory/profile.html?pid=112" target="_blank" rel="noopener">Prof. David Jerison</a> &amp; <a href="https://math.mit.edu/~gigliola/" target="_blank" rel="noopener">Prof. Gigliola Staffilani</a>, <a href="https://openlearninglibrary.mit.edu/" target="_blank" rel="noopener">MIT Open Learning Library</a></span></div>
+        <p>Single-variable calculus underpinning ML optimization: limits, derivatives, rates of change, and applied optimization problems.</p>
         <div class="proj-links">
           <a href="https://openlearninglibrary.mit.edu/courses/course-v1:MITx+18.01.1x+2T2019/course/" target="_blank" rel="noopener"><i class="fas fa-link"></i> Course Page</a>
         </div>
       </div>
       <div class="card proj">
         <h4>Machine Learning for Intelligent Systems — Cornell</h4>
-        <p>Prof. Kilian Weinberger, CS4780. Advanced algorithms with strong theory and implementation focus: decision trees, ensemble methods (bagging, boosting), support vector machines, and deep learning.</p>
+        <div class="course-meta"><span class="course-provider"><a href="https://www.cs.cornell.edu/~kilian/" target="_blank" rel="noopener">Prof. Kilian Weinberger</a>, <a href="https://www.cs.cornell.edu/courses/cs4780/2018fa/" target="_blank" rel="noopener">CS4780</a></span></div>
+        <p>Advanced algorithms with strong theory and implementation focus: decision trees, ensemble methods (bagging, boosting), support vector machines, and deep learning.</p>
         <div class="proj-links">
           <a href="https://www.cs.cornell.edu/courses/cs4780/2018fa/" target="_blank" rel="noopener"><i class="fas fa-link"></i> Course Page</a>
         </div>
       </div>
       <div class="card proj">
         <h4>StatQuest with Josh Starmer</h4>
-        <p>Dr. Joshua Starmer. Clear, practical coverage of core statistics and ML: probability distributions, hypothesis testing, linear regression, and principal component analysis for dimensionality reduction.</p>
+        <div class="course-meta"><span class="course-provider"><a href="https://www.linkedin.com/in/joshua-starmer-phd/" target="_blank" rel="noopener">Dr. Joshua Starmer</a></span></div>
+        <p>Clear, practical coverage of core statistics and ML: probability distributions, hypothesis testing, linear regression, and principal component analysis for dimensionality reduction.</p>
         <div class="proj-links">
           <a href="https://statquest.org/" target="_blank" rel="noopener"><i class="fas fa-link"></i> StatQuest.org</a>
         </div>
@@ -1214,7 +1247,7 @@ footer{margin-top:0}
 <div class="card life-card">
       <div class="life-text">
         <h3><i class="fas fa-water"></i>Competitive Rowing Legacy</h3>
-        <p>Rowing runs in the Vardakas family. Following my father <a href="https://worldrowing.com/athlete/thomas-vardakas?id=35371" target="_blank" rel="noopener">Thomas Vardakas</a>, an accomplished competitive rower himself, I found my calling on the water at age 12 — and stayed for a decade of dedication, discipline, and achievement.</p>
+        <p>Rowing runs in the family. Following my father <a href="https://worldrowing.com/athlete/thomas-vardakas?id=35371" target="_blank" rel="noopener">Thomas Vardakas</a>, I took up the sport at 12 and spent a decade competing at national and international championships.</p>
         <table class="comp-table" aria-label="Competition results">
           <thead><tr><th>Year</th><th>Competition</th><th class="comp-loc">Location</th><th>Result</th></tr></thead>
           <tbody>
@@ -1226,7 +1259,7 @@ footer{margin-top:0}
             <tr><td>2013</td><td>Balkan Championships</td><td class="comp-loc">Belgrade, Serbia</td><td>2nd (x2)</td></tr>
           </tbody>
         </table>
-        <p>Rowing taught me precision, teamwork, and pushing beyond perceived limits — qualities that now fuel how I approach complex data problems. <a href="https://worldrowing.com/athlete/konstantinos-vardakas?id=46867" target="_blank" rel="noopener">World Rowing profile →</a></p>
+        <p><a href="https://worldrowing.com/athlete/konstantinos-vardakas?id=46867" target="_blank" rel="noopener">View my World Rowing profile →</a></p>
       </div>
       <div class="life-media">
         <figure><img src="imgs/rowing_action.jpeg" alt="Konstantinos rowing in competition" width="640" height="426" loading="lazy"><figcaption>In action during a championship race</figcaption></figure>
@@ -1362,8 +1395,8 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
       { id:"publications", label:"Publications", icon:"fa-feather-pointed" },
       { id:"theses", label:"Theses", icon:"fa-file-lines" }]},
     education:  { title: "Education", items: [
-      { id:"masters-cs", label:"MSc Computer Science", icon:"fa-laptop-code" },
-      { id:"masters-chem", label:"MSc Chemistry", icon:"fa-atom" },
+      { id:"masters-cs", label:"MSc Data Science & Engineering", icon:"fa-laptop-code" },
+      { id:"masters-chem", label:"MSc Synthetic Chemistry & Biochemistry", icon:"fa-atom" },
       { id:"bachelor", label:"BSc Chemistry", icon:"fa-graduation-cap" },
       { id:"certifications", label:"Certifications", icon:"fa-certificate" },
       { id:"additional-courses", label:"Additional Courses", icon:"fa-book-open" }]},
