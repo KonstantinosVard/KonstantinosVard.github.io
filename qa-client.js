@@ -3,12 +3,12 @@
 let worker = null;
 let preparation = null;
 let nextId = 0;
-let status = { state: "idle", message: "Chatbot starting soon" };
+let status = { state: "idle", message: "Chatbot starting soon", readiness: 0 };
 const pending = new Map();
 const listeners = new Set();
 
-function setStatus(state, message) {
-  status = { state, message };
+function setStatus(state, message, readiness = 0) {
+  status = { state, message, readiness };
   for (const listener of listeners) listener(status);
 }
 
@@ -35,7 +35,7 @@ function getWorker() {
   worker = new Worker(new URL("./qa-worker.js", import.meta.url), { type: "module" });
   worker.addEventListener("message", ({ data }) => {
     if (data.type === "status") {
-      setStatus(data.state, data.message);
+      setStatus(data.state, data.message, data.readiness);
       return;
     }
     const request = pending.get(data.id);

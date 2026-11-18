@@ -1,6 +1,6 @@
 import { answer, getSemanticIndex } from "./qa-engine.js?worker=1";
 
-const report = (state, message) => self.postMessage({ type: "status", state, message });
+const report = (state, message, readiness = 0) => self.postMessage({ type: "status", state, message, readiness });
 
 // Serialize inference requests; preparation and questions share the same index.
 let queue = Promise.resolve();
@@ -10,8 +10,8 @@ self.addEventListener("message", ({ data }) => {
     try {
       if (type === "prepare") {
         report("loading", "Preparing chatbot...");
-        await getSemanticIndex(message => report("loading", message));
-        report("ready", "Chatbot ready");
+        await getSemanticIndex((message, readiness) => report("loading", message, readiness));
+        report("ready", "Chatbot ready", 100);
         self.postMessage({ type: "result", id });
       } else if (type === "answer") {
         const result = await answer(question, message => {

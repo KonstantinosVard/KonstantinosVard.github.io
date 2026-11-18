@@ -190,7 +190,9 @@ import { installWheelEasing } from "./wheel-scroll.js";
     const termRow = document.getElementById("termRow");
     const terminal = document.getElementById("terminal");
     const botStatus = document.getElementById("botStatus");
-    subscribeBotStatus(({ state, message }) => {
+    let botPreparation = { state: "idle", readiness: 0 };
+    subscribeBotStatus(({ state, message, readiness }) => {
+      botPreparation = { state, readiness };
       if (!botStatus) return;
       botStatus.dataset.state = state;
       botStatus.textContent = message;
@@ -395,19 +397,32 @@ import { installWheelEasing } from "./wheel-scroll.js";
         const startedAt = Date.now();
         let progressMessage = "";
         let cancelled = false;
+        const waitingMessages = [
+          "One sec, Konstantinos is wiring up the bot...",
+          "Let the bot have a sip of coffee first...",
+          "Konstantinos is finding the bot's power switch...",
+          "The bot is stretching its neurons...",
+          "One moment, the bot is putting its thinking hat on...",
+          "Konstantinos is giving the bot a quick pep talk..."
+        ];
+        const waitingMessage = waitingMessages[Math.floor(Math.random() * waitingMessages.length)];
 
         const renderThinking = () => {
           const elapsed = Math.floor((Date.now() - startedAt) / 1000);
           let message = thinkingFrames[thinkingFrame];
-          if (elapsed >= 4) {
+          const preparing = botPreparation.state === "idle" || botPreparation.state === "loading";
+          if (preparing) {
+            message = `${waitingMessage} (≈${botPreparation.readiness}% ready)`;
+          } else if (elapsed >= 4) {
             message += ` · ${elapsed}s · ${progressMessage || "Still working on your question..."}`;
           }
           if (elapsed >= 12) {
-            message += " First-time setup can take longer on slower connections or devices. You can keep browsing.";
+            message += preparing ? " You can keep browsing while I wake up." : " Still here! You can keep browsing while I work.";
           }
           statusLine.textContent = message;
           termBody.scrollTop = termBody.scrollHeight;
         };
+        renderThinking();
 
         const thinkingTimer = window.setInterval(() => {
           thinkingFrame = (thinkingFrame + 1) % thinkingFrames.length;

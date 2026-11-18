@@ -46,6 +46,7 @@ const OFF_TOPIC = [
 
 let semanticIndexPromise = null;
 let semanticProgressListener = null;
+let semanticReadiness = 0;
 
 function dotProduct(a, b) {
   let total = 0;
@@ -65,9 +66,10 @@ function formatBytes(value) {
   return `${size.toFixed(unit >= 2 ? 1 : 0)} ${units[unit]}`;
 }
 
-function emitSemanticProgress(message) {
+function emitSemanticProgress(message, readiness = semanticReadiness) {
+  semanticReadiness = Math.max(semanticReadiness, Math.min(99, Math.round(readiness)));
   if (typeof semanticProgressListener === "function") {
-    semanticProgressListener(message);
+    semanticProgressListener(message, semanticReadiness);
   }
 }
 
@@ -82,7 +84,9 @@ function modelProgress(info) {
     const total = formatBytes(info.total);
     const amount = loaded && total ? ` · ${loaded} / ${total}` : "";
     emitSemanticProgress(
-      `Loading model from this site${percent === null ? "" : `: ${percent}%`}${amount}`
+      `Loading model from this site${percent === null ? "" : `: ${percent}%`}${amount}`,
+      // Small tokenizer/config files must not make the whole bot look ready.
+      info.file?.endsWith(".onnx") && percent !== null ? percent * .7 : semanticReadiness
     );
     return;
   }
@@ -90,7 +94,9 @@ function modelProgress(info) {
   if (info.status === "initiate" || info.status === "download") {
     emitSemanticProgress("Opening chatbot model files...");
   } else if (info.status === "ready") {
-    emitSemanticProgress("Model loaded. Preparing portfolio answers...");
+    emitSemanticProgress("Model loaded. Preparing portfolio answers...", 80);
+  } else if (info.status === "done" && info.file?.endsWith(".onnx")) {
+    emitSemanticProgress("Model downloaded. Starting chatbot...", 70);
   }
 }
 
@@ -99,6 +105,7 @@ function allowBrowserPaint() {
 }
 
 async function createSemanticIndex() {
+  semanticReadiness = 0;
   emitSemanticProgress("Starting the browser-only semantic model...");
 
   const extractor = await pipeline("feature-extraction", MODEL_ID, {
@@ -113,7 +120,7 @@ async function createSemanticIndex() {
   // Smaller batches keep the page responsive and let the status text repaint.
   for (let start = 0; start < totalDocs; start += INDEX_BATCH_SIZE) {
     const end = Math.min(start + INDEX_BATCH_SIZE, totalDocs);
-    emitSemanticProgress(`Preparing portfolio answers: ${start}/${totalDocs} sections...`);
+    emitSemanticProgress(`Preparing portfolio answers: ${start}/${totalDocs} sections...`, 80 + 19 * start / totalDocs);
     await allowBrowserPaint();
 
     const batchEmbeddings = await extractor(
@@ -123,7 +130,7 @@ async function createSemanticIndex() {
     vectors.push(...batchEmbeddings.tolist());
   }
 
-  emitSemanticProgress(`Preparing portfolio answers: ${totalDocs}/${totalDocs} sections...`);
+  emitSemanticProgress(`Preparing portfolio answers: ${totalDocs}/${totalDocs} sections...`, 99);
   await allowBrowserPaint();
 
   return { extractor, vectors };
