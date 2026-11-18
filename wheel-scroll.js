@@ -6,6 +6,7 @@ export function installWheelEasing(doc = document, win = window) {
   let frame = null;
   let lastTime = 0;
   let savedBehavior = "";
+  let lastSteppedInput = -Infinity;
 
   function cancel() {
     if (frame !== null) win.cancelAnimationFrame(frame);
@@ -31,8 +32,13 @@ export function installWheelEasing(doc = document, win = window) {
   }
 
   doc.addEventListener("wheel", event => {
-    const finePixelInput = event.deltaMode === 0 &&
-      (Math.abs(event.deltaY) < 40 || !Number.isInteger(event.deltaY));
+    const now = win.performance.now();
+    // Wheels can emit fractional pixels (especially with browser/OS scaling).
+    // Keep smaller follow-up events in the same burst animated as well.
+    const steppedInput = event.deltaMode !== 0 || Math.abs(event.deltaY) >= 12;
+    if (steppedInput && event.deltaY) lastSteppedInput = now;
+    const finePixelInput = event.deltaMode === 0 && !steppedInput &&
+      now - lastSteppedInput > 180;
     if (!event.cancelable || event.defaultPrevented ||
         event.ctrlKey || event.metaKey || event.shiftKey || !event.deltaY ||
         Math.abs(event.deltaX) > Math.abs(event.deltaY) || finePixelInput ||
