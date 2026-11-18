@@ -269,7 +269,7 @@ main{position:relative;z-index:1}
 .comp-table td:last-child{color:var(--text);white-space:nowrap}
 .comp-table tbody tr{transition:background var(--t-fast)}
 .comp-table tbody tr:hover{background:hsl(var(--bg-h) 12% 11.5%)}
-@media (max-width:560px){
+@media (max-width:820px){
   .comp-table{display:block;font-size:.95rem}
   .comp-table thead{
     position:absolute;width:1px;height:1px;padding:0;overflow:hidden;
@@ -277,15 +277,15 @@ main{position:relative;z-index:1}
   }
   .comp-table tbody{display:block}
   .comp-table tbody tr{
-    display:grid;grid-template-columns:4.25rem minmax(0,1fr);column-gap:.65rem;
-    padding:.85rem 0;border-bottom:1px solid var(--line);
+    display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem;
+    padding:1rem 0;border-bottom:1px solid var(--line);
   }
   .comp-table tbody tr:last-child{border-bottom:0}
   .comp-table td{display:block;border:0;padding:0;min-width:0;line-height:1.55}
-  .comp-table td:first-child{grid-column:1;grid-row:1 / span 3;font-size:.8rem;padding-top:.1rem}
-  .comp-table td:nth-child(2){grid-column:2;font-weight:500;color:var(--text)}
-  .comp-table td.comp-loc{display:block;grid-column:2;font-size:.82rem;color:var(--text-mute);padding-top:.2rem}
-  .comp-table td:last-child{grid-column:2;white-space:normal;padding-top:.35rem;color:var(--gold)}
+  .comp-table td:first-child{font-size:.8rem;padding-bottom:.15rem}
+  .comp-table td:nth-child(2){font-weight:500;color:var(--text)}
+  .comp-table td.comp-loc{display:block;font-size:.82rem;color:var(--text-mute)}
+  .comp-table td:last-child{white-space:normal;padding-top:.35rem;color:var(--gold)}
   .comp-table td:last-child::before{content:"Result: ";font-size:.8rem;color:var(--text-mute)}
 }
 /* Stack the life card based on the panel's own width (container query),
@@ -505,7 +505,7 @@ body{overflow-y:scroll}
   display:flex;align-items:center;gap:.5rem;padding:.65rem 1rem;
   background:hsl(var(--bg-h) 12% 8%);border-bottom:1px solid var(--line);
 }
-.term-bar .dot{width:11px;height:11px;border-radius:50%;background:hsl(var(--bg-h) 8% 25%)}
+.term-bar .dot{flex:0 0 11px;width:11px;height:11px;border-radius:50%;background:hsl(var(--bg-h) 8% 25%)}
 .term-bar .dot:nth-child(1){background:#ff5f57}
 .term-bar .dot:nth-child(2){background:#febc2e}
 .term-bar .dot:nth-child(3){background:#28c840}
