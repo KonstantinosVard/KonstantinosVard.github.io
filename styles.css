@@ -429,6 +429,9 @@ body{overflow-y:scroll}
 /* life panel: card hover stays subtle inside scroll area */
 .panel .life-card{margin-bottom:0}
 .side,.side ul,#panels{min-width:0}
+.side-spacer,.side-toggle{display:none}
+/* Layout measurements must stay immediate, including under the motion reset. */
+.side,.side-title,.side-toggle,.side-spacer{transition:none!important}
 /* ============ desktop app shell: fixed header+footer, scroll inside content ============ */
 @media (min-width:821px){
   html,body{height:100%;overflow:hidden}
@@ -520,7 +523,7 @@ body{overflow-y:scroll}
 }
 .terminal::before{
   content:"";position:absolute;inset:3rem 1rem 2.8rem;z-index:0;
-  background:url("imgs/brand-logo.png") center / min(65%,500px) auto no-repeat;
+  background:url("imgs/brand-logo.png") center / min(85%,600px) auto no-repeat;
   opacity:.07;pointer-events:none;
 }
 .terminal > *{position:relative;z-index:1}
@@ -664,7 +667,7 @@ body{overflow-y:scroll}
   .nav-inner{min-height:0;gap:.25rem;padding-top:.55rem;padding-bottom:.4rem}
   .brand{font-size:.95rem;gap:.5rem;min-height:32px}
   .brand-logo{width:28px;height:28px}
-  .nav-links a{min-height:44px;display:grid;place-items:center}
+  .nav-links a{min-height:44px;display:grid;place-items:center;transition:color .12s ease,background .12s ease!important}
   .nav-links a span{display:none}
   .app,.app.solo{
     display:block;width:100%;height:auto;min-height:0;
@@ -673,6 +676,30 @@ body{overflow-y:scroll}
   .side{position:static;height:auto;max-height:none;margin-bottom:1.8rem;overflow:visible;border-bottom:1px solid var(--line);padding-bottom:.6rem}
   .side-title{margin-bottom:.2rem}
   .side a{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+  .side-spacer{display:block;height:0;overflow-anchor:none}
+  .side-fold{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .2s var(--ease),opacity .2s var(--ease)}
+  .side-fold-inner{min-height:0;overflow:hidden}
+  .side.is-docked{
+    position:fixed;top:var(--section-nav-top,104px);left:var(--pad);right:var(--pad);z-index:45;
+    margin:0;padding:.4rem .75rem;border:1px solid var(--line-strong);border-radius:var(--r-md);
+    background:hsl(var(--bg-h) var(--bg-s) var(--bg-l) / .96);
+    box-shadow:0 8px 24px hsl(0 0% 0% / .3);overflow-anchor:none;
+  }
+  .side.is-docked .side-title{margin:0}
+  .side.is-docked .side-home{display:none}
+  .side.is-docked .side-toggle{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:44px;
+    padding:.35rem .25rem;border:0;background:none;color:var(--gold);font:inherit;text-align:left;cursor:pointer;
+  }
+  .side-toggle::after{content:"";width:.45rem;height:.45rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(225deg);transition:transform .2s var(--ease)}
+  .side.is-collapsed .side-toggle::after{transform:rotate(45deg)}
+  .side.is-docked .side-fold-inner{max-height:calc(100svh - var(--section-nav-top,104px) - 80px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .side.is-collapsed .side-fold{grid-template-rows:0fr;opacity:0;pointer-events:none}
+  html.section-menu-open,html.section-menu-open body{overflow:hidden}
+  .section-menu-open .app.solo .side{display:block}
+  .section-menu-open #panels,.section-menu-open footer{visibility:hidden;pointer-events:none}
+  /* Active slides set visibility explicitly, so hide the entire content layer. */
+  .section-menu-open #panels{opacity:0;transition:none!important}
   #panel-about .about-grid .portrait{margin-top:1rem}
   #panels{display:block;width:100%;height:auto;max-height:none;overflow:visible;padding:0}
   .panel{height:auto;max-height:none;overflow-wrap:anywhere}
@@ -736,4 +763,5 @@ body{overflow-y:scroll}
   #panels{scroll-behavior:auto}
   .cursor{animation:none}
   .panel-head-carousel .frame{transition-duration:.45s!important}
+  .side-fold,.side-toggle::after{transition-duration:.2s!important}
 }

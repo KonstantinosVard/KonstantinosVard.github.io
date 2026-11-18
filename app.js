@@ -4,6 +4,7 @@
 import { answer, prepareBot, subscribeBotStatus } from "./qa-client.js";
 import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js";
 import { installWheelEasing } from "./wheel-scroll.js";
+import { installMobileSectionNav } from "./mobile-section-nav.js";
 
 (() => {
   "use strict";
@@ -66,6 +67,12 @@ import { installWheelEasing } from "./wheel-scroll.js";
   const sideTitle = document.getElementById("sideTitle");
   const side = document.getElementById("side");
   const topLinks = [...document.querySelectorAll("#navLinks a[data-section]")];
+  const highlightSection = section => {
+    topLinks.forEach(link => link.classList.toggle("active", link.dataset.section === section));
+  };
+  const mobileSectionNav = installMobileSectionNav({
+    side, title: sideTitle, list: sideList, header: document.getElementById("nav")
+  });
 
   /* ---------- sidebar render ---------- */
   function renderSide(section, activeId) {
@@ -88,6 +95,7 @@ import { installWheelEasing } from "./wheel-scroll.js";
     });
     /* hide sidebar entirely for single-panel sections on desktop? keep for consistency */
     side.style.visibility = sec.items.length ? "visible" : "hidden";
+    mobileSectionNav.refresh();
   }
 
   /* ---------- panel switch ---------- */
@@ -110,10 +118,27 @@ import { installWheelEasing } from "./wheel-scroll.js";
     "life-overview": "rowing"
   };
 
-  function show(id, push) {
+  function scrollToPanelContent() {
+    stopWheelEasing();
+    mobileSectionNav.collapse();
+    const pane = document.getElementById("panels");
+    const header = document.getElementById("nav");
+    const clearance = header.getBoundingClientRect().height + mobileSectionNav.contentOffset() + 16;
+    const panelTop = pane.getBoundingClientRect().top;
+    const top = window.scrollY + panelTop - clearance;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  function show(id, push, scrollToContent = false) {
     id = LEGACY_ROUTES[id] || id;
     const target = document.getElementById("panel-" + id);
-    if (!target || id === current) return;
+    if (!target) return;
+    highlightSection(PANEL_TO_SECTION[id]);
+    const moveToContent = scrollToContent && window.matchMedia("(max-width:820px)").matches;
+    if (id === current) {
+      if (moveToContent) scrollToPanelContent();
+      return;
+    }
     stopWheelEasing();
     const section = PANEL_TO_SECTION[id];
     panelAnimations.forEach(animation => animation.cancel());
@@ -122,7 +147,6 @@ import { installWheelEasing } from "./wheel-scroll.js";
     target.classList.add("active");
     current = id;
     renderSide(section, id);
-    topLinks.forEach(a => a.classList.toggle("active", a.dataset.section === section));
 
     /* solo sections (single visible panel): hide sidebar, full width */
     const visibleCount = SECTIONS[section].items.filter(it => !it.hidden).length;
@@ -139,8 +163,8 @@ import { installWheelEasing } from "./wheel-scroll.js";
         { opacity: 0, transform: "translateY(10px)" },
         { opacity: 1, transform: "translateY(0)" }
       ], {
-        duration: 500,
-        delay: id === "about" ? (el.id === "terminal" ? 55 : 0) : Math.min(k * 55, 220),
+        duration: moveToContent ? 240 : 500,
+        delay: moveToContent ? 0 : id === "about" ? (el.id === "terminal" ? 55 : 0) : Math.min(k * 55, 220),
         easing: "cubic-bezier(.22,1,.36,1)",
         fill: "backwards"
       });
@@ -152,11 +176,16 @@ import { installWheelEasing } from "./wheel-scroll.js";
 
     const pane = document.getElementById("panels");
     const scroller = getComputedStyle(pane).overflowY === "auto" ? pane : window;
-    scroller.scrollTo({ top: 0, behavior: push ? "smooth" : "auto" });
+    if (moveToContent) scrollToPanelContent();
+    else scroller.scrollTo({ top: 0, behavior: push ? "smooth" : "auto" });
   }
 
   /* ---------- routing ---------- */
   function route() {
+    if (mobileSectionNav.isPickerOpen()) {
+      mobileSectionNav.cancelPicker().then(route);
+      return;
+    }
     const hashId = location.hash.slice(1);
     const id = LEGACY_ROUTES[hashId] || hashId;
     if (LEGACY_ROUTES[hashId]) history.replaceState(null, "", "#" + id);
@@ -166,15 +195,36 @@ import { installWheelEasing } from "./wheel-scroll.js";
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
-    const id = a.getAttribute("href").slice(1);
+    const hashId = a.getAttribute("href").slice(1);
+    const id = LEGACY_ROUTES[hashId] || hashId;
     if (!PANEL_TO_SECTION[id]) return;
     e.preventDefault();
-    show(id, true);
+    const section = PANEL_TO_SECTION[id];
+    if (topLinks.includes(a)) highlightSection(section);
+    const multiple = SECTIONS[section].items.filter(item => !item.hidden).length > 1;
+    if (window.matchMedia("(max-width:820px)").matches && topLinks.includes(a) && multiple) {
+      stopWheelEasing();
+      const activeId = PANEL_TO_SECTION[current] === section ? current : id;
+      renderSide(section, activeId);
+      mobileSectionNav.openPicker(() => {
+        renderSide(PANEL_TO_SECTION[current], current);
+        highlightSection(PANEL_TO_SECTION[current]);
+      });
+      return;
+    }
+    if (sideList.contains(a) && mobileSectionNav.isPickerOpen()) {
+      mobileSectionNav.choose(() => show(id, true, true));
+      return;
+    }
+    if (mobileSectionNav.isPickerOpen()) {
+      mobileSectionNav.cancelPicker().then(() => show(id, true));
+      return;
+    }
+    show(id, true, sideList.contains(a));
   });
 
   route();
   window.gotoPanel = show;
-  window.addEventListener("load", () => window.scrollTo(0, 0));
 
 
   /* ================= terminal chatbot (about Kostas only) ================= */
