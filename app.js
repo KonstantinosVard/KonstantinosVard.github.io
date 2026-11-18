@@ -1,7 +1,7 @@
 // Question-answering lives in its own modules so it can grow without bloating
 // this file: qa-data.js (the Q&A entries) + qa-engine.js (the search model).
-// Both are preloaded as part of the module graph — no runtime fetch.
-import { answer } from "./qa-engine.js";
+// The model loads separately in a worker; the page imports only its UI bridge.
+import { answer, prepareBot, subscribeBotStatus } from "./qa-client.js";
 import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js";
 import { installWheelEasing } from "./wheel-scroll.js";
 
@@ -189,6 +189,20 @@ import { installWheelEasing } from "./wheel-scroll.js";
 
     const termRow = document.getElementById("termRow");
     const terminal = document.getElementById("terminal");
+    const botStatus = document.getElementById("botStatus");
+    subscribeBotStatus(({ state, message }) => {
+      if (!botStatus) return;
+      botStatus.dataset.state = state;
+      botStatus.textContent = message;
+    });
+
+    const startBot = () => {
+      const prepare = () => { prepareBot().catch(error => console.warn("Chatbot preparation failed:", error)); };
+      if ("requestIdleCallback" in window) window.requestIdleCallback(prepare, { timeout: 1500 });
+      else window.setTimeout(prepare, 300);
+    };
+    if (document.readyState === "complete") startBot();
+    else window.addEventListener("load", startBot, { once: true });
     const print = (html, cls) => {
       const div = document.createElement("div");
       div.className = "term-line" + (cls ? " " + cls : "");
@@ -205,6 +219,7 @@ import { installWheelEasing } from "./wheel-scroll.js";
       .replace(/(→ cd [\w\/\-]+)/g, '<span class="u">$1</span>');
 
     let typing = false, finishTyping = null;
+    let cancelPendingAnswer = null;
     function typeOut(text, done) {
       typing = true;
       const line = print("", "sys");
@@ -229,6 +244,31 @@ import { installWheelEasing } from "./wheel-scroll.js";
       };
       step();
       return line;
+    }
+
+    async function askThenType(text, done) {
+      let dots = 0, cancelled = false;
+      const line = print("asking Konstantinos", "sys");
+      termInput.disabled = true;
+      termRow.setAttribute("aria-busy", "true");
+      const timer = window.setInterval(() => {
+        dots = (dots + 1) % 4;
+        line.textContent = "asking Konstantinos" + ".".repeat(dots);
+      }, 250);
+      const cancel = () => {
+        cancelled = true;
+        window.clearInterval(timer);
+        line.remove();
+      };
+      cancelPendingAnswer = cancel;
+      await new Promise(resolve => window.setTimeout(resolve, 1000));
+      window.clearInterval(timer);
+      line.remove();
+      if (cancelled) return;
+      cancelPendingAnswer = null;
+      termInput.disabled = false;
+      termRow.removeAttribute("aria-busy");
+      typeOut(text, done);
     }
 
     const PATHS = {};
@@ -281,7 +321,7 @@ import { installWheelEasing } from "./wheel-scroll.js";
 
       /* small talk handled without the model */
       for (const [re, reply] of SMALL_TALK) {
-        if (re.test(conversationalInput)) { typeOut(reply); return; }
+        if (re.test(conversationalInput)) { await askThenType(reply); return; }
       }
 
       /* ---- built-in commands (see commands.js) ---- */
@@ -334,7 +374,7 @@ import { installWheelEasing } from "./wheel-scroll.js";
             }
           };
 
-          if (out.text != null && out.text !== "") typeOut(out.text, doThen);
+          if (out.text != null && out.text !== "") await askThenType(out.text, doThen);
           else doThen();
           return;
         }
@@ -344,23 +384,47 @@ import { installWheelEasing } from "./wheel-scroll.js";
       /* ---- nothing matched: ask the local AI model ---- */
       {
         const thinkingFrames = [
-          "asking konstantinos",
-          "asking konstantinos.",
-          "asking konstantinos..",
-          "asking konstantinos..."
+          "asking Konstantinos",
+          "asking Konstantinos.",
+          "asking Konstantinos..",
+          "asking Konstantinos..."
         ];
 
         let thinkingFrame = 0;
         const statusLine = print(thinkingFrames[thinkingFrame], "sys");
+        const startedAt = Date.now();
+        let progressMessage = "";
+        let cancelled = false;
+
+        const renderThinking = () => {
+          const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+          let message = thinkingFrames[thinkingFrame];
+          if (elapsed >= 4) {
+            message += ` · ${elapsed}s · ${progressMessage || "Still working on your question..."}`;
+          }
+          if (elapsed >= 12) {
+            message += " First-time setup can take longer on slower connections or devices. You can keep browsing.";
+          }
+          statusLine.textContent = message;
+          termBody.scrollTop = termBody.scrollHeight;
+        };
 
         const thinkingTimer = window.setInterval(() => {
           thinkingFrame = (thinkingFrame + 1) % thinkingFrames.length;
-          statusLine.textContent = thinkingFrames[thinkingFrame];
-          termBody.scrollTop = termBody.scrollHeight;
+          renderThinking();
         }, 450);
 
-        // Ignore detailed model download messages and keep showing "asking konstantinos..."
-        const updateStatus = () => {};
+        const updateStatus = message => {
+          if (cancelled) return;
+          progressMessage = message;
+          renderThinking();
+        };
+        const cancelThisAnswer = () => {
+          cancelled = true;
+          window.clearInterval(thinkingTimer);
+          statusLine.remove();
+        };
+        cancelPendingAnswer = cancelThisAnswer;
 
         termInput.disabled = true;
         termRow.setAttribute("aria-busy", "true");
@@ -368,17 +432,23 @@ import { installWheelEasing } from "./wheel-scroll.js";
 
         try {
           const response = await answer(input, updateStatus);
+          if (cancelled) return;
+          if (response.matched) {
+            await new Promise(resolve => window.setTimeout(resolve, Math.max(0, 1500 - (Date.now() - startedAt))));
+            if (cancelled) return;
+          }
 
           window.clearInterval(thinkingTimer);
           statusLine.remove();
 
-          typeOut(response, () => {
+          typeOut(response.text, () => {
             termInput.disabled = false;
             termRow.removeAttribute("aria-busy");
             termRow.style.opacity = "";
             termInput.focus();
           });
         } catch (error) {
+          if (cancelled) return;
           window.clearInterval(thinkingTimer);
           statusLine.remove();
 
@@ -399,6 +469,7 @@ import { installWheelEasing } from "./wheel-scroll.js";
           );
         } finally {
           window.clearInterval(thinkingTimer);
+          if (cancelPendingAnswer === cancelThisAnswer) cancelPendingAnswer = null;
         }
 
         return;
@@ -433,6 +504,8 @@ import { installWheelEasing } from "./wheel-scroll.js";
 
     /* expose a reset so show() can clear the terminal on returning to ~/about */
     resetTerminal = () => {
+      cancelPendingAnswer?.();
+      cancelPendingAnswer = null;
       if (typing && finishTyping) finishTyping();
       pendingConfirm = null;
       terminal.classList.remove("confirming");

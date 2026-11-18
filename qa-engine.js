@@ -5,20 +5,21 @@
 // You normally don't need to touch this file — extend qa-data.js instead.
 //
 // Exports:
-//   answer(question, onProgress) -> Promise<string>   the grounded reply
+//   answer(question, onProgress) -> Promise<{text, matched}>   the grounded reply
 //   getSemanticIndex(onProgress) -> Promise<{extractor, vectors}>  (optional warm-up)
 
 import { pipeline, env } from "./vendor/transformers.min.js";
 import { PORTFOLIO_DOCS } from "./qa-data.js";
 
 // ---- transformers.js runtime config (local-only, no network model fetch) ----
-env.localModelPath = new URL("./models/", document.baseURI).href;
+env.localModelPath = new URL("./models/", import.meta.url).href;
 env.allowLocalModels = true;
 env.allowRemoteModels = false;
-// env.useBrowserCache = true;
+// Cache Storage is absent on plain HTTP LAN addresses; inference still works.
+env.useBrowserCache = typeof globalThis.caches !== "undefined";
 
 // Use the WASM runtime stored in ./vendor/
-env.backends.onnx.wasm.wasmPaths = new URL("./vendor/", document.baseURI).href;
+env.backends.onnx.wasm.wasmPaths = new URL("./vendor/", import.meta.url).href;
 
 // GitHub Pages is not cross-origin isolated.
 env.backends.onnx.wasm.numThreads = 1;
@@ -87,14 +88,14 @@ function modelProgress(info) {
   }
 
   if (info.status === "initiate" || info.status === "download") {
-    emitSemanticProgress("Opening model files from this GitHub Pages site...");
+    emitSemanticProgress("Opening chatbot model files...");
   } else if (info.status === "ready") {
-    emitSemanticProgress("Model loaded. Building the portfolio index...");
+    emitSemanticProgress("Model loaded. Preparing portfolio answers...");
   }
 }
 
 function allowBrowserPaint() {
-  return new Promise(resolve => requestAnimationFrame(() => resolve()));
+  return new Promise(resolve => setTimeout(resolve, 0));
 }
 
 async function createSemanticIndex() {
@@ -112,7 +113,7 @@ async function createSemanticIndex() {
   // Smaller batches keep the page responsive and let the status text repaint.
   for (let start = 0; start < totalDocs; start += INDEX_BATCH_SIZE) {
     const end = Math.min(start + INDEX_BATCH_SIZE, totalDocs);
-    emitSemanticProgress(`Building portfolio index: ${start}/${totalDocs} sections...`);
+    emitSemanticProgress(`Preparing portfolio answers: ${start}/${totalDocs} sections...`);
     await allowBrowserPaint();
 
     const batchEmbeddings = await extractor(
@@ -122,7 +123,7 @@ async function createSemanticIndex() {
     vectors.push(...batchEmbeddings.tolist());
   }
 
-  emitSemanticProgress(`Building portfolio index: ${totalDocs}/${totalDocs} sections...`);
+  emitSemanticProgress(`Preparing portfolio answers: ${totalDocs}/${totalDocs} sections...`);
   await allowBrowserPaint();
 
   return { extractor, vectors };
@@ -142,9 +143,9 @@ export function getSemanticIndex(onProgress) {
   return semanticIndexPromise;
 }
 
-export async function answer(question, onProgress) {
+export async function answer(question, onProgress = () => {}) {
   const normalizedQuestion = question.trim().slice(0, 300);
-  if (!normalizedQuestion) return "Ask me something about Konstantinos.";
+  if (!normalizedQuestion) return { text: "Ask me something about Konstantinos.", matched: false };
 
   try {
     const { extractor, vectors } = await getSemanticIndex(onProgress);
@@ -170,14 +171,15 @@ export async function answer(question, onProgress) {
     }
 
     if (bestIndex === -1 || bestScore < CONFIDENCE_THRESHOLD) {
-      return OFF_TOPIC[Math.floor(Math.random() * OFF_TOPIC.length)];
+      return { text: OFF_TOPIC[Math.floor(Math.random() * OFF_TOPIC.length)], matched: false };
     }
 
     // an entry's `answer` may be a single string or an array of variants — pick one.
     const reply = PORTFOLIO_DOCS[bestIndex].answer;
-    return Array.isArray(reply)
+    const text = Array.isArray(reply)
       ? reply[Math.floor(Math.random() * reply.length)]
       : reply;
+    return { text, matched: true };
   } finally {
     // progress callbacks are per-call; don't keep a stale terminal listener around.
     semanticProgressListener = null;

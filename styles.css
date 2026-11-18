@@ -533,8 +533,12 @@ body{overflow-y:scroll}
 .term-bar .dot:nth-child(2){background:#febc2e}
 .term-bar .dot:nth-child(3){background:#28c840}
 .term-bar .term-title{
+  display:flex;flex:1;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem;min-width:0;
   margin-left:.5rem;color:var(--text-mute);font-size:.78rem;letter-spacing:.03em;
 }
+.term-label{flex:1 1 24rem;min-width:0}
+.bot-status{flex:1 1 12rem;min-width:0;text-align:right;overflow-wrap:anywhere;font-size:.72rem;line-height:1.5;letter-spacing:0;color:var(--text-soft)}
+.bot-status[data-state="ready"]{color:var(--gold-dim)}
 .term-body{
   padding:1rem 1.15rem;max-height:clamp(300px,45vh,560px);overflow-y:auto;color:var(--text-soft);
   scrollbar-width:thin;scrollbar-color:hsl(var(--bg-h) 10% 25%) transparent;
