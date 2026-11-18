@@ -140,7 +140,7 @@ import { installWheelEasing } from "./wheel-scroll.js";
         { opacity: 1, transform: "translateY(0)" }
       ], {
         duration: 500,
-        delay: id === "about" ? 0 : Math.min(k * 55, 220),
+        delay: id === "about" ? (el.id === "terminal" ? 55 : 0) : Math.min(k * 55, 220),
         easing: "cubic-bezier(.22,1,.36,1)",
         fill: "backwards"
       });

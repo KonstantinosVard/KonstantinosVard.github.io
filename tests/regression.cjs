@@ -24,7 +24,8 @@ const js=fs.readFileSync(root+'app.js','utf8');
  context.PANEL_TO_SECTION.about='about';context.SECTIONS.about={items:[{}]};
  context.show('about',true);
  assert.equal(animations.at(-1).options.duration,animations[0].options.duration);
- assert(animations.slice(-3).every(a=>a.options.delay===0));
+ assert(animations.slice(-3,-1).every(a=>a.options.delay===0));
+ assert.equal(animations.at(-1).options.delay,55);
  assert.equal(animations.at(-1).frames[0].transform,'translateY(10px)');
 }
 
