@@ -177,9 +177,10 @@ main{position:relative;z-index:1}
 .logos .frame a{position:absolute;inset:0;display:block}
 .logos .frame img{
   position:absolute;inset:0;margin:auto;max-height:78%;max-width:72%;width:auto;object-fit:contain;
-  opacity:0;
+  opacity:0;visibility:hidden;
 }
-.logos .frame img.on{opacity:1;z-index:1}
+.logos .frame img.on{opacity:1;visibility:visible;z-index:1}
+.logos .frame img.leaving{visibility:visible}
 .logos button{
   background:none;border:1px solid var(--line);color:var(--text-mute);
   width:30px;height:30px;border-radius:50%;cursor:pointer;flex:none;
@@ -580,12 +581,13 @@ body{overflow-y:scroll}
 .panel-head-carousel .frame:hover{border-color:hsl(var(--gold-h) 40% 70% / .45)}
 
 .panel-head-carousel .frame a{position:absolute;inset:0;display:block}
+.logo-viewport{position:absolute;inset:1rem 1rem 1.8rem;overflow:hidden;isolation:isolate}
 .panel-head-carousel .frame img{
   position:absolute;
-  inset:1rem 1rem 1.8rem;
+  inset:0;
   margin:auto;
-  width:calc(100% - 2rem);
-  height:calc(100% - 2.8rem);
+  width:100%;
+  height:100%;
   max-width:none;
   max-height:none;
   object-fit:contain;

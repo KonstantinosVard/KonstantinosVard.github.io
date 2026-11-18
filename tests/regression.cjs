@@ -48,9 +48,9 @@ const js=fs.readFileSync(root+'app.js','utf8');
 // Exercise carousel link/dot/image synchronization, autoplay, and arrow direction.
 {
  class Element {
-  constructor(tag='div'){this.tag=tag;this.children=[];this.attrs={};this.events={};this.dataset={};this.classes=new Set();this.style={setProperty(){}};this.classList={add:c=>this.classes.add(c),contains:c=>this.classes.has(c),toggle:(c,on)=>on?this.classes.add(c):this.classes.delete(c)}}
+  constructor(tag='div'){this.tag=tag;this.children=[];this.attrs={};this.events={};this.dataset={};this.classes=new Set();this.style={setProperty(){}};this.classList={add:c=>this.classes.add(c),remove:c=>this.classes.delete(c),contains:c=>this.classes.has(c),toggle:(c,on)=>on?this.classes.add(c):this.classes.delete(c)}}
   get clientWidth(){return 250}
-  animate(frames,timing){this.lastAnimation={frames,timing};return {cancel(){}}}
+  animate(frames,timing){this.lastAnimation={frames,timing};return this.animation={cancel(){}}}
   append(...els){this.children.push(...els)}
   appendChild(el){this.append(el)}
   setAttribute(k,v){this.attrs[k]=v}
@@ -62,13 +62,16 @@ const js=fs.readFileSync(root+'app.js','utf8');
  const timers=new Map();let id=0,observer;
  const start=js.indexOf('  const LOGOS =');const end=js.indexOf('\n})();',start);
  vm.runInNewContext(js.slice(start,end),{document,setInterval:fn=>{timers.set(++id,fn);return id},clearInterval:id=>timers.delete(id),IntersectionObserver:class{constructor(fn){observer=fn}observe(){}}});
- const [prev,frame,next]=root.children,link=frame.children[0],dots=frame.children[1];
- function check(i){assert.equal(link.children.filter(e=>e.classes.has('on')).length,1);assert(link.children[i].classes.has('on'));assert(dots.children[i].classes.has('on'));assert.equal(link.attrs['aria-label'],link.children[i].alt)}
+ const [prev,frame,next]=root.children,link=frame.children[0],dots=frame.children[1],imgs=link.querySelectorAll('img');
+ assert.equal(link.children[0].className,'logo-viewport');
+ function check(i){assert.equal(imgs.filter(e=>e.classes.has('on')).length,1);assert(imgs[i].classes.has('on'));assert(dots.children[i].classes.has('on'));assert.equal(link.attrs['aria-label'],imgs[i].alt)}
  check(0);observer([{isIntersecting:true,intersectionRatio:1}]);assert.equal(timers.size,1);
  [...timers.values()][0]();check(1);assert.equal(link.href,'https://forth.gr/en/home/');
+ assert(imgs[0].classes.has('leaving'));imgs[0].animation.onfinish();assert(!imgs[0].classes.has('leaving'));
  root.events.mouseenter();assert.equal(timers.size,0);next.events.click();check(2);assert.equal(timers.size,0);
- next.events.click();check(0);assert.equal(link.children[0].lastAnimation.frames[0].transform,'translateX(250px)');
- prev.events.click();check(2);assert.equal(link.children[2].lastAnimation.frames[0].transform,'translateX(-250px)');
+ next.events.click();check(0);assert.equal(imgs[0].lastAnimation.frames[0].transform,'translateX(250px)');
+ const cancelled=imgs[2].animation;
+ prev.events.click();check(2);assert.equal(cancelled.onfinish,null);assert.equal(imgs.filter(im=>im.classes.has('leaving')).length,1);assert.equal(imgs[2].lastAnimation.frames[0].transform,'translateX(-250px)');
  root.events.mouseleave();assert.equal(timers.size,1);document.hidden=true;document.events.visibilitychange();assert.equal(timers.size,0);
 }
 console.log('PASS: main/subsection routing, tab animation cancellation, terminal streaming/skip, carousel autoplay/arrows/link/dot synchronization.');

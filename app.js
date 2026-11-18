@@ -507,6 +507,9 @@ import { installWheelEasing } from "./wheel-scroll.js";
     frame.className = "frame";
     const link = document.createElement("a");
     link.target = "_blank"; link.rel = "noopener";
+    const viewport = document.createElement("div");
+    viewport.className = "logo-viewport";
+    link.appendChild(viewport);
     frame.appendChild(link);
     items.forEach((it, idx) => {
       const img = document.createElement("img");
@@ -515,7 +518,7 @@ import { installWheelEasing } from "./wheel-scroll.js";
       if (it.width && it.height) { img.width = it.width; img.height = it.height; }
       if (idx === 0) img.classList.add("on");
       img.setAttribute("aria-hidden", String(idx !== 0));
-      link.appendChild(img);
+      viewport.appendChild(img);
     });
     const dots = document.createElement("div");
     dots.className = "logo-dots";
@@ -541,9 +544,13 @@ import { installWheelEasing } from "./wheel-scroll.js";
       const previous = i;
       const direction = idx >= i ? 1 : -1;
       i = (idx + items.length) % items.length;
-      slideAnimations.forEach(animation => animation.cancel());
+      slideAnimations.forEach(animation => {
+        animation.onfinish = null;
+        animation.cancel();
+      });
       slideAnimations = [];
       imgs.forEach((im, k) => {
+        im.classList.remove("leaving");
         im.classList.toggle("on", k === i);
         im.setAttribute("aria-hidden", String(k !== i));
       });
@@ -551,6 +558,7 @@ import { installWheelEasing } from "./wheel-scroll.js";
       link.href = items[i].href;
       link.setAttribute("aria-label", items[i].alt);
       if (i !== previous) {
+        imgs[previous].classList.add("leaving");
         const distance = frame.clientWidth * direction;
         const timing = { duration: 650, easing: "cubic-bezier(.4,0,.2,1)" };
         // Explicit slide animations also avoid the global CSS duration reset.
@@ -564,6 +572,7 @@ import { installWheelEasing } from "./wheel-scroll.js";
             { transform: "translateX(0)", opacity: 1 }
           ], timing)
         ];
+        slideAnimations[0].onfinish = () => imgs[previous].classList.remove("leaving");
       }
     };
     const stop = () => { if (timer !== null) clearInterval(timer); timer = null; };
