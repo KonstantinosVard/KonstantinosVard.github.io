@@ -1,6 +1,6 @@
-// Gentle easing for stepped desktop wheels. Touch and fine trackpad input stay native.
+// Gentle easing for stepped wheels, including narrow desktop preview windows.
+// Touch and fine trackpad input stay native, regardless of viewport width.
 export function installWheelEasing(doc = document, win = window) {
-  const desktop = win.matchMedia("(min-width:821px) and (hover:hover) and (pointer:fine)");
   let scroller = null;
   let destination = 0;
   let frame = null;
@@ -33,7 +33,7 @@ export function installWheelEasing(doc = document, win = window) {
   doc.addEventListener("wheel", event => {
     const finePixelInput = event.deltaMode === 0 &&
       (Math.abs(event.deltaY) < 40 || !Number.isInteger(event.deltaY));
-    if (!desktop.matches || !event.cancelable || event.defaultPrevented ||
+    if (!event.cancelable || event.defaultPrevented ||
         event.ctrlKey || event.metaKey || event.shiftKey || !event.deltaY ||
         Math.abs(event.deltaX) > Math.abs(event.deltaY) || finePixelInput ||
         event.target.closest("input, textarea, select, [contenteditable]")) {
@@ -44,14 +44,21 @@ export function installWheelEasing(doc = document, win = window) {
     // Find the nearest container that can scroll in the requested direction.
     // Let the browser handle chaining if no such container is available.
     let target = event.target;
-    while (target && target !== doc.documentElement) {
+    while (target && target !== doc.body && target !== doc.documentElement) {
       const style = win.getComputedStyle(target);
       const max = target.scrollHeight - target.clientHeight;
       if (/^(auto|scroll)$/.test(style.overflowY) && max > 1 &&
           (event.deltaY > 0 ? target.scrollTop < max - 0.5 : target.scrollTop > 0.5)) break;
       target = target.parentElement;
     }
-    if (!target || target === doc.documentElement) { cancel(); return; }
+    if (!target || target === doc.body || target === doc.documentElement) {
+      target = doc.scrollingElement || doc.documentElement;
+      const max = target.scrollHeight - target.clientHeight;
+      if (max <= 1 || (event.deltaY > 0 ? target.scrollTop >= max - 0.5 : target.scrollTop <= 0.5)) {
+        cancel();
+        return;
+      }
+    }
 
     const lineHeight = Number.parseFloat(win.getComputedStyle(target).lineHeight) || 20;
     const delta = event.deltaY * (event.deltaMode === 1 ? lineHeight :
@@ -78,6 +85,5 @@ export function installWheelEasing(doc = document, win = window) {
   doc.addEventListener("touchstart", cancel, { passive: true });
   doc.addEventListener("keydown", cancel);
   win.addEventListener("blur", cancel);
-  desktop.addEventListener("change", cancel);
   return cancel;
 }
