@@ -183,10 +183,10 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
   padding:clamp(1.4rem,3vw,2.1rem);
   /* Keep hover movement independent of the entrance animation's transform. */
   translate:0 0;
-  transition:translate .6s cubic-bezier(.4,0,.2,1),border-color .6s ease,background-color .6s ease,box-shadow .6s ease;
+  transition:border-color .6s ease,background-color .6s ease,box-shadow .6s ease;
 }
 .card:hover{
-  translate:0 -4px;background:var(--card-hover);
+  background:var(--card-hover);
   border-color:var(--line-strong);
   box-shadow:0 18px 44px hsl(0 0% 0% / .45);
 }
@@ -214,7 +214,7 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
   border:1px solid var(--line);border-radius:var(--r-pill);padding:.22rem .7rem;
   transition:border-color var(--t-fast),color var(--t-fast);
 }
-.card:hover .tag{border-color:var(--line-strong)}
+.tag:hover{border-color:var(--line-strong)}
 
 /* timeline rail */
 .timeline{position:relative;display:grid;gap:2rem}
@@ -306,6 +306,7 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 .life-media figure{
   margin:0;position:relative;border-radius:var(--r-md);overflow:hidden;
   border:1px solid var(--line);aspect-ratio:3/2;width:100%;
+  transition:border-color .7s ease;
 }
 .life-media figure.tall{aspect-ratio:3/4}
 .life-media figure.square{aspect-ratio:1/1}
@@ -315,11 +316,11 @@ section{padding:clamp(4rem,9vh,7rem) 0;position:relative}
 }
 .life-media figure.homelab-logo img{object-fit:contain}
 .life-media figure.guitar{aspect-ratio:1088/837}
-.life-media img{width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform .7s cubic-bezier(.4,0,.2,1)}
-.life-media figure:hover img{transform:scale(1.04)}
+.life-media img{width:100%;height:100%;object-fit:cover}
+.life-media figure:hover{border-color:hsl(var(--gold-h) 40% 70% / .45)}
 @media (prefers-reduced-motion:reduce){
-  /* Preserve the requested smooth image hover, as with the cards. */
-  .life-media img{transition-duration:.7s!important}
+  /* Preserve the subtle border fade, as with the cards. */
+  .life-media figure{transition-duration:.7s!important}
 }
 .life-media figcaption{
   position:absolute;left:0;right:0;bottom:0;padding:.9rem 1.1rem .8rem;
@@ -478,10 +479,7 @@ body{overflow-y:scroll}
 .side-home:hover .tilde,.side-home:focus-visible .tilde{color:var(--gold)}
 /* panels */
 .panel{display:none}
-.panel.active{display:block;animation:panelFade .45s var(--ease)}
-@keyframes panelFade{from{opacity:0}to{opacity:1}}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.panel.active{animation:none}}
+.panel.active{display:block}
 .panel-head{margin-bottom:1.8rem}
 .panel-head .eyebrow{margin-bottom:.7rem}
 .panel-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.01em}
@@ -684,14 +682,19 @@ footer{margin-top:0}
   border:1px solid var(--line-strong);
   border-radius:var(--r-lg);
   background:transparent;
+  transition:border-color var(--t-med);
 }
-.panel-head-carousel .frame a{position:absolute;inset:1rem 1rem 1.8rem;display:block}
+.panel-head-carousel .frame:hover{border-color:hsl(var(--gold-h) 40% 70% / .45)}
+@media (prefers-reduced-motion:reduce){
+  .panel-head-carousel .frame{transition-duration:.45s!important}
+}
+.panel-head-carousel .frame a{position:absolute;inset:0;display:block}
 .panel-head-carousel .frame img{
   position:absolute;
-  inset:0;
+  inset:1rem 1rem 1.8rem;
   margin:auto;
-  width:100%;
-  height:100%;
+  width:calc(100% - 2rem);
+  height:calc(100% - 2.8rem);
   max-width:none;
   max-height:none;
   object-fit:contain;
@@ -1458,6 +1461,7 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
 
   /* ---------- panel switch ---------- */
   let current = null;
+  let panelAnimations = [];
   /* assigned by the terminal block; lets show() clear the terminal on returning to ~/about */
   let resetTerminal = null;
 
@@ -1480,9 +1484,9 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
     const target = document.getElementById("panel-" + id);
     if (!target || id === current) return;
     const section = PANEL_TO_SECTION[id];
+    panelAnimations.forEach(animation => animation.cancel());
+    panelAnimations = [];
     panels.forEach(p => p.classList.remove("active"));
-    /* force reflow so the entrance animation replays */
-    void target.offsetWidth;
     target.classList.add("active");
     current = id;
     renderSide(section, id);
@@ -1496,18 +1500,20 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
     /* breadcrumb removed — sidebar carries the path; clear any stale content */
     document.getElementById("crumbs").innerHTML = "";
 
-    /* gradual appearance: stagger the panel's building blocks */
-    if (!reduceMotion) {
-      const units = target.querySelectorAll(
-        ":scope > .panel-head, :scope > .card, .grid-2 > .card, " +
-        ".about-grid > *, :scope > .terminal, .contact-layout > *");
-      let k = 0;
-      units.forEach(el => {
-        el.style.animation = "none";
-        void el.offsetWidth;
-        el.style.animation = `rise .7s cubic-bezier(.22,1,.36,1) ${100 + k++ * 110}ms both`;
-      });
-    }
+    // Keep the requested tab motion independent of the global CSS duration reset.
+    // Backwards fill hides delayed items, then releases all styles on completion.
+    const units = [...target.querySelectorAll(
+      ":scope > .panel-head, :scope > .card, .grid-2 > .card, " +
+      ".about-grid > *, :scope > .terminal, .contact-layout > *")];
+    panelAnimations = (units.length ? units : [target]).map((el, k) => el.animate([
+      { opacity: 0, transform: "translateY(10px)" },
+      { opacity: 1, transform: "translateY(0)" }
+    ], {
+      duration: 420,
+      delay: Math.min(k * 55, 220),
+      easing: "cubic-bezier(.22,1,.36,1)",
+      fill: "backwards"
+    }));
     if (push && "#" + id !== location.hash) history.pushState(null, "", "#" + id);
 
     /* returning to ~/about: reset the terminal to a clean slate */
