@@ -643,23 +643,38 @@ body{overflow-y:scroll}
     display:block;width:100%;height:auto;min-height:0;
     padding:var(--phone-header-space) var(--pad) 2rem;overflow:visible;
   }
-  .side{position:static;height:auto;max-height:none;margin-bottom:1.5rem;overflow:visible;border-bottom:1px solid var(--line);padding-bottom:.4rem}
+  .side{position:static;height:auto;max-height:none;margin-bottom:1.8rem;overflow:visible;border-bottom:1px solid var(--line);padding-bottom:.6rem}
   .side-title{margin-bottom:.2rem}
   .side a{min-height:44px;white-space:normal;overflow-wrap:anywhere}
   #panel-about .about-grid .portrait{margin-top:1rem}
   #panels{display:block;width:100%;height:auto;max-height:none;overflow:visible;padding:0}
   .panel{height:auto;max-height:none;overflow-wrap:anywhere}
   .app.solo #panel-about.active{display:block;height:auto;min-height:0;overflow:visible}
-  .about-grid{grid-template-columns:minmax(0,1fr);gap:1.5rem}
-  .about-grid .portrait img{width:min(180px,55vw)}
+  .about-grid{grid-template-columns:minmax(0,1fr);gap:1.8rem;text-align:left}
+  .about-grid h1{font-size:clamp(1.8rem,7.5vw,2.25rem);line-height:1.15}
+  .about-grid .lede{line-height:1.7;margin-bottom:1.15em}
+  .about-grid .portrait img{width:min(140px,42vw)}
   .grid-2,.life-card{grid-template-columns:minmax(0,1fr)}
-  .grid-2{gap:1rem}
-  .panel-head{margin-bottom:1.25rem}
-  .panel-head.has-carousel{gap:1rem}
+  .grid-2{gap:1.4rem}
+  .life-card{gap:1.8rem}
+  .panel-head{margin-bottom:1.65rem}
+  .panel-head.has-carousel{gap:1.25rem}
   .panel-head h2{font-size:1.55rem;line-height:1.25}
   .panel-head p{line-height:1.6}
-  .card{padding:1.15rem;min-width:0;border-radius:var(--r-md)}
-  .card h3{font-size:1.2rem;line-height:1.35}
+  .panel-head-carousel{--carousel-frame-width:200px;gap:.5rem}
+  .panel-head-carousel .frame{width:min(var(--carousel-frame-width),calc(100cqw - 108px));border-radius:var(--r-md)}
+  .panel-head-carousel button{width:44px;height:44px;font-size:.8rem}
+  .panel-head-carousel .logo-viewport{inset:.75rem .75rem 1.5rem}
+  .card{padding:1.25rem;min-width:0;border-radius:var(--r-md)}
+  .card h3{font-size:1.2rem;line-height:1.35;margin-bottom:.4rem}
+  .card .meta{gap:.4rem .9rem;margin:.6rem 0 1.05rem;font-size:.875rem;line-height:1.5}
+  .card .meta > span{max-width:100%;min-width:0;overflow-wrap:anywhere}
+  .card .meta i{margin-right:.3rem}
+  .card .meta a{display:inline-block;padding:.2rem 0}
+  .card ul li{margin-bottom:.6rem}
+  .card .tagrow{gap:.55rem;margin-top:1.4rem}
+  .card .proj-links{gap:.65rem 1rem;padding-top:.25rem}
+  .life-card h3{margin-bottom:1rem}
   .card p:last-child{margin-bottom:0}
   .proj p,.card .org{font-size:1rem;line-height:1.7}
   .proj h4{font-size:1.15rem;line-height:1.4}
