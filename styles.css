@@ -749,6 +749,7 @@ body{overflow-y:scroll}
   .terminal{min-width:0}
   .term-body{height:clamp(360px,65svh,640px);max-height:none}
   .term-bar .term-title{min-width:0;overflow-wrap:anywhere}
+  .term-bar .term-label{display:none}
   .term-input-row{flex-wrap:wrap}
   .term-input{flex:1 1 100%;width:100%;min-height:44px;margin-left:0;font-size:16px}
   .contact-field input,.contact-field textarea{font-size:16px}
