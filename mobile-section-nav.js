@@ -17,13 +17,46 @@ export function installMobileSectionNav({ side, title, list, header }) {
 
   let mode = "inline", expanded = true, button = null, frame = null;
   let closing = null, cancelPicker = null, previous = null, opener = null;
+  let openingAnimation = null;
   const available = () => media.matches && side.getClientRects().length > 0;
 
   function setExpanded(value) {
     expanded = value;
     side.classList.toggle("is-collapsed", !expanded);
     list.inert = !expanded;
-    button?.setAttribute("aria-expanded", String(expanded));
+    if (button) {
+      const parent = title.querySelector(".side-home")?.textContent || "Sections";
+      const path = mode === "picker" ? parent : title.dataset.path || parent;
+      let label = button.querySelector(".side-path");
+      if (!label) {
+        label = document.createElement("span");
+        label.className = "side-path";
+        button.replaceChildren(label);
+      }
+      let parentLabel = label.querySelector(".side-path-parent");
+      let suffix = label.querySelector(".side-path-suffix");
+      if (!parentLabel) {
+        parentLabel = document.createElement("span");
+        parentLabel.className = "side-path-parent";
+        suffix = document.createElement("span");
+        suffix.className = "side-path-suffix";
+        label.replaceChildren(parentLabel, suffix);
+      }
+      parentLabel.textContent = parent;
+      const nextSuffix = path.startsWith(parent) ? path.slice(parent.length) : "";
+      if (suffix.textContent !== nextSuffix) {
+        suffix.getAnimations().forEach(animation => animation.cancel());
+        suffix.textContent = nextSuffix;
+        if (media.matches && button.isConnected) {
+          suffix.animate([
+            { opacity: 0 },
+            { opacity: 1 }
+          ], { duration: 260, easing: "cubic-bezier(.22,1,.36,1)" });
+        }
+      }
+      button.setAttribute("aria-expanded", String(expanded));
+      button.setAttribute("aria-label", `${path}: choose a subsection`);
+    }
   }
 
   function undock() {
@@ -65,16 +98,16 @@ export function installMobileSectionNav({ side, title, list, header }) {
       fold.style.transitionProperty = "none";
       undock();
     }
-    button = document.createElement("button");
-    button.type = "button";
-    button.className = "side-toggle";
-    button.textContent = title.querySelector(".side-home")?.textContent || "Sections";
-    button.setAttribute("aria-controls", list.id);
-    button.setAttribute("aria-expanded", String(expanded));
-    button.setAttribute("aria-label", `${button.textContent}: choose a subsection`);
-    title.querySelector(".side-toggle")?.remove();
-    title.appendChild(button);
-    button.addEventListener("click", () => mode === "picker" ? closePicker(true) : openPicker());
+    if (!button?.isConnected) {
+      button = document.createElement("button");
+      button.type = "button";
+      button.className = "side-toggle";
+      button.textContent = title.querySelector(".side-home")?.textContent || "Sections";
+      button.setAttribute("aria-controls", list.id);
+      title.appendChild(button);
+      button.addEventListener("click", () => mode === "picker" ? closePicker(true) : openPicker());
+    }
+    setExpanded(expanded);
     if (resetTransition) {
       fold.getBoundingClientRect();
       fold.style.transitionProperty = "";
@@ -82,11 +115,19 @@ export function installMobileSectionNav({ side, title, list, header }) {
     schedule();
   }
 
+  function animateOpening() {
+    openingAnimation?.cancel();
+    openingAnimation = side.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 300, easing: "cubic-bezier(.22,1,.36,1)"
+    });
+  }
+
   function openPicker(onCancel) {
     if (!media.matches) return;
     if (mode === "picker") {
       if (onCancel) cancelPicker = onCancel;
       setExpanded(true);
+      animateOpening();
       return;
     }
     previous = { mode, expanded, space: spacer.style.height };
@@ -101,6 +142,7 @@ export function installMobileSectionNav({ side, title, list, header }) {
     setExpanded(false);
     fold.getBoundingClientRect();
     setExpanded(true);
+    animateOpening();
     (list.querySelector("a.active") || list.querySelector("a"))?.focus({ preventScroll: true });
   }
 
@@ -157,14 +199,26 @@ export function installMobileSectionNav({ side, title, list, header }) {
     openPicker,
     isPickerOpen: () => mode === "picker",
     cancelPicker: () => closePicker(true),
+    leave(onLeave) {
+      if (mode !== "picker") return Promise.resolve().then(onLeave);
+      const fade = side.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 200, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards"
+      });
+      return Promise.all([closePicker(true), fade.finished.catch(() => {})])
+        .then(onLeave)
+        .finally(() => fade.cancel());
+    },
     choose(onChoose) { return closePicker().then(onChoose); },
     collapse() {
       dock();
       if (mode !== "docked") return;
       setExpanded(false);
-      // A newly selected section needs clearance even when opened from About.
-      const minimumSpace = this.contentOffset() + 16;
-      if ((parseFloat(spacer.style.height) || 0) < minimumSpace) spacer.style.height = `${minimumSpace}px`;
+      // Replace the full tree's reserved space with only the compact bar's
+      // clearance. The app padding already accounts for the main header.
+      const appPadding = parseFloat(getComputedStyle(side.parentElement).paddingTop) || 0;
+      const compactSpace = Math.max(0,
+        header.getBoundingClientRect().height + this.contentOffset() + 16 - appPadding);
+      spacer.style.height = `${compactSpace}px`;
       schedule();
     },
     contentOffset() {

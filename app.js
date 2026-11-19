@@ -78,8 +78,15 @@ import { installMobileSectionNav } from "./mobile-section-nav.js";
   function renderSide(section, activeId) {
     const sec = SECTIONS[section];
     const rootId = sec.items[0].id;
-    sideTitle.innerHTML =
-      `<a class="side-home" href="#${rootId}" aria-label="${sec.title}"><span class="tilde">~/</span>${section}</a>`;
+    const home = document.createElement("a");
+    home.className = "side-home";
+    home.href = "#" + rootId;
+    home.setAttribute("aria-label", sec.title);
+    home.innerHTML = `<span class="tilde">~/</span>${section}`;
+    sideTitle.querySelector(".side-home")?.remove();
+    sideTitle.prepend(home);
+    sideTitle.dataset.path = document.getElementById("panel-" + activeId)
+      ?.querySelector(".eyebrow")?.textContent.trim() || `~/${section}/${activeId}`;
     sideList.innerHTML = "";
     sec.items.forEach(it => {
       if (it.hidden) return;
@@ -183,7 +190,7 @@ import { installMobileSectionNav } from "./mobile-section-nav.js";
   /* ---------- routing ---------- */
   function route() {
     if (mobileSectionNav.isPickerOpen()) {
-      mobileSectionNav.cancelPicker().then(route);
+      mobileSectionNav.leave(route);
       return;
     }
     const hashId = location.hash.slice(1);
@@ -217,7 +224,7 @@ import { installMobileSectionNav } from "./mobile-section-nav.js";
       return;
     }
     if (mobileSectionNav.isPickerOpen()) {
-      mobileSectionNav.cancelPicker().then(() => show(id, true));
+      mobileSectionNav.leave(() => show(id, true));
       return;
     }
     show(id, true, sideList.contains(a));

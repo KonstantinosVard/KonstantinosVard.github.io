@@ -689,9 +689,10 @@ body{overflow-y:scroll}
   .side.is-docked .side-home{display:none}
   .side.is-docked .side-toggle{
     display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:44px;
-    padding:.35rem .25rem;border:0;background:none;color:var(--gold);font:inherit;text-align:left;cursor:pointer;
+    padding:.35rem .25rem;border:0;background:none;color:var(--gold);font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer;
   }
-  .side-toggle::after{content:"";width:.45rem;height:.45rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(225deg);transition:transform .2s var(--ease)}
+  .side-path{flex:1;min-width:0}
+  .side-toggle::after{content:"";flex-shrink:0;width:.45rem;height:.45rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(225deg);transition:transform .2s var(--ease)}
   .side.is-collapsed .side-toggle::after{transform:rotate(45deg)}
   .side.is-docked .side-fold-inner{max-height:calc(100svh - var(--section-nav-top,104px) - 80px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
   .side.is-collapsed .side-fold{grid-template-rows:0fr;opacity:0;pointer-events:none}
@@ -700,6 +701,7 @@ body{overflow-y:scroll}
   .section-menu-open #panels,.section-menu-open footer{visibility:hidden;pointer-events:none}
   /* Active slides set visibility explicitly, so hide the entire content layer. */
   .section-menu-open #panels{opacity:0;transition:none!important}
+  .app:not(.solo) .panel-head .eyebrow{display:none}
   #panel-about .about-grid .portrait{margin-top:1rem}
   #panels{display:block;width:100%;height:auto;max-height:none;overflow:visible;padding:0}
   .panel{height:auto;max-height:none;overflow-wrap:anywhere}
