@@ -163,15 +163,6 @@ export const COMMANDS = {
       "for the long version, just ask — e.g. 'what tools does he use?'"
   },
 
-  resume: {
-    aliases: ["cv"],
-    desc: "where to find the full CV",
-    run: () => ({
-      text: "the whole site is the résumé — best seen under ~/experience.",
-      then: { type: "nav", id: "medlab" }
-    })
-  },
-
   contact: {
     desc: "how to reach Kostas",
     run: ({ contact }) => ({
@@ -182,7 +173,7 @@ export const COMMANDS = {
     })
   },
 
-  // ----- jokes / easter eggs (no desc → hidden from help) -----
+  // ----- extra terminal commands (no desc → hidden from help) -----
 
   man: {
     run: ({ arg }) =>
@@ -211,20 +202,6 @@ export const COMMANDS = {
   coffee: {
     aliases: ["tea"],
     run: () => "brewing... ☕  fun fact: most of this portfolio was built on exactly this."
-  },
-
-  joke: {
-    desc: "a programmer joke, on the house",
-    run: () => {
-      const jokes = [
-        "a chemist and a data scientist walk into a bar. same person. it's Kostas.",
-        "why did the model cross the validation set? to avoid overfitting on the other side.",
-        "there are 10 kinds of people: those who read this in binary, and Kostas.",
-        "I'd tell you a UDP joke, but you might not get it.",
-        "his code has no bugs — only undocumented features (he documented them anyway)."
-      ];
-      return jokes[Math.floor(Math.random() * jokes.length)];
-    }
   },
 
   whoareyou: {

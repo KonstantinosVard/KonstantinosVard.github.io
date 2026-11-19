@@ -338,31 +338,6 @@ import { installMobileSectionNav } from "./mobile-section-nav.js?v=nav-init-1";
       return line;
     }
 
-    async function askThenType(text, done) {
-      let dots = 0, cancelled = false;
-      const line = print("asking Konstantinos", "sys");
-      termInput.disabled = true;
-      termRow.setAttribute("aria-busy", "true");
-      const timer = window.setInterval(() => {
-        dots = (dots + 1) % 4;
-        line.textContent = "asking Konstantinos" + ".".repeat(dots);
-      }, 250);
-      const cancel = () => {
-        cancelled = true;
-        window.clearInterval(timer);
-        line.remove();
-      };
-      cancelPendingAnswer = cancel;
-      await new Promise(resolve => window.setTimeout(resolve, 1000));
-      window.clearInterval(timer);
-      line.remove();
-      if (cancelled) return;
-      cancelPendingAnswer = null;
-      termInput.disabled = false;
-      termRow.removeAttribute("aria-busy");
-      typeOut(text, done);
-    }
-
     const PATHS = {};
     Object.entries(SECTIONS).forEach(([sec, v]) => {
       v.items.forEach(it => {
@@ -413,7 +388,7 @@ import { installMobileSectionNav } from "./mobile-section-nav.js?v=nav-init-1";
 
       /* small talk handled without the model */
       for (const [re, reply] of SMALL_TALK) {
-        if (re.test(conversationalInput)) { await askThenType(reply); return; }
+        if (re.test(conversationalInput)) { typeOut(reply); return; }
       }
 
       /* ---- built-in commands (see commands.js) ---- */
@@ -466,7 +441,7 @@ import { installMobileSectionNav } from "./mobile-section-nav.js?v=nav-init-1";
             }
           };
 
-          if (out.text != null && out.text !== "") await askThenType(out.text, doThen);
+          if (out.text != null && out.text !== "") typeOut(out.text, doThen);
           else doThen();
           return;
         }
@@ -475,6 +450,23 @@ import { installMobileSectionNav } from "./mobile-section-nav.js?v=nav-init-1";
 
       /* ---- nothing matched: ask the local AI model ---- */
       {
+        const waitingMessages = [
+          "One sec, Konstantinos is wiring up the bot...",
+          "Let the bot have a sip of coffee first...",
+          "Konstantinos is finding the bot's power switch...",
+          "The bot is stretching its neurons...",
+          "One moment, the bot is putting its thinking hat on...",
+          "Konstantinos is giving the bot a quick pep talk..."
+        ];
+        if (botPreparation.state !== "ready") {
+          if (botPreparation.state === "error") {
+            prepareBot().catch(error => console.warn("Chatbot preparation failed:", error));
+          }
+          const message = waitingMessages[Math.floor(Math.random() * waitingMessages.length)];
+          typeOut(`${message} (≈${botPreparation.readiness}% ready)\nYou can use commands in the meantime. Ask your question again when the chatbot is ready.`);
+          return;
+        }
+
         const thinkingFrames = [
           "asking Konstantinos",
           "asking Konstantinos.",
@@ -487,27 +479,15 @@ import { installMobileSectionNav } from "./mobile-section-nav.js?v=nav-init-1";
         const startedAt = Date.now();
         let progressMessage = "";
         let cancelled = false;
-        const waitingMessages = [
-          "One sec, Konstantinos is wiring up the bot...",
-          "Let the bot have a sip of coffee first...",
-          "Konstantinos is finding the bot's power switch...",
-          "The bot is stretching its neurons...",
-          "One moment, the bot is putting its thinking hat on...",
-          "Konstantinos is giving the bot a quick pep talk..."
-        ];
-        const waitingMessage = waitingMessages[Math.floor(Math.random() * waitingMessages.length)];
 
         const renderThinking = () => {
           const elapsed = Math.floor((Date.now() - startedAt) / 1000);
           let message = thinkingFrames[thinkingFrame];
-          const preparing = botPreparation.state === "idle" || botPreparation.state === "loading";
-          if (preparing) {
-            message = `${waitingMessage} (≈${botPreparation.readiness}% ready)`;
-          } else if (elapsed >= 4) {
+          if (elapsed >= 4) {
             message += ` · ${elapsed}s · ${progressMessage || "Still working on your question..."}`;
           }
           if (elapsed >= 12) {
-            message += preparing ? " You can keep browsing while I wake up." : " Still here! You can keep browsing while I work.";
+            message += " Still here! You can keep browsing while I work.";
           }
           statusLine.textContent = message;
           termBody.scrollTop = termBody.scrollHeight;
