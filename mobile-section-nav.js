@@ -15,10 +15,15 @@ export function installMobileSectionNav({ side, title, list, header }) {
   inner.appendChild(list);
   const content = document.getElementById("panels");
 
-  let mode = "inline", expanded = true, button = null, frame = null;
+  let mode = "inline", expanded = !media.matches, button = null, frame = null;
+  let initialized = false;
+  let committingChoice = false;
   let closing = null, cancelPicker = null, previous = null, opener = null;
   let openingAnimation = null;
+  let phoneLayout = media.matches;
   const available = () => media.matches && side.getClientRects().length > 0;
+  side.classList.toggle("is-collapsed", !expanded);
+  list.inert = !expanded;
 
   function setExpanded(value) {
     expanded = value;
@@ -26,7 +31,7 @@ export function installMobileSectionNav({ side, title, list, header }) {
     list.inert = !expanded;
     if (button) {
       const parent = title.querySelector(".side-home")?.textContent || "Sections";
-      const path = mode === "picker" ? parent : title.dataset.path || parent;
+      const path = mode === "picker" && !committingChoice ? parent : title.dataset.path || parent;
       let label = button.querySelector(".side-path");
       if (!label) {
         label = document.createElement("span");
@@ -45,13 +50,27 @@ export function installMobileSectionNav({ side, title, list, header }) {
       parentLabel.textContent = parent;
       const nextSuffix = path.startsWith(parent) ? path.slice(parent.length) : "";
       if (suffix.textContent !== nextSuffix) {
+        const previousHeight = label.getBoundingClientRect().height;
+        label.getAnimations().forEach(animation => animation.cancel());
         suffix.getAnimations().forEach(animation => animation.cancel());
         suffix.textContent = nextSuffix;
-        if (media.matches && button.isConnected) {
+        if (initialized && media.matches && button.isConnected) {
+          const nextHeight = label.getBoundingClientRect().height;
+          if (Math.abs(nextHeight - previousHeight) > .5) {
+            label.animate([
+              { height: `${previousHeight}px` },
+              { height: `${nextHeight}px` }
+            ], { duration: 380, easing: "cubic-bezier(.4,0,.2,1)" });
+          }
           suffix.animate([
             { opacity: 0 },
             { opacity: 1 }
-          ], { duration: 260, easing: "cubic-bezier(.22,1,.36,1)" });
+          ], {
+            duration: 260,
+            delay: nextHeight > previousHeight + .5 ? 380 : 0,
+            easing: "cubic-bezier(.22,1,.36,1)",
+            fill: "backwards"
+          });
         }
       }
       button.setAttribute("aria-expanded", String(expanded));
@@ -61,28 +80,56 @@ export function installMobileSectionNav({ side, title, list, header }) {
 
   function undock() {
     mode = "inline";
-    side.classList.remove("is-docked");
+    side.classList.remove("is-docked", "is-over-content");
     spacer.style.height = "0px";
-    setExpanded(true);
+    setExpanded(!media.matches);
   }
 
   function dock() {
     if (mode !== "inline" || !available()) return;
-    const style = getComputedStyle(side);
-    const margin = (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
-    spacer.style.height = `${side.getBoundingClientRect().height + margin}px`;
+    // Mount the box in its final appearance. Its scroll transparency transition
+    // must not animate from the inline sidebar's transparent background.
+    side.style.setProperty("transition-property", "none", "important");
     mode = "docked";
     side.classList.add("is-docked");
     setExpanded(false);
+    reserveCompactSpace();
+    side.getBoundingClientRect();
+    side.style.removeProperty("transition-property");
+  }
+
+  function contentOffset() {
+    if (mode !== "docked") return 0;
+    const style = getComputedStyle(side);
+    return 8 + title.getBoundingClientRect().height +
+      parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) +
+      parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+  }
+
+  function reserveCompactSpace() {
+    const appPadding = parseFloat(getComputedStyle(side.parentElement).paddingTop) || 0;
+    const compactSpace = Math.max(0,
+      header.getBoundingClientRect().height + contentOffset() + 16 - appPadding);
+    if (Math.abs((parseFloat(spacer.style.height) || 0) - compactSpace) > .5) {
+      spacer.style.height = `${compactSpace}px`;
+    }
   }
 
   function update() {
     frame = null;
     const top = header.getBoundingClientRect().height + 8;
-    side.style.setProperty("--section-nav-top", `${top}px`);
-    if (mode === "picker") return;
+    if (side.style.getPropertyValue("--section-nav-top") !== `${top}px`) {
+      side.style.setProperty("--section-nav-top", `${top}px`);
+    }
+    if (mode === "picker") {
+      side.classList.remove("is-over-content");
+      return;
+    }
     if (!available()) { undock(); return; }
-    if (mode === "inline" && spacer.getBoundingClientRect().top <= top) dock();
+    if (mode === "inline") dock();
+    reserveCompactSpace();
+    side.classList.toggle("is-over-content", mode === "docked" &&
+      content.getBoundingClientRect().top < side.getBoundingClientRect().bottom - 8);
     // Once folded, keep the bar stable until the section changes. Phone browser
     // toolbar/keyboard resizes must not repeatedly unfold and redock the tree.
   }
@@ -105,7 +152,12 @@ export function installMobileSectionNav({ side, title, list, header }) {
       button.textContent = title.querySelector(".side-home")?.textContent || "Sections";
       button.setAttribute("aria-controls", list.id);
       title.appendChild(button);
-      button.addEventListener("click", () => mode === "picker" ? closePicker(true) : openPicker());
+      button.addEventListener("click", () => {
+        if (mode !== "picker") { openPicker(); return; }
+        const highlighted = list.querySelector("a.active") || list.querySelector("a");
+        if (highlighted) highlighted.click();
+        else closePicker(true);
+      });
     }
     setExpanded(expanded);
     if (resetTransition) {
@@ -115,10 +167,10 @@ export function installMobileSectionNav({ side, title, list, header }) {
     schedule();
   }
 
-  function animateOpening() {
+  function animateOpening(target = side) {
     openingAnimation?.cancel();
-    openingAnimation = side.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 300, easing: "cubic-bezier(.22,1,.36,1)"
+    openingAnimation = target.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 300, easing: "ease"
     });
   }
 
@@ -127,7 +179,7 @@ export function installMobileSectionNav({ side, title, list, header }) {
     if (mode === "picker") {
       if (onCancel) cancelPicker = onCancel;
       setExpanded(true);
-      animateOpening();
+      animateOpening(fold);
       return;
     }
     previous = { mode, expanded, space: spacer.style.height };
@@ -138,11 +190,12 @@ export function installMobileSectionNav({ side, title, list, header }) {
     content.setAttribute("aria-hidden", "true");
     dock();
     mode = "picker";
+    side.classList.remove("is-over-content");
     side.classList.add("is-docked");
     setExpanded(false);
     fold.getBoundingClientRect();
     setExpanded(true);
-    animateOpening();
+    animateOpening(previous.mode === "docked" ? fold : side);
     (list.querySelector("a.active") || list.querySelector("a"))?.focus({ preventScroll: true });
   }
 
@@ -171,6 +224,7 @@ export function installMobileSectionNav({ side, title, list, header }) {
         setExpanded(false);
       }
       previous = null;
+      committingChoice = false;
       cancelPicker = null;
       closing = null;
       schedule();
@@ -186,18 +240,41 @@ export function installMobileSectionNav({ side, title, list, header }) {
   });
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", () => {
+    const layoutChanged = phoneLayout !== media.matches;
+    phoneLayout = media.matches;
+    if (layoutChanged && mode !== "picker") {
+      fold.style.transitionProperty = "none";
+      undock();
+      update();
+      fold.getBoundingClientRect();
+      fold.style.transitionProperty = "";
+      return;
+    }
     if (!media.matches) {
       if (mode === "picker") closePicker(true, true).then(() => { undock(); schedule(); });
       else undock();
     }
     schedule();
   }, { passive: true });
-  if (typeof ResizeObserver !== "undefined") new ResizeObserver(schedule).observe(header);
+  if (typeof ResizeObserver !== "undefined") {
+    const observer = new ResizeObserver(schedule);
+    observer.observe(header);
+    observer.observe(title);
+  }
 
   return {
+    initialize() {
+      update();
+      // Commit the closed geometry with transitions disabled before showing it.
+      fold.getBoundingClientRect();
+      if (available() && mode !== "picker") animateOpening();
+      side.removeAttribute("data-nav-initializing");
+      initialized = true;
+    },
     refresh,
     openPicker,
     isPickerOpen: () => mode === "picker",
+    isClosing: () => closing !== null,
     cancelPicker: () => closePicker(true),
     leave(onLeave) {
       if (mode !== "picker") return Promise.resolve().then(onLeave);
@@ -208,25 +285,18 @@ export function installMobileSectionNav({ side, title, list, header }) {
         .then(onLeave)
         .finally(() => fade.cancel());
     },
-    choose(onChoose) { return closePicker().then(onChoose); },
+    choose(onChoose, path) {
+      if (path) title.dataset.path = path;
+      committingChoice = true;
+      return closePicker().then(onChoose);
+    },
     collapse() {
       dock();
       if (mode !== "docked") return;
       setExpanded(false);
-      // Replace the full tree's reserved space with only the compact bar's
-      // clearance. The app padding already accounts for the main header.
-      const appPadding = parseFloat(getComputedStyle(side.parentElement).paddingTop) || 0;
-      const compactSpace = Math.max(0,
-        header.getBoundingClientRect().height + this.contentOffset() + 16 - appPadding);
-      spacer.style.height = `${compactSpace}px`;
+      reserveCompactSpace();
       schedule();
     },
-    contentOffset() {
-      if (mode !== "docked") return 0;
-      const style = getComputedStyle(side);
-      return 8 + title.getBoundingClientRect().height +
-        parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) +
-        parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
-    }
+    contentOffset
   };
 }

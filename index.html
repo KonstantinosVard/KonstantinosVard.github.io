@@ -51,7 +51,7 @@
 </nav>
 
 <div class="app">
-  <aside class="side" id="side" aria-label="Section navigation">
+  <aside class="side" id="side" aria-label="Section navigation" data-nav-initializing>
     <div class="side-title" id="sideTitle"></div>
     <ul id="sideList"></ul>
   </aside>
@@ -593,12 +593,12 @@
   </main>
 </div>
 
-<footer>
+<footer data-initializing>
   <div class="wrap">
     <p>© <span id="year"></span> Konstantinos Vardakas</p>
   </div>
 </footer>
 
-<script type="module" src="./app.js?v=worker-1"></script>
+<script type="module" src="./app.js?v=nav-init-1"></script>
 </body>
 </html>

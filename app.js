@@ -4,7 +4,7 @@
 import { answer, prepareBot, subscribeBotStatus } from "./qa-client.js";
 import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js";
 import { installWheelEasing } from "./wheel-scroll.js";
-import { installMobileSectionNav } from "./mobile-section-nav.js";
+import { installMobileSectionNav } from "./mobile-section-nav.js?v=nav-init-1";
 
 (() => {
   "use strict";
@@ -107,6 +107,7 @@ import { installMobileSectionNav } from "./mobile-section-nav.js";
 
   /* ---------- panel switch ---------- */
   let current = null;
+  let navigationRequest = 0;
   let panelAnimations = [];
   /* assigned by the terminal block; lets show() clear the terminal on returning to ~/about */
   let resetTerminal = null;
@@ -140,9 +141,11 @@ import { installMobileSectionNav } from "./mobile-section-nav.js";
     id = LEGACY_ROUTES[id] || id;
     const target = document.getElementById("panel-" + id);
     if (!target) return;
+    if (push && "#" + id !== location.hash) history.pushState(null, "", "#" + id);
     highlightSection(PANEL_TO_SECTION[id]);
     const moveToContent = scrollToContent && window.matchMedia("(max-width:820px)").matches;
     if (id === current) {
+      renderSide(PANEL_TO_SECTION[id], id);
       if (moveToContent) scrollToPanelContent();
       return;
     }
@@ -159,6 +162,7 @@ import { installMobileSectionNav } from "./mobile-section-nav.js";
     const visibleCount = SECTIONS[section].items.filter(it => !it.hidden).length;
     const solo = visibleCount < 2;
     document.querySelector(".app").classList.toggle("solo", solo);
+    if (!solo && window.matchMedia("(max-width:820px)").matches) mobileSectionNav.collapse();
 
     // Keep the requested tab motion independent of the global CSS duration reset.
     // Backwards fill hides delayed items, then releases all styles on completion.
@@ -176,7 +180,6 @@ import { installMobileSectionNav } from "./mobile-section-nav.js";
         fill: "backwards"
       });
     });
-    if (push && "#" + id !== location.hash) history.pushState(null, "", "#" + id);
 
     /* returning to ~/about: reset the terminal to a clean slate */
     if (id === "about" && typeof resetTerminal === "function") resetTerminal();
@@ -188,12 +191,29 @@ import { installMobileSectionNav } from "./mobile-section-nav.js";
   }
 
   /* ---------- routing ---------- */
+  function restoreSelectedSection(request) {
+    if (request !== navigationRequest) return;
+    renderSide(PANEL_TO_SECTION[current], current);
+    highlightSection(PANEL_TO_SECTION[current]);
+    history.replaceState(null, "", "#" + current);
+  }
+
   function route() {
+    const request = ++navigationRequest;
     if (mobileSectionNav.isPickerOpen()) {
-      mobileSectionNav.leave(route);
+      mobileSectionNav.leave(() => { if (request === navigationRequest) route(); });
       return;
     }
     const hashId = location.hash.slice(1);
+    const menu = SECTIONS[hashId];
+    const choices = menu?.items?.filter(item => !item.hidden);
+    if (choices?.length > 1) {
+      show(choices[0].id, false);
+      if (window.matchMedia("(max-width:820px)").matches) {
+        mobileSectionNav.openPicker(() => restoreSelectedSection(request));
+      }
+      return;
+    }
     const id = LEGACY_ROUTES[hashId] || hashId;
     if (LEGACY_ROUTES[hashId]) history.replaceState(null, "", "#" + id);
     show(PANEL_TO_SECTION[id] ? id : "about", false);
@@ -206,31 +226,44 @@ import { installMobileSectionNav } from "./mobile-section-nav.js";
     const id = LEGACY_ROUTES[hashId] || hashId;
     if (!PANEL_TO_SECTION[id]) return;
     e.preventDefault();
+    const request = ++navigationRequest;
     const section = PANEL_TO_SECTION[id];
     if (topLinks.includes(a)) highlightSection(section);
     const multiple = SECTIONS[section].items.filter(item => !item.hidden).length > 1;
     if (window.matchMedia("(max-width:820px)").matches && topLinks.includes(a) && multiple) {
       stopWheelEasing();
-      const activeId = PANEL_TO_SECTION[current] === section ? current : id;
-      renderSide(section, activeId);
-      mobileSectionNav.openPicker(() => {
-        renderSide(PANEL_TO_SECTION[current], current);
-        highlightSection(PANEL_TO_SECTION[current]);
-      });
+      const openRequestedMenu = () => {
+        if (request !== navigationRequest) return;
+        highlightSection(section);
+        const activeId = PANEL_TO_SECTION[current] === section ? current : id;
+        renderSide(section, activeId);
+        if (location.hash !== "#" + section) history.pushState(null, "", "#" + section);
+        mobileSectionNav.openPicker(() => restoreSelectedSection(request));
+      };
+      if (mobileSectionNav.isClosing()) mobileSectionNav.cancelPicker().then(openRequestedMenu);
+      else openRequestedMenu();
       return;
     }
     if (sideList.contains(a) && mobileSectionNav.isPickerOpen()) {
-      mobileSectionNav.choose(() => show(id, true, true));
+      const path = document.getElementById("panel-" + id)
+        ?.querySelector(".eyebrow")?.textContent.trim() || `~/${section}/${id}`;
+      mobileSectionNav.choose(() => {
+        if (request === navigationRequest) show(id, true, true);
+      }, path);
       return;
     }
     if (mobileSectionNav.isPickerOpen()) {
-      mobileSectionNav.leave(() => show(id, true));
+      mobileSectionNav.leave(() => {
+        if (request === navigationRequest) show(id, true);
+      });
       return;
     }
     show(id, true, sideList.contains(a));
   });
 
   route();
+  mobileSectionNav.initialize();
+  document.querySelector("footer").removeAttribute("data-initializing");
   window.gotoPanel = show;
 
 
