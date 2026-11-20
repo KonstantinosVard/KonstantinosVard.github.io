@@ -20,6 +20,8 @@ export function installMobileSectionNav({ side, title, list, header }) {
   let committingChoice = false;
   let closing = null, cancelPicker = null, previous = null, opener = null;
   let openingAnimation = null;
+  let contentFade = null;
+  let contentEntrances = [];
   let phoneLayout = media.matches;
   const available = () => media.matches && side.getClientRects().length > 0;
   side.classList.toggle("is-collapsed", !expanded);
@@ -60,14 +62,14 @@ export function installMobileSectionNav({ side, title, list, header }) {
             label.animate([
               { height: `${previousHeight}px` },
               { height: `${nextHeight}px` }
-            ], { duration: 380, easing: "cubic-bezier(.4,0,.2,1)" });
+            ], { duration: 220, easing: "cubic-bezier(.4,0,.2,1)" });
           }
           suffix.animate([
             { opacity: 0 },
             { opacity: 1 }
           ], {
             duration: 260,
-            delay: nextHeight > previousHeight + .5 ? 380 : 0,
+            delay: nextHeight > previousHeight + .5 ? 220 : 0,
             easing: "cubic-bezier(.22,1,.36,1)",
             fill: "backwards"
           });
@@ -107,6 +109,12 @@ export function installMobileSectionNav({ side, title, list, header }) {
   }
 
   function reserveCompactSpace() {
+    // The picker overlays About/Contact. Reserving its bar here would push the
+    // still-visible outgoing page downward during the fade.
+    if (side.parentElement.classList.contains("solo")) {
+      spacer.style.height = "0px";
+      return;
+    }
     const appPadding = parseFloat(getComputedStyle(side.parentElement).paddingTop) || 0;
     const compactSpace = Math.max(0,
       header.getBoundingClientRect().height + contentOffset() + 16 - appPadding);
@@ -185,9 +193,34 @@ export function installMobileSectionNav({ side, title, list, header }) {
     previous = { mode, expanded, space: spacer.style.height };
     opener = document.activeElement;
     cancelPicker = onCancel;
+    const fadeContent = initialized && getComputedStyle(content).visibility !== "hidden";
+    const contentOpacity = getComputedStyle(content).opacity;
+    if (fadeContent) {
+      // A same-section reveal can still be fading in. Freeze entrance effects
+      // so they cannot brighten the content while the menu fades it out.
+      contentEntrances = content.getAnimations({ subtree: true }).filter(animation =>
+        animation.playState === "running" &&
+        animation.effect?.target?.matches(".panel, .panel-head, .card, .about-grid > *, .terminal, .contact-layout > *") &&
+        animation.effect.getKeyframes().some(frame => frame.opacity !== undefined));
+      contentEntrances.forEach(animation => animation.pause());
+    }
     document.documentElement.classList.add("section-menu-open");
     content.inert = true;
     content.setAttribute("aria-hidden", "true");
+    if (fadeContent) {
+      content.style.visibility = "visible";
+      const fade = content.animate([{ opacity: contentOpacity }, { opacity: 0 }], {
+        duration: 300, easing: "ease"
+      });
+      contentFade = fade;
+      fade.finished.then(() => {
+        if (contentFade !== fade) return;
+        content.style.removeProperty("visibility");
+        contentEntrances.forEach(animation => animation.cancel());
+        contentEntrances = [];
+        contentFade = null;
+      }).catch(() => {});
+    }
     dock();
     mode = "picker";
     side.classList.remove("is-over-content");
@@ -202,12 +235,30 @@ export function installMobileSectionNav({ side, title, list, header }) {
   function closePicker(cancelled = false, immediately = false) {
     if (closing) return closing;
     if (mode !== "picker") return Promise.resolve();
+    if (openingAnimation?.effect?.target === fold) {
+      // Hand off the current opacity instead of finishing the opening fade
+      // after the list has already folded shut.
+      const opacity = getComputedStyle(fold).opacity;
+      fold.style.transitionProperty = "grid-template-rows";
+      fold.style.opacity = opacity;
+      openingAnimation.cancel();
+      openingAnimation = null;
+      fold.getBoundingClientRect();
+      fold.style.transitionProperty = "";
+    }
     setExpanded(false);
+    fold.style.opacity = "";
     fold.getBoundingClientRect();
-    const animations = fold.getAnimations();
+    const animations = fold.getAnimations().filter(animation =>
+      animation.transitionProperty === "grid-template-rows" || animation.transitionProperty === "opacity");
     const finished = animations.map(animation => animation.finished.catch(() => {}));
     if (immediately) animations.forEach(animation => animation.cancel());
     closing = Promise.all(finished).then(() => {
+      contentFade?.cancel();
+      contentFade = null;
+      content.style.removeProperty("visibility");
+      contentEntrances.forEach(animation => animation.cancel());
+      contentEntrances = [];
       document.documentElement.classList.remove("section-menu-open");
       content.inert = false;
       content.removeAttribute("aria-hidden");

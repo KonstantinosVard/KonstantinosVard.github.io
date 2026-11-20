@@ -707,7 +707,7 @@ body{overflow-y:scroll}
   .side.is-docked .side-fold-inner{max-height:calc(100svh - var(--section-nav-top,104px) - 80px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
   .side.is-collapsed .side-fold{grid-template-rows:0fr;opacity:0;pointer-events:none}
   html.section-menu-open,html.section-menu-open body{overflow:hidden}
-  .section-menu-open .app.solo .side{display:block}
+  .section-menu-open .app.solo .side{display:block;position:fixed}
   .section-menu-open #panels,.section-menu-open footer{visibility:hidden;pointer-events:none}
   /* Active slides set visibility explicitly, so hide the entire content layer. */
   .section-menu-open #panels{opacity:0;transition:none!important}
