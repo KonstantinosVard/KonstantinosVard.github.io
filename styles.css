@@ -620,6 +620,8 @@ body{overflow-y:scroll}
   filter:none;
 }
 .panel-head-carousel .frame img.logo-dark-ink{filter:url("#carousel-light-ink")}
+/* Compensate for the original image's uneven transparent side margins. */
+.panel-head-carousel .frame img[src$="olympias.png"]{translate:-6.76% 0}
 .panel-head-carousel button{
   background:hsl(var(--bg-h) 12% 8% / .72);
   border-color:var(--line-strong);
