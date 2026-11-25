@@ -658,7 +658,7 @@ if (document.fonts) {
       { href: "https://uoi.gr/en/featured/research-committee/", img: "imgs/uoi_research.png", alt: "UOI Research", width: 212, height: 238 }
     ],
     "research-chemist": [
-      { href: "https://www.elidek.gr/en/homepage/", img: "imgs/hfri.png", alt: "H.F.R.I.", width: 332, height: 111 },
+      { href: "https://www.elidek.gr/en/", img: "imgs/hfri.png", alt: "H.F.R.I.", width: 332, height: 111 },
       { href: "https://uoi.gr/en/featured/research-committee/", img: "imgs/uoi_research.png", alt: "UOI Research", width: 212, height: 238 }
     ],
     bachelor: [
@@ -671,7 +671,7 @@ if (document.fonts) {
     ],
     "masters-cs": [
       { href: "https://www.cse.uoi.gr/?lang=en", img: "imgs/cse_uoi.png", alt: "CSE UOI", width: 225, height: 225 },
-      { href: "https://engineering.uoi.gr/", img: "imgs/engineering_uoi.png", alt: "School of Engineering UOI", width: 525, height: 225 }
+      { href: "https://engineering.uoi.gr/en/", img: "imgs/engineering_uoi.png", alt: "School of Engineering UOI", width: 525, height: 225 }
     ],
     certifications: [
       { href: "https://www.coursera.org/", img: "imgs/coursera.png", alt: "Coursera", width: 859, height: 865 },
