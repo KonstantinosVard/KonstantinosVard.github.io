@@ -149,19 +149,19 @@ if (document.fonts) {
     panelAnimations.forEach(animation => animation.cancel());
     panelAnimations = [];
     // Keep the requested tab motion independent of the global CSS duration reset.
-    // Backwards fill hides delayed items, then releases all styles on completion.
+    // Retain the transform layer after settling to avoid a text rasterization switch.
     const units = [...target.querySelectorAll(
       ":scope > .panel-head, :scope > .card, .grid-2 > .card, " +
       ".about-grid > *, :scope > .terminal, .contact-layout > *")];
     panelAnimations = (units.length ? units : [target]).map((el, k) => {
       return el.animate([
-        { opacity: 0 },
-        { opacity: 1 }
+        { opacity: 0, transform: "translate3d(0,10px,0)" },
+        { opacity: 1, transform: "translate3d(0,0,0)" }
       ], {
-        duration: moveToContent ? 240 : 500,
+        duration: moveToContent ? 240 : 320,
         delay: moveToContent ? 0 : id === "about" ? (el.id === "terminal" ? 55 : 0) : Math.min(k * 55, 220),
-        easing: "cubic-bezier(.22,1,.36,1)",
-        fill: "backwards"
+        easing: "ease-out",
+        fill: "both"
       });
     });
   }
