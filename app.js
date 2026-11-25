@@ -290,6 +290,23 @@ import { installMobileSectionNav } from "./mobile-section-nav.js?v=nav-init-1";
 
     const termRow = document.getElementById("termRow");
     const terminal = document.getElementById("terminal");
+    const termPrompt = termRow.querySelector(".ps1");
+    function fitTerminalInput() {
+      const promptWidth = termPrompt.getBoundingClientRect().width;
+      if (!promptWidth) return;
+      const atBottom = termBody.scrollHeight - termBody.scrollTop - termBody.clientHeight < 8;
+      // Indent only the first visual line; continuation lines use the full width.
+      termInput.style.textIndent = `${promptWidth + 6}px`;
+      termInput.style.height = "auto";
+      termInput.style.height = `${termInput.scrollHeight}px`;
+      if (atBottom) termBody.scrollTop = termBody.scrollHeight;
+    }
+    if (typeof ResizeObserver !== "undefined") {
+      const inputObserver = new ResizeObserver(fitTerminalInput);
+      inputObserver.observe(termBody);
+      inputObserver.observe(termPrompt);
+    }
+    fitTerminalInput();
     const botStatus = document.getElementById("botStatus");
     let botPreparation = { state: "idle", readiness: 0 };
     subscribeBotStatus(({ state, message, readiness }) => {
@@ -577,19 +594,24 @@ import { installMobileSectionNav } from "./mobile-section-nav.js?v=nav-init-1";
     termInput.addEventListener("keydown", e => {
       if (termInput.disabled) return;
       if (e.key === "Enter") {
+        if (e.isComposing) return;
+        e.preventDefault();
         if (typing && finishTyping) finishTyping();
         const v = termInput.value;
         if (v.trim()) { hist.push(v); hi = hist.length; }
         termInput.value = "";
+        fitTerminalInput();
         void run(v);
       } else if (e.key === "ArrowUp") {
         if (hi > 0) { hi--; termInput.value = hist[hi] || ""; e.preventDefault(); }
       } else if (e.key === "ArrowDown") {
         if (hi < hist.length) { hi++; termInput.value = hist[hi] || ""; e.preventDefault(); }
       }
+      if (e.key === "ArrowUp" || e.key === "ArrowDown") fitTerminalInput();
     });
     /* while a (Y/n) is pending, mirror typing onto the question line in real time */
     termInput.addEventListener("input", () => {
+      fitTerminalInput();
       if (!pendingConfirm) return;
       const { line, base } = pendingConfirm;
       if (line) line.innerHTML = esc(base) + esc(termInput.value) + '<span class="cursor"></span>';
@@ -610,6 +632,7 @@ import { installMobileSectionNav } from "./mobile-section-nav.js?v=nav-init-1";
       termRow.removeAttribute("aria-busy");
       termRow.style.opacity = "";
       termInput.value = "";
+      fitTerminalInput();
     };
 
   }

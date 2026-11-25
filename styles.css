@@ -494,9 +494,6 @@ body{overflow-y:scroll}
     #panel-about .about-grid .portrait::after{inset:-10px}
     #panel-about .about-grid .lede{margin-left:auto;margin-right:auto}
 
-    .app.solo #panel-about.active{overflow-y:auto;justify-content:flex-start}
-    #panel-about .terminal{flex:0 0 auto}
-    #panel-about .term-body{flex:none;max-height:clamp(240px,38vh,420px);min-height:150px}
   }
   /* shorter screens (e.g. 1366x768 laptops): drop the portrait, text runs full width,
      terminal keeps guaranteed space and the input row is never clipped */
@@ -510,6 +507,12 @@ body{overflow-y:scroll}
     #panel-about .terminal{margin-top:.7rem}
     #panel-about .term-hint{display:none}
     #panel-about .term-body{min-height:100px}
+  }
+  /* Tablet layouts scroll the About content instead of squeezing the terminal. */
+  @media (max-width:1280px),(pointer:coarse){
+    .app.solo #panel-about.active{height:auto;min-height:100%;overflow:visible}
+    #panel-about .terminal{flex:0 0 480px;height:480px;min-height:480px}
+    #panel-about .term-body{flex:1 1 auto;height:auto;min-height:0;max-height:none}
   }
 }
 
@@ -555,13 +558,14 @@ body{overflow-y:scroll}
 .term-line .cmd{color:var(--text)}
 .term-line.sys{color:var(--text-mute)}
 .term-line a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
-.term-input-row{display:flex;align-items:baseline;gap:0;padding:0;margin-top:.1rem}
-.term-input-row .ps1{white-space:nowrap}
+.term-input-row{position:relative;display:block;padding:0;margin-top:.1rem}
+.term-input-row .ps1{position:absolute;top:0;left:0;white-space:nowrap;pointer-events:none}
 .term-input-row .ps1 .u{color:var(--gold)}
 .term-input-row .ps1 .p{color:hsl(200 45% 65%)}
 .term-input{
-  flex:1;background:none;border:0;outline:0;color:var(--text);
-  font:inherit;caret-color:var(--gold);padding:0;margin-left:.55ch;min-width:0;
+  display:block;width:100%;background:none;border:0;outline:0;color:var(--text);
+  font:inherit;line-height:1.65;caret-color:var(--gold);padding:0;margin:0;min-width:0;
+  resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;
 }
 .stream-cursor{
   display:inline-block;width:.5ch;height:1em;margin-left:.2ch;
@@ -750,8 +754,8 @@ body{overflow-y:scroll}
   .term-body{height:clamp(360px,65svh,640px);max-height:none}
   .term-bar .term-title{min-width:0;overflow-wrap:anywhere}
   .term-bar .term-label{display:none}
-  .term-input-row{flex-wrap:wrap}
-  .term-input{flex:1 1 100%;width:100%;min-height:44px;margin-left:0;font-size:16px}
+  .term-input-row .ps1{top:.2rem;font-size:.75rem}
+  .term-input{min-height:44px;font-size:16px}
   .contact-field input,.contact-field textarea{font-size:16px}
   footer{position:static;height:auto}
 }
