@@ -6,6 +6,14 @@ import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js"
 import { installWheelEasing } from "./wheel-scroll.js";
 import { installMobileSectionNav } from "./mobile-section-nav.js?v=nav-init-1";
 
+// Start the first entrance only after the local text fonts are decoded.
+// Failed font requests settle too, so a missing file cannot block navigation.
+if (document.fonts) {
+  await Promise.allSettled([
+    '400 16px "Inter"', '600 16px "Space Grotesk"', '400 16px "JetBrains Mono"'
+  ].map(font => document.fonts.load(font)));
+}
+
 (() => {
   "use strict";
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -147,8 +155,8 @@ import { installMobileSectionNav } from "./mobile-section-nav.js?v=nav-init-1";
       ".about-grid > *, :scope > .terminal, .contact-layout > *")];
     panelAnimations = (units.length ? units : [target]).map((el, k) => {
       return el.animate([
-        { opacity: 0, transform: "translateY(10px)" },
-        { opacity: 1, transform: "translateY(0)" }
+        { opacity: 0 },
+        { opacity: 1 }
       ], {
         duration: moveToContent ? 240 : 500,
         delay: moveToContent ? 0 : id === "about" ? (el.id === "terminal" ? 55 : 0) : Math.min(k * 55, 220),
