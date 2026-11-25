@@ -29,8 +29,8 @@ if (document.fonts) {
       { id:"publications", label:"Publications", icon:"fa-feather-pointed" },
       { id:"theses", label:"Theses", icon:"fa-file-lines" }]},
     education:  { title: "Education", items: [
-      { id:"masters-cs", label:"MSc Data Science & Engineering", icon:"fa-laptop-code" },
-      { id:"masters-chem", label:"MSc Synthetic Chemistry & Biochemistry", icon:"fa-atom" },
+      { id:"masters-cs", label:"MSc in Data Science", icon:"fa-laptop-code" },
+      { id:"masters-chem", label:"MSc in Chemistry", icon:"fa-atom" },
       { id:"bachelor", label:"BSc Chemistry", icon:"fa-graduation-cap" },
       { id:"certifications", label:"Certifications", icon:"fa-certificate" },
       { id:"additional-courses", label:"Additional Courses", icon:"fa-book-open" }]},
@@ -670,7 +670,7 @@ if (document.fonts) {
       { href: "https://sciences.ac.uoi.gr/", img: "imgs/positive_sciences_uoi.png", alt: "School of Sciences UOI", width: 100, height: 100 }
     ],
     "masters-cs": [
-      { href: "https://cse.uoi.gr/", img: "imgs/cse_uoi.png", alt: "CSE UOI", width: 225, height: 225 },
+      { href: "https://www.cse.uoi.gr/?lang=en", img: "imgs/cse_uoi.png", alt: "CSE UOI", width: 225, height: 225 },
       { href: "https://engineering.uoi.gr/", img: "imgs/engineering_uoi.png", alt: "School of Engineering UOI", width: 525, height: 225 }
     ],
     certifications: [
