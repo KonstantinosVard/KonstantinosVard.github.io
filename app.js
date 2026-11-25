@@ -359,7 +359,7 @@ import { installMobileSectionNav } from "./mobile-section-nav.js?v=nav-init-1";
         line.innerHTML = linkify(text.slice(0, i)) +
           (i < text.length ? '<span class="stream-cursor" aria-hidden="true"></span>' : "");
         termBody.scrollTop = termBody.scrollHeight;
-        if (i < text.length) timer = setTimeout(step, 70);
+        if (i < text.length) timer = setTimeout(step, 40);
         else finish();
       };
       step();

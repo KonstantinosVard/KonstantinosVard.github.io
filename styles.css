@@ -479,7 +479,7 @@ body{overflow-y:scroll}
   }
   #panel-about .about-grid{flex:0 0 auto}
   #panel-about .terminal{
-    flex:0 0 480px;margin-top:1.4rem;
+    margin-top:1.4rem;
   }
   #panel-about .term-bar,#panel-about .term-input-row,#panel-about .term-hint{flex:0 0 auto}
   /* 821–980px: skip the side-by-side hybrid, go straight to the stacked
@@ -510,19 +510,13 @@ body{overflow-y:scroll}
 /* ============ terminal chatbot ============ */
 .terminal{
   position:relative;isolation:isolate;
-  display:flex;flex-direction:column;height:480px;min-height:480px;
+  display:flex;flex:none;flex-direction:column;height:420px;
   margin-top:clamp(1.2rem,2.5vh,2rem);
   background:hsl(var(--bg-h) 14% 4.5%);
   border:1px solid var(--line-strong);border-radius:var(--r-lg);
   overflow:hidden;font-family:var(--font-mono);font-size:.875rem;line-height:1.65;
   box-shadow:0 18px 50px hsl(0 0% 0% / .45);
 }
-.terminal::before{
-  content:"";position:absolute;inset:3rem 1rem 2.8rem;z-index:0;
-  background:url("imgs/brand-logo.png") center / min(85%,600px) auto no-repeat;
-  opacity:.07;pointer-events:none;
-}
-.terminal > *{position:relative;z-index:1}
 .term-bar{
   flex:none;
   display:flex;align-items:center;gap:.5rem;padding:.65rem 1rem;
@@ -542,6 +536,8 @@ body{overflow-y:scroll}
 .term-body{
   flex:1 1 auto;min-height:0;
   padding:1rem 1.15rem;overflow:hidden auto;color:var(--text-soft);
+  background-image:linear-gradient(hsl(var(--bg-h) 14% 4.5% / .93),hsl(var(--bg-h) 14% 4.5% / .93)),url("imgs/brand-logo.png");
+  background-position:center;background-size:100% 100%,contain;background-repeat:no-repeat;
   scrollbar-width:thin;scrollbar-color:hsl(var(--bg-h) 10% 25%) transparent;
 }
 .term-body::-webkit-scrollbar{width:8px}
