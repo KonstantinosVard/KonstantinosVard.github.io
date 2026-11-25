@@ -34,7 +34,7 @@
 
 /* ============ Base ============ */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
 body{
   margin:0;background:var(--bg);color:var(--text);
   font-family:var(--font-body);font-weight:300;
@@ -444,9 +444,9 @@ body{overflow-y:scroll}
     grid-template-rows:minmax(0,1fr);
   }
   .side,#panels{min-height:0}
-  .side{position:static;max-height:100%;overflow-y:auto;padding-top:.2rem}
+  .side{position:static;max-height:100%;overflow:hidden auto;padding-top:.2rem}
   #panels{
-    height:100%;overflow-y:auto;overscroll-behavior:contain;
+    height:100%;overflow:hidden auto;overscroll-behavior:contain;
     padding-right:.9rem;scroll-behavior:smooth;
     scrollbar-width:thin;scrollbar-color:hsl(var(--bg-h) 10% 22%) transparent;
   }
@@ -472,18 +472,16 @@ body{overflow-y:scroll}
   #panel-about .role{font-size:1.05rem!important;margin-bottom:.9rem!important}
   #panel-about .eyebrow{margin-bottom:.55rem}
   #panel-about .lede{font-size:.95rem;line-height:1.6;margin-bottom:.8em}
-  /* about: exact fit, no panel scroll — only the terminal scrolls */
+  /* Let About scroll rather than shrinking the terminal to fit the viewport. */
   .app.solo #panel-about.active{
-    height:100%;min-height:0;display:flex;flex-direction:column;
-    justify-content:flex-start;padding-top:.4rem;overflow:hidden;
+    height:auto;min-height:100%;display:flex;flex-direction:column;
+    justify-content:flex-start;padding-top:.4rem;overflow:visible;
   }
   #panel-about .about-grid{flex:0 0 auto}
   #panel-about .terminal{
-    flex:1 1 auto;min-height:0;margin-top:1.4rem;
-    display:flex;flex-direction:column;
+    flex:0 0 480px;margin-top:1.4rem;
   }
   #panel-about .term-bar,#panel-about .term-input-row,#panel-about .term-hint{flex:0 0 auto}
-  #panel-about .term-body{flex:1 1 auto;max-height:none;min-height:150px}
   /* 821–980px: skip the side-by-side hybrid, go straight to the stacked
      (portrait on top, text below) view used on smaller screens.
      Stacked content is taller, so the panel scrolls instead of clipping. */
@@ -506,19 +504,13 @@ body{overflow-y:scroll}
     #panel-about .eyebrow{display:none}
     #panel-about .terminal{margin-top:.7rem}
     #panel-about .term-hint{display:none}
-    #panel-about .term-body{min-height:100px}
-  }
-  /* Tablet layouts scroll the About content instead of squeezing the terminal. */
-  @media (max-width:1280px),(pointer:coarse){
-    .app.solo #panel-about.active{height:auto;min-height:100%;overflow:visible}
-    #panel-about .terminal{flex:0 0 480px;height:480px;min-height:480px}
-    #panel-about .term-body{flex:1 1 auto;height:auto;min-height:0;max-height:none}
   }
 }
 
 /* ============ terminal chatbot ============ */
 .terminal{
   position:relative;isolation:isolate;
+  display:flex;flex-direction:column;height:480px;min-height:480px;
   margin-top:clamp(1.2rem,2.5vh,2rem);
   background:hsl(var(--bg-h) 14% 4.5%);
   border:1px solid var(--line-strong);border-radius:var(--r-lg);
@@ -532,6 +524,7 @@ body{overflow-y:scroll}
 }
 .terminal > *{position:relative;z-index:1}
 .term-bar{
+  flex:none;
   display:flex;align-items:center;gap:.5rem;padding:.65rem 1rem;
   background:hsl(var(--bg-h) 12% 8%);border-bottom:1px solid var(--line);
 }
@@ -547,7 +540,8 @@ body{overflow-y:scroll}
 .bot-status{flex:1 1 12rem;min-width:0;text-align:right;overflow-wrap:anywhere;font-size:.72rem;line-height:1.5;letter-spacing:0;color:var(--text-soft)}
 .bot-status[data-state="ready"]{color:var(--gold-dim)}
 .term-body{
-  padding:1rem 1.15rem;max-height:clamp(300px,45vh,560px);overflow-y:auto;color:var(--text-soft);
+  flex:1 1 auto;min-height:0;
+  padding:1rem 1.15rem;overflow:hidden auto;color:var(--text-soft);
   scrollbar-width:thin;scrollbar-color:hsl(var(--bg-h) 10% 25%) transparent;
 }
 .term-body::-webkit-scrollbar{width:8px}
@@ -580,7 +574,7 @@ body{overflow-y:scroll}
   position:absolute;left:-9999px;width:1px;height:0;overflow:hidden;opacity:0;
 }
 
-.term-hint{border-top:1px solid var(--line);padding:.55rem 1.15rem .7rem;color:var(--text-mute);font-size:.75rem;font-family:var(--font-mono)}
+.term-hint{flex:none;border-top:1px solid var(--line);padding:.55rem 1.15rem .7rem;color:var(--text-mute);font-size:.75rem;font-family:var(--font-mono)}
 .term-hint code{color:var(--gold-dim)}
 /* ============ Experience / Education header carousels ============ */
 .panel-head-copy{min-width:0}
@@ -708,7 +702,7 @@ body{overflow-y:scroll}
   .side.is-over-content.is-collapsed .side-toggle::after{opacity:.55}
   .side-toggle::after{content:"";flex-shrink:0;width:.45rem;height:.45rem;margin-top:.5rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(225deg);transition:transform .2s var(--ease),opacity .2s ease}
   .side.is-collapsed .side-toggle::after{transform:rotate(45deg)}
-  .side.is-docked .side-fold-inner{max-height:calc(100svh - var(--section-nav-top,104px) - 80px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .side.is-docked .side-fold-inner{max-height:calc(100svh - var(--section-nav-top,104px) - 80px);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin}
   .side.is-collapsed .side-fold{grid-template-rows:0fr;opacity:0;pointer-events:none}
   html.section-menu-open,html.section-menu-open body{overflow:hidden}
   .section-menu-open .app.solo .side{display:block;position:fixed}
@@ -751,7 +745,6 @@ body{overflow-y:scroll}
   .proj-links a{min-height:44px;padding:.4rem 0;font-size:.95rem}
   .eyebrow{font-size:.8rem}
   .terminal{min-width:0}
-  .term-body{height:clamp(360px,65svh,640px);max-height:none}
   .term-bar .term-title{min-width:0;overflow-wrap:anywhere}
   .term-bar .term-label{display:none}
   .term-input-row .ps1{top:.2rem;font-size:.75rem}
