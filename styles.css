@@ -131,7 +131,9 @@ main{position:relative;z-index:1}
 
 /* ============ Cards ============ */
 .card{
+  display:flex;flex-direction:column;min-width:0;
   background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  color:var(--text-soft);font-size:1rem;line-height:1.7;
   padding:clamp(1.4rem,3vw,2.1rem);
   /* Cards stay stationary; only their colors, border, and shadow transition. */
   translate:0 0;
@@ -143,7 +145,11 @@ main{position:relative;z-index:1}
   box-shadow:0 18px 44px hsl(0 0% 0% / .45);
 }
 
-.card h3{font-size:1.25rem;margin-bottom:.15rem}
+.card > h3,.card > h4,.life-text > h3{font-size:1.25rem;line-height:1.35;margin-bottom:.4rem}
+.card > *{min-width:0}
+.card p{margin:0 0 1rem}
+.card p:last-child{margin-bottom:0}
+.card > :is(h3,h4,.org) + p,.life-text > h3 + p{margin-top:.6rem}
 .card .org{color:var(--gold);font-weight:500;font-size:.98rem;font-family:var(--font-display)}
 .card .meta{
   display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.55rem 0 1.1rem;
@@ -195,29 +201,21 @@ main{position:relative;z-index:1}
 
 /* ============ Grids ============ */
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+#panel-theses > .grid-2{grid-template-columns:minmax(0,1fr)}
 @media (max-width:760px){.grid-2{grid-template-columns:1fr}}
 
-/* project cards */
-.proj h4{font-size:1.05rem;margin-bottom:.5rem}
-.proj p{color:var(--text-soft);font-size:.95rem;margin-bottom:1rem}
-.proj-links{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:auto}
-.proj-links a{font-size:.88rem;font-weight:500;display:inline-flex;align-items:center;gap:.4rem}
-.proj-links button:disabled{font:inherit;font-size:.88rem;font-weight:500;display:inline-flex;align-items:center;gap:.4rem;color:var(--text-mute);background:none;border:0;padding:0;cursor:not-allowed}
-.proj{display:flex;flex-direction:column}
-.course-meta{
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .85rem;
-  margin:.1rem 0 .9rem;font-size:.86rem;line-height:1.6;
-}
-.course-provider{font-weight:500;color:var(--gold-dim)}
-.course-meta time{color:var(--text-mute);white-space:nowrap;font-family:var(--font-mono);font-size:.8rem}
+/* Shared card actions */
+.card-links{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:auto}
+.card-links a{font-size:.88rem;font-weight:500;display:inline-flex;align-items:center;gap:.4rem}
+.card-date{display:inline-flex;align-items:center;gap:.4rem;color:var(--text-mute);font-size:.86rem}
+.card-date i{color:var(--gold-dim)}
+.card-links button:disabled{font:inherit;font-size:.88rem;font-weight:500;display:inline-flex;align-items:center;gap:.4rem;color:var(--text-mute);background:none;border:0;padding:0;cursor:not-allowed}
 
 /* ============ Life ============ */
 .life-card{
   display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,32%,300px);
   gap:clamp(1.4rem,3.5vw,2.6rem);align-items:center;
-  border-left:3px solid var(--life-accent,var(--gold-dim));
 }
-.life-card:hover{border-left-color:var(--life-accent,var(--gold))}
 #panel-rowing .life-card{--life-accent:hsl(45 85% 62%)}
 #panel-science .life-card{--life-accent:hsl(205 75% 62%)}
 #panel-active .life-card{--life-accent:hsl(160 60% 48%)}
@@ -226,11 +224,7 @@ main{position:relative;z-index:1}
   #panel-science .life-media figure.tall{max-width:200px;justify-self:center}
 }
 #panel-homelab .life-card{--life-accent:var(--gold-dim)}
-.life-card h3{font-size:1.35rem;margin-bottom:.8rem}
 .life-card h3 i{color:var(--life-accent,var(--gold));margin-right:.5rem}
-.life-card .tagrow{margin-top:1.4rem}
-.life-text p{color:var(--text-soft)}
-.life-text p:last-child{margin-bottom:0}
 .life-media{display:grid;gap:1rem;align-content:center;min-width:0}
 .life-media figure{
   margin:0;position:relative;border-radius:var(--r-md);overflow:hidden;
@@ -392,11 +386,13 @@ body{overflow-y:scroll}
 /* breadcrumb: linux path */
 
 /* directory tree lines in sidebar */
-.side ul::before{
-  content:"";position:absolute;left:0;top:.3rem;bottom:.9rem;width:1px;
+.side li{position:relative}
+.side li::after{
+  content:"";position:absolute;left:-1.05rem;top:-.2rem;bottom:0;width:1px;
   background:var(--line-strong);
 }
-.side li{position:relative}
+.side li:first-child::after{top:.3rem}
+.side li:last-child::after{bottom:50%}
 .side li::before{
   content:"";position:absolute;left:-1.05rem;top:50%;width:.75rem;height:1px;
   background:var(--line-strong);
@@ -728,19 +724,15 @@ body{overflow-y:scroll}
   .panel-head-carousel button{width:44px;height:44px;font-size:.8rem}
   .panel-head-carousel .logo-viewport{inset:.75rem .75rem 1.5rem}
   .card{padding:1.25rem;min-width:0;border-radius:var(--r-md)}
-  .card h3{font-size:1.2rem;line-height:1.35;margin-bottom:.4rem}
+  .card > h3,.card > h4,.life-text > h3{font-size:1.2rem}
   .card .meta{gap:.4rem .9rem;margin:.6rem 0 1.05rem;font-size:.875rem;line-height:1.5}
   .card .meta > span{max-width:100%;min-width:0;overflow-wrap:anywhere}
   .card .meta i{margin-right:.3rem}
   .card .meta a{display:inline-block;padding:.2rem 0}
   .card ul li{margin-bottom:.6rem}
   .card .tagrow{gap:.55rem;margin-top:1.4rem}
-  .card .proj-links{gap:.65rem 1rem;padding-top:.25rem}
-  .life-card h3{margin-bottom:1rem}
-  .card p:last-child{margin-bottom:0}
-  .proj p,.card .org{font-size:1rem;line-height:1.7}
-  .proj h4{font-size:1.15rem;line-height:1.4}
-  .proj-links a{min-height:44px;padding:.4rem 0;font-size:.95rem}
+  .card .card-links{gap:.65rem 1rem;padding-top:.25rem}
+  .card-links a{min-height:44px;padding:.4rem 0;font-size:.95rem}
   .eyebrow{font-size:.8rem}
   .terminal{min-width:0}
   .term-bar .term-title{min-width:0;overflow-wrap:anywhere}
