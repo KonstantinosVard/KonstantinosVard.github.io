@@ -160,8 +160,9 @@ main{position:relative;z-index:1}
 .card ul li{margin-bottom:.45rem}
 .card ul li::marker{color:var(--gold-dim)}
 .card .thesis-intro{margin-bottom:.3rem}
-.academic-highlights{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.academic-highlights{padding-top:1rem;border-top:1px solid var(--line)}
 .academic-highlights h4{font-size:1rem;margin-bottom:.45rem}
+.card .academic-highlights ul{margin-top:1rem}
 .academic-highlights p{margin:0;color:var(--text-soft)}
 .tagrow{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem}
 .tag{

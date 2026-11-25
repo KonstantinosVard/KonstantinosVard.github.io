@@ -249,8 +249,8 @@ export const PORTFOLIO_DOCS = [
       What medals or championships has he won? Did he go to the world championships? Rowing career.
     `,
     answer: [
-      "He started rowing at 12, following his father Thomas Vardakas, and competed for about a decade. His listed Greek National Championship results are 14 gold, 6 silver, and 2 bronze medals (2011–2022), alongside Balkan medals and 4th place at the 2015 World Rowing Championships in Rio.\n→ cd life/rowing",
-      "A decade of competitive rowing: 14 Greek national golds, 6 silvers, and 2 bronzes, Balkan Championship podiums, and 4th place at the 2015 Worlds. His father Thomas was also a competitive rower. The full results and World Rowing profile are on the site.\n→ cd life/rowing"
+      "He started rowing at 12, following his father Thomas Vardakas, and competed for about a decade. His listed Greek National Championship results are 17 gold, 6 silver, and 2 bronze medals (2011–2022), alongside Balkan medals and 4th place at the 2015 World Rowing Championships in Rio.\n→ cd life/rowing",
+      "A decade of competitive rowing: 17 Greek national golds, 6 silvers, and 2 bronzes, Balkan Championship podiums, and 4th place at the 2015 Worlds. His father Thomas was also a competitive rower. The full results and World Rowing profile are on the site.\n→ cd life/rowing"
     ]
   },
   {
