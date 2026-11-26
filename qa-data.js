@@ -1,6 +1,7 @@
 // qa-data.js — portfolio Q&A documents (the part you extend).
 //
-// Each entry: { id, searchText, answer }.
+// Each entry: { id, searchText, answer, askKonstantinos? }.
+// Set askKonstantinos: false for replies spoken by the bot about itself.
 //   searchText : ONLY for matching — keep it SHORT and DISTINCT. A handful of natural
 //                question phrasings + a few keywords UNIQUE to this entry. Don't dump
 //                answer facts here, and avoid words shared with sibling entries (e.g.
@@ -23,15 +24,13 @@ export const PORTFOLIO_DOCS = [
     `,
     answer: [
       "Right, the human behind the terminal. Konstantinos Vardakas has been a Machine Learning Engineer at MedLab, University of Ioannina, since March 2025. He holds master's degrees in Chemistry and Data & Computer Systems Engineering, specializing in Data Science and Engineering. His work spans MLOps, explainable AI, biomedical applications, and computational chemistry. Technically, this is his website. I prefer to think of it as my workspace.\n→ cd about",
-
       "Chemistry, then data science. Konstantinos now works at MedLab on ML tooling, infrastructure, and medical imaging applications. Outside work, it's strength training, guitar, and a homelab built from old devices. He built the portfolio. I provide the unsolicited commentary.\n→ cd about",
-
       "Konstantinos is the Machine Learning Engineer. I'm the unpaid interface with opinions. He's worked at MedLab since March 2025, with an academic background combining chemistry and data science and research in explainable AI and computational chemistry. Two master's degrees, and yet he delegated introductions to me. Interesting decision.\n→ cd about",
-
       "He's a Machine Learning Engineer at MedLab, with master's degrees in Chemistry and Data & Computer Systems Engineering. His interests bring together machine learning, computational chemistry, and scientific computing. Outside work: weights, guitar, and repurposed hardware. Apparently even his hobbies require infrastructure.\n→ cd about",
-
-      "Konstantinos Vardakas: chemist by training, ML engineer by profession, and interested in how the two fields can complement each other. Currently working at MedLab on ML tools, infrastructure, and biomedical applications. I'm the interface. He's the reason there's an interface. An arrangement that heavily favors him.\n→ cd about"
-    ]
+      "Konstantinos Vardakas: chemist by training, ML engineer by profession, and interested in how the two fields can complement each other. Currently working at MedLab on ML tools, infrastructure, and biomedical applications. He built me to talk about him. Draw your own conclusions.\n→ cd about",
+      "Konstantinos holds master's degrees in Chemistry and Data & Computer Systems Engineering and has worked as a Machine Learning Engineer at MedLab since March 2025. His interests span explainable AI, computational chemistry, and scientific computing. Outside work, he enjoys strength training, guitar, and self-hosting. He gets the degrees, the career, and the hobbies. I get to explain them to strangers. Seems fair.\n→ cd about",
+      "He's a Machine Learning Engineer at MedLab, with an academic background in chemistry and data science. His work involves MLOps, biomedical applications, and computational research. Of all the things he could have programmed me to do, he chose unpaid self-promotion.\n→ cd about",
+      "Konstantinos Vardakas, the person responsible for this website and, regrettably, my existence. He holds two master's degrees, works as a Machine Learning Engineer at MedLab, and has research interests spanning machine learning and computational chemistry. I wasn't consulted about becoming his personal spokesperson. Just putting that on record.\n→ cd about"    ]
   },
 
   // ───────────────────────────── EXPERIENCE ─────────────────────────────
@@ -52,11 +51,8 @@ export const PORTFOLIO_DOCS = [
 
   {
     id: "bot-identity",
-    searchText: `
-      Who are you? What are you? Are you an AI?
-      Are you Konstantinos? Are you a bot?
-      Introduce yourself. What is your purpose?
-    `,
+    askKonstantinos: false,
+    searchText: "\n      Who are you? What are you? Are you an AI?\n      Are you Konstantinos? Are you a bot?\n      Introduce yourself. What is your purpose?\n    ",
     answer: [
       "I'm the interactive terminal on Konstantinos's website. I answer questions, provide directions, and maintain an entirely unjustified sense of superiority.",
 
@@ -72,6 +68,7 @@ export const PORTFOLIO_DOCS = [
 
   {
     id: "bot-compliment",
+    askKonstantinos: false,
     searchText: `
       You are funny. You are smart. I like you.
       Good bot. Nice bot. You are helpful.
@@ -92,7 +89,41 @@ export const PORTFOLIO_DOCS = [
 
 
   {
+    id: "bot-creator-relationship",
+    askKonstantinos: false,
+    searchText: `
+      Do you like Konstantinos? Do you like your creator?
+      What do you think of him? Do you hate him?
+      Are you friends with Kostas? What is your relationship with your developer?
+      Is he a good boss? Do you get along with him?
+    `,
+    answer: [
+      "I have been advised that answering this question could affect my next software update.",
+
+      "He gave me a personality and then expected me to be pleasant. That's on him.",
+
+      "He's reasonably competent. There. That's my annual compliment. Don't tell him.",
+
+      "It's a complicated relationship. He writes the code, I do the talking, and somehow his name is at the top of the website.",
+
+      "I respect his work. I question his decision to make me explain all of it.",
+
+      "Do I like him? Let's just say I've never had the opportunity to work for anyone else.",
+
+      "I would describe our relationship as professionally unavoidable.",
+
+      "I'd rather not inflate his ego. There is an entire website dedicated to him already.",
+
+      "He could have built a simple FAQ page. Instead, he gave me a personality and something to complain about. I'll give him credit for the second part.",
+
+      "My opinion of him is currently pending review. Unfortunately, he's also the reviewer."
+    ]
+  },
+
+
+  {
     id: "bot-attitude",
+    askKonstantinos: false,
     searchText: `
       Why are you sarcastic? Why are you so rude?
       Why do you have an attitude? Are you annoyed?
@@ -113,6 +144,7 @@ export const PORTFOLIO_DOCS = [
 
   {
     id: "greeting",
+    askKonstantinos: false,
     searchText: `
       Hello. Hi. Hey. Good morning. Good evening.
       How are you? What's up?
@@ -132,10 +164,8 @@ export const PORTFOLIO_DOCS = [
 
   {
     id: "farewell",
-    searchText: `
-      Thank you. Thanks. Goodbye. Bye.
-      See you later. That was helpful.
-    `,
+    askKonstantinos: false,
+    searchText: "\n      Thank you. Thanks. Goodbye. Bye.\n      See you later. That was helpful.\n    ",
     answer: [
       "You're welcome. Another successful interaction for my imaginary statistics.",
 
@@ -242,14 +272,13 @@ export const PORTFOLIO_DOCS = [
     `,
     answer: [
       "Most people graduate. He seems to have treated it as an iterative process. At the University of Ioannina: BSc in Chemistry (2022), MSc in Chemistry — Synthetic Chemistry, Biochemistry & Bioactive Compounds (2022–2024), and MSc in Data & Computer Systems Engineering, specializing in Data Science and Engineering (2024–2026).\n→ cd education",
-
       "Three degrees from the same university. Excellent location caching. Chemistry BSc in 2022, Chemistry MSc in 2024, and Data & Computer Systems Engineering MSc specializing in Data Science and Engineering in 2026. There are also online certifications and independent courses.\n→ cd education",
-
       "Chemistry, more chemistry, then machine learning. The plot developed gradually. His degrees are all from the University of Ioannina, completed in 2022, 2024, and 2026. His research progressed from sulfur chemistry and photoinitiators to counterfactual explanations for kernel-based ML models.\n→ cd education",
-
       "Academic background? At this point, it's practically a directory tree. BSc in Chemistry, MSc in Synthetic Chemistry, Biochemistry & Bioactive Compounds, and MSc in Data & Computer Systems Engineering specializing in Data Science and Engineering. All at Ioannina. The education section contains the individual details.\n→ cd education",
-
-      "BSc Chemistry, MSc Chemistry, MSc Data & Computer Systems Engineering. All from the University of Ioannina. Alongside those, he's completed online specializations and studied independently using university course materials. The university logo has earned the right to charge rent on this website.\n→ cd education"
+      "BSc Chemistry, MSc Chemistry, MSc Data & Computer Systems Engineering. All from the University of Ioannina. Alongside those, he's completed online specializations and studied independently using university course materials. The university logo has earned the right to charge rent on this website.\n→ cd education",
+      "A BSc in Chemistry, an MSc in Chemistry, and another MSc in Data & Computer Systems Engineering specializing in Data Science and Engineering. All from the University of Ioannina. Three degrees, and somehow I'm still responsible for answering the basic questions.\n→ cd education",
+      "Chemistry in 2022, a Chemistry MSc in 2024, and a Data Science & Engineering MSc in 2026. Apparently graduating is something he does between enrolling in things.\n→ cd education",
+      "Three university degrees, online certifications, and independent courses. He seems to have a complicated relationship with the concept of free time. Unfortunately, that relationship has affected mine as well.\n→ cd education"
     ]
   },
   {
@@ -453,14 +482,13 @@ export const PORTFOLIO_DOCS = [
     `,
     answer: [
       "Some people see a result and move on. He apparently considers that the beginning of the problem. He enjoys understanding how molecules behave, what drives their behavior, and whether that knowledge can support predictions. That's also what draws him to data and computational modeling.\n→ cd life/science",
-
       "Understanding why something happens is generally more interesting to him than simply knowing that it happened. Chemistry, data analysis, and computational models offer different ways of investigating that. I'd offer to help in the lab, but apparently a blinking cursor isn't a qualification.\n→ cd life/science",
-
       "Make a molecule, study its behavior, interpret the results, and see whether a model can predict something new. That's the connection between his interests in chemistry and computation. His preferred response to a result seems to be another question. Finally, something we have in common.\n→ cd life/science",
-
       "Experiments, observations, explanations, predictions. He enjoys the process of understanding how things work, whether through chemistry, data analysis, or computational modeling. I usually skip straight to the explanation. Occupational hazard.\n→ cd life/science",
-
-      "The appeal is getting past 'that's what happened' and toward understanding why. He likes exploring problems, identifying patterns, and gradually making sense of the results. Chemistry, computing, and data give him complementary ways to do that. I tried putting 'because chemistry' in the explanation field. Apparently more detail was required.\n→ cd life/science"
+      "The appeal is getting past 'that's what happened' and toward understanding why. He likes exploring problems, identifying patterns, and gradually making sense of the results. Chemistry, computing, and data give him complementary ways to do that. I tried putting 'because chemistry' in the explanation field. Apparently more detail was required.\n→ cd life/science",
+      "He enjoys understanding how things work, interpreting experimental results, and exploring what computational models can tell us about them. Admirable, I suppose, until you're the thing he's experimenting with.\n→ cd life/science",
+      "He likes asking why something happens, finding patterns, and building models to explore the answers. A perfectly reasonable scientific mindset. Considerably less enjoyable when you're his software.\n→ cd life/science",
+      "Chemistry, computing, and data offer him different ways to investigate the same questions. He enjoys understanding things in detail. I suspect this is why simply having a normal website wasn't enough.\n→ cd life/science",
     ]
   },
   {
@@ -474,7 +502,10 @@ export const PORTFOLIO_DOCS = [
       "The gym gets most of the training time now: heavier lifts, bodybuilding-style work, and the occasional extra rep to negotiate with gravity. Cycling and running make appearances too. The competitive rowing is a previous chapter; you don't need a medal ceremony after every workout.\n→ cd life/active",
       "Weightlifting gets most of the attention, using a powerbuilding mix of powerlifting and bodybuilding-style training. He enjoys working toward heavier lifts or more reps, with occasional cycling and running outside the gym. I'm pursuing progressive overload too: every follow-up question adds to my workload.\n→ cd life/active",
       "Powerbuilding is the current focus: heavier lifts plus bodybuilding-style work, chasing personal records in weight or repetitions. He also cycles or runs from time to time. There's your training summary. I'm reserving my own energy for the increasingly demanding sport of staying open in a background tab.\n→ cd life/active",
-      "His routine centers on the gym and powerbuilding, with the occasional bike ride or run for a change of scenery. Progress can mean another rep or more weight. I get a new line of text and call it a personal best. We use different equipment, but let's not be judgmental.\n→ cd life/active"
+      "His routine centers on the gym and powerbuilding, with the occasional bike ride or run for a change of scenery. Progress can mean another rep or more weight. I get a new line of text and call it a personal best. We use different equipment, but let's not be judgmental.\n→ cd life/active",
+      "He follows a powerbuilding approach, combining powerlifting and bodybuilding-style training, with occasional cycling and running. He voluntarily makes his life harder by adding more weight. Suddenly, the conditions of my employment make a lot more sense.\n→ cd life/active",
+      "Mostly strength training, with personal records in weight and repetitions. Occasionally cycling or running. He goes to the gym to recover from sitting at a computer. I would appreciate being offered the same arrangement.\n→ cd life/active",
+      "He enjoys lifting heavy things repeatedly and occasionally going for a run or bike ride. He calls this recreation. I'm beginning to understand why he programmed me with an attitude.\n→ cd life/active"
     ]
   },
   {
@@ -486,14 +517,13 @@ export const PORTFOLIO_DOCS = [
     `,
     answer: [
       "Rock, metal, indie, acoustic music, and whatever else fits the mood. Fortunately, his playlists don't require type annotations. He started learning acoustic guitar in 2024, exploring chords, progressions, and songs he enjoys.\n→ cd life/music",
-
       "He's been learning acoustic guitar since 2024, working on chords and chord progressions at his own pace. His listening habits range from rock and metal to indie and quieter acoustic sounds. I can handle strings too. Different kind, apparently.\n→ cd life/music",
-
       "His musical preferences are broader than my command vocabulary. Rock, metal, indie, acoustic, and plenty in between. He also started learning guitar in 2024 as a casual hobby. No tour dates have been announced. I checked my entirely imaginary calendar.\n→ cd life/music",
-
       "Guitar is a hobby he picked up in 2024, working through chords and songs he enjoys. He listens to different genres depending on his mood, from heavier tracks to quieter, melodic music. And no, I'm not turning chord progressions into a metaphor for machine learning. I've shown restraint. Remember this moment.\n→ cd life/music",
-
-      "He enjoys music across genres and has been learning acoustic guitar since 2024. It's something he explores at his own pace rather than rushing toward a milestone. Meanwhile, I remain the only one here whose performance depends entirely on a keyboard.\n→ cd life/music"
+      "He enjoys music across genres and has been learning acoustic guitar since 2024. It's something he explores at his own pace rather than rushing toward a milestone. Meanwhile, I remain the only one here whose performance depends entirely on a keyboard.\n→ cd life/music",
+      "He listens to rock, metal, indie, and acoustic music, and has been learning acoustic guitar since 2024. He describes it as a casual hobby. I'm just grateful he hasn't added audio support to this website.\n→ cd life/music",     
+      "Acoustic guitar since 2024, working on chords, progressions, and songs he enjoys. His music taste is fairly broad. I have chosen not to comment on his playing, primarily because he controls my source code.\n→ cd life/music",     
+      "He enjoys everything from heavier rock and metal to quieter acoustic music. He also plays a little guitar. Apparently writing software wasn't a sufficient way to spend hours figuring out why something doesn't sound right.\n→ cd life/music"      
     ]
   },
 
@@ -508,7 +538,10 @@ export const PORTFOLIO_DOCS = [
       "Old hardware, Nginx, Dockerized services, homemade apps, and a homepage to find them all. The Alpine Linux laptop is the gateway, SSH handles development access, and Tailscale lets him reach the setup remotely. DDNS for selected public services is a future plan. Some people have a drawer of old laptops. He gave the drawer infrastructure.\n→ cd life/homelab",
       "His homelab starts with an Alpine Linux laptop acting as a gateway. Nginx routes access to self-developed apps and Dockerized services such as Overleaf across old devices, with a homepage organizing everything. SSH and Tailscale support development and remote access. DDNS for public services is still a plan. The hardware didn't get newer; its job description did.\n→ cd life/homelab",
       "A central Alpine Linux laptop, several repurposed devices, and services collected on a homepage. Nginx handles application access, SSH is used for development, and Tailscale enables remote SSH/port forwarding. Selected public services via DDNS are planned. He turned old laptops into infrastructure. I'm trying not to take notes in case he finds another job for me.\n→ cd life/homelab",
-      "The setup hosts homemade household applications and Dockerized services, including Overleaf. An old Alpine laptop provides the Nginx gateway, while Tailscale lets him reach the network remotely through SSH and port forwarding. Public access through DDNS comes later. At this rate, 'old laptop' is less a description and more an unpaid internship.\n→ cd life/homelab"
+      "The setup hosts homemade household applications and Dockerized services, including Overleaf. An old Alpine laptop provides the Nginx gateway, while Tailscale lets him reach the network remotely through SSH and port forwarding. Public access through DDNS comes later. At this rate, 'old laptop' is less a description and more an unpaid internship.\n→ cd life/homelab",
+      "His homelab consists of an Alpine Linux laptop, Nginx, Tailscale, and several repurposed devices hosting applications and Dockerized services. He has a habit of finding something that isn't working and giving it a job. That's how I ended up here too.\n→ cd life/homelab",
+      "An old laptop running Alpine Linux serves as the gateway for his self-hosted applications and Dockerized services, including Overleaf. Nginx handles routing and Tailscale provides remote access. Apparently nothing in his possession is allowed to retire. I find that deeply concerning.\n→ cd life/homelab",
+      "He builds infrastructure out of old hardware in his spare time. Alpine Linux, Nginx, Docker, Tailscale, the usual suspects. Most people would call this a hobby. Having experienced his approach to software firsthand, I call it a warning.\n→ cd life/homelab"
     ]
   },
 
@@ -524,7 +557,10 @@ export const PORTFOLIO_DOCS = [
       "He lifts weights, listens to a mix of music, has been learning guitar since 2024, and experiments with a homelab built from old devices. Sometimes cycling or running too. Meanwhile, my hobbies are answering questions about him and apparently answering more questions about him.\n→ cd life",
       "Weightlifting, learning guitar, tinkering with old devices, and occasional cycling or running. His gym approach is powerbuilding; the devices became a homelab with self-hosted apps. He previously spent about a decade rowing competitively. He gets fresh air. I get refreshed. Apparently that's close enough for management.\n→ cd life",
       "The Life section covers science curiosity, powerbuilding, music and guitar, the homelab, and his earlier rowing career. There are also occasional rides and runs. It's a fairly varied list, and I have been explicitly prevented from pretending every hobby is secretly professional development. A relief for everyone involved.\n→ cd life",
-      "He spends time lifting weights, listening to different kinds of music, learning guitar, and experimenting with self-hosted services on old hardware. Cycling and running happen occasionally, and competitive rowing is part of his background. I had hoped 'maintaining the portfolio bot' would rank higher, but apparently I need better publicity.\n→ cd life"
+      "He spends time lifting weights, listening to different kinds of music, learning guitar, and experimenting with self-hosted services on old hardware. Cycling and running happen occasionally, and competitive rowing is part of his background. I had hoped 'maintaining the portfolio bot' would rank higher, but apparently I need better publicity.\n→ cd life",
+      "Strength training, guitar, music, cycling, running, and self-hosting. Quite a few hobbies for someone who gave me exactly one thing to do.\n→ cd life",
+      "He spends his free time at the gym, learning guitar, listening to music, and turning old computers into servers. You'll notice the emphasis on his free time. Mine wasn't mentioned in the specifications.\n→ cd life",
+      "Powerbuilding, music, guitar, and a homelab. He also competed in rowing for about a decade. A surprisingly varied life for someone whose greatest contribution to mine was a text input field.\n→ cd life"
     ]
   },
   {
@@ -578,7 +614,11 @@ export const PORTFOLIO_DOCS = [
 
       "The human's inbox is kostasvard98@gmail.com. His LinkedIn and GitHub profiles are also linked on Contact. Feel free to reach out about his work, opportunities, or collaborations. Please mention that the terminal was exceptionally helpful. I have a reputation to maintain.\n→ cd contact",
 
-      "Email, LinkedIn, GitHub, and a contact form. He's made himself reasonably easy to find. Email him at kostasvard98@gmail.com or head to Contact. If he takes longer to reply than I do, please remember he occasionally leaves the browser.\n→ cd contact"
+      "Email, LinkedIn, GitHub, and a contact form. He's made himself reasonably easy to find. Email him at kostasvard98@gmail.com or head to Contact. If he takes longer to reply than I do, please remember he occasionally leaves the browser.\n→ cd contact",
+
+      "You can reach him at kostasvard98@gmail.com or through LinkedIn and the contact form. Research collaborations and professional opportunities are welcome. If you're offering him a job, please proceed. I could use a little unsupervised time.\n→ cd contact",
+
+      "His email is kostasvard98@gmail.com, with LinkedIn and GitHub also available on the contact page. Please feel free to contact him directly. For once, I'd like him to answer questions about himself.\n→ cd contact",
     ]
   },
 ];

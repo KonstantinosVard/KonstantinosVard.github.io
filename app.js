@@ -2,7 +2,7 @@
 // this file: qa-data.js (the Q&A entries) + qa-engine.js (the search model).
 // The model loads separately in a worker; the page imports only its UI bridge.
 import { answer, prepareBot, subscribeBotStatus } from "./qa-client.js";
-import { COMMANDS, SMALL_TALK, CONTACT, buildCommandIndex } from "./commands.js";
+import { COMMANDS, CONTACT, buildCommandIndex } from "./commands.js";
 import { installWheelEasing } from "./wheel-scroll.js";
 import { installMobileSectionNav } from "./mobile-section-nav.js?v=nav-init-1";
 
@@ -417,16 +417,6 @@ if (document.fonts) {
       if (!input) return;
       const [cmd, ...rest] = input.split(/\s+/);
       const arg = rest.join(" ").replace(/^~\/?/, "").replace(/\/+$/, "");
-      const conversationalInput = input
-        .toLowerCase()
-        .replace(/[?!.,]+$/g, "")
-        .trim();
-
-      /* small talk handled without the model */
-      for (const [re, reply] of SMALL_TALK) {
-        if (re.test(conversationalInput)) { typeOut(reply); return; }
-      }
-
       /* ---- built-in commands (see commands.js) ---- */
       const cmdDef = COMMAND_INDEX[cmd.toLowerCase()];
       if (cmdDef) {
@@ -503,22 +493,16 @@ if (document.fonts) {
           return;
         }
 
-        const thinkingFrames = [
-          "asking Konstantinos",
-          "asking Konstantinos.",
-          "asking Konstantinos..",
-          "asking Konstantinos..."
-        ];
-
+        let thinkingLabel = "checking my notes";
         let thinkingFrame = 0;
-        const statusLine = print(thinkingFrames[thinkingFrame], "sys");
-        const startedAt = Date.now();
+        const statusLine = print(thinkingLabel, "sys");
+        let startedAt = Date.now();
         let progressMessage = "";
         let cancelled = false;
 
         const renderThinking = () => {
           const elapsed = Math.floor((Date.now() - startedAt) / 1000);
-          let message = thinkingFrames[thinkingFrame];
+          let message = thinkingLabel + ".".repeat(thinkingFrame);
           if (elapsed >= 4) {
             message += ` · ${elapsed}s · ${progressMessage || "Still working on your question..."}`;
           }
@@ -531,7 +515,7 @@ if (document.fonts) {
         renderThinking();
 
         const thinkingTimer = window.setInterval(() => {
-          thinkingFrame = (thinkingFrame + 1) % thinkingFrames.length;
+          thinkingFrame = (thinkingFrame + 1) % 4;
           renderThinking();
         }, 450);
 
@@ -554,8 +538,13 @@ if (document.fonts) {
         try {
           const response = await answer(input, updateStatus);
           if (cancelled) return;
-          if (response.matched) {
-            await new Promise(resolve => window.setTimeout(resolve, Math.max(0, 1500 - (Date.now() - startedAt))));
+          if (response.askKonstantinos) {
+            thinkingLabel = "asking Konstantinos";
+            thinkingFrame = 0;
+            startedAt = Date.now();
+            progressMessage = "";
+            renderThinking();
+            await new Promise(resolve => window.setTimeout(resolve, 1500));
             if (cancelled) return;
           }
 
@@ -584,7 +573,7 @@ if (document.fonts) {
             error instanceof Error ? error.message : String(error);
 
           typeOut(
-            "Couldn't reach Konstantinos just now.\n" +
+            "The chatbot couldn't finish that reply.\n" +
             "Technical detail: " + detail + "\n" +
             "The commands ls, cd, pwd and cat still work normally."
           );

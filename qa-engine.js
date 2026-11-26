@@ -33,13 +33,13 @@ const INDEX_BATCH_SIZE = 4;
 
 // Shown when a question is off-topic (nothing about Konstantinos matched well).
 const OFF_TOPIC = [
-  "Konstantinos doesn't know the answer to that one — he only briefed me on his own life.",
-  "No way I'm asking him that. Try something about his work, studies, projects, or rowing.",
-  "He's heads-down on a model right now — can't interrupt him for that.\nAsk me about his job, education, projects, or hobbies instead.",
-  "I'd rather not bug Konstantinos with that one. I only field questions about him —\ntry his MedLab work, chemistry research, education, projects, or life.",
-  "That's outside what he told me. I'm strictly a Konstantinos-only assistant.\nType 'help' for the things I can actually answer.",
-  "Hmm, he didn't prep me for that. I can talk about his career, degrees, projects, sports, or guitar though.",
-  "Asked him — he just gave me a blank stare. Let's stick to questions about Konstantinos."
+  { text: "Konstantinos doesn't know the answer to that one — he only briefed me on his own life.", askKonstantinos: false },
+  { text: "No way I'm asking him that. Try something about his work, studies, projects, or rowing.", askKonstantinos: false },
+  { text: "He's heads-down on a model right now — can't interrupt him for that.\nAsk me about his job, education, projects, or hobbies instead.", askKonstantinos: false },
+  { text: "I'd rather not bug Konstantinos with that one. I only field questions about him —\ntry his MedLab work, chemistry research, education, projects, or life.", askKonstantinos: false },
+  { text: "That's outside what he told me. I'm strictly a Konstantinos-only assistant.\nType 'help' for the things I can actually answer.", askKonstantinos: false },
+  { text: "Hmm, he didn't prep me for that. I can talk about his career, degrees, projects, sports, or guitar though.", askKonstantinos: false },
+  { text: "Asked him — he just gave me a blank stare. Let's stick to questions about Konstantinos.", askKonstantinos: true }
 ];
 
 let semanticIndexPromise = null;
@@ -148,12 +148,31 @@ export function getSemanticIndex(onProgress) {
   return semanticIndexPromise;
 }
 
+function pickReply(doc) {
+  const reply = doc.answer;
+  const text = Array.isArray(reply)
+    ? reply[Math.floor(Math.random() * reply.length)]
+    : reply;
+  return { text, matched: true, askKonstantinos: doc.askKonstantinos !== false };
+}
+
+function normalizePhrase(text) {
+  return text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim();
+}
+
 export async function answer(question, onProgress = () => {}) {
   const normalizedQuestion = question.trim().slice(0, 300);
-  if (!normalizedQuestion) return { text: "Ask me something about Konstantinos.", matched: false };
+  if (!normalizedQuestion) return { text: "Ask me something about Konstantinos.", matched: false, askKonstantinos: false };
 
   try {
     const { extractor, vectors } = await getSemanticIndex(onProgress);
+    // Short conversational phrases are easily confused by semantic similarity.
+    // Use the authored examples, while retaining the same randomized reply pool.
+    const phrase = normalizePhrase(normalizedQuestion);
+    const directReply = phrase && PORTFOLIO_DOCS.find(doc => doc.askKonstantinos === false &&
+      doc.searchText.split(/[.!?\n]+/).some(example => normalizePhrase(example) === phrase));
+    if (directReply) return pickReply(directReply);
+
     onProgress("Understanding your question...");
     await allowBrowserPaint();
 
@@ -176,15 +195,10 @@ export async function answer(question, onProgress = () => {}) {
     }
 
     if (bestIndex === -1 || bestScore < CONFIDENCE_THRESHOLD) {
-      return { text: OFF_TOPIC[Math.floor(Math.random() * OFF_TOPIC.length)], matched: false };
+      return { ...OFF_TOPIC[Math.floor(Math.random() * OFF_TOPIC.length)], matched: false };
     }
 
-    // an entry's `answer` may be a single string or an array of variants — pick one.
-    const reply = PORTFOLIO_DOCS[bestIndex].answer;
-    const text = Array.isArray(reply)
-      ? reply[Math.floor(Math.random() * reply.length)]
-      : reply;
-    return { text, matched: true };
+    return pickReply(PORTFOLIO_DOCS[bestIndex]);
   } finally {
     // progress callbacks are per-call; don't keep a stale terminal listener around.
     semanticProgressListener = null;

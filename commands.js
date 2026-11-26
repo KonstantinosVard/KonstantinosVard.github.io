@@ -126,16 +126,6 @@ export const COMMANDS = {
     run: ({ args }) => args.join(" ")
   },
 
-  hello: {
-    aliases: ["hi", "hey"],
-    run: () => "hey! ask me anything about Konstantinos — try 'what does he do at MedLab?'"
-  },
-
-  thanks: {
-    aliases: ["thank"],
-    run: () => "anytime. finally, a question I can answer without checking my notes."
-  },
-
   /* ---------- a few more, in the same spirit ---------- */
 
   date: {
@@ -204,14 +194,6 @@ export const COMMANDS = {
     run: () => "a tiny browser-only bot that lives on this page and only knows one topic: Konstantinos.\n(see 'whoami' for the full disclaimer.)"
   }
 };
-
-// Conversational one-liners handled WITHOUT the model. Each entry is a
-// [regex, reply]. Matched against the lowercased, punctuation-trimmed input.
-// Add small talk here; anything not matched falls through to the model.
-export const SMALL_TALK = [
-  [/^(what(?:'s| is) up|sup|how are you|how(?:'s| is) it going)$/,
-   "all good here — browsing ~/about and ready to answer questions about Konstantinos."]
-];
 
 // ---- help text, generated from the registry above ----
 function buildHelp() {
