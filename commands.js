@@ -90,12 +90,12 @@ export const COMMANDS = {
   },
 
   pwd: {
-    run: () => "/home/visitor/about-kostas"
+    run: () => "/home/visitor/about-Konstantinos"
   },
 
   whoami: {
     run: () =>
-      "visitor — using a browser-only semantic search assistant about Kostas." +
+      "visitor — using a browser-only semantic search assistant about Konstantinos." +
       "\nNo backend, API key, or server-side inference is used."
   },
 
@@ -111,7 +111,7 @@ export const COMMANDS = {
       return {
         text: hire
           ? "[sudo] permission granted."
-          : "visitor is not in the sudoers file. This incident will be reported (to Kostas).",
+          : "visitor is not in the sudoers file. This incident will be reported (to Konstantinos).",
         then: hire ? { type: "nav", id: "contact" } : null
       };
     }
@@ -128,12 +128,12 @@ export const COMMANDS = {
 
   hello: {
     aliases: ["hi", "hey"],
-    run: () => "hey! ask me anything about Kostas — try 'what does he do at MedLab?'"
+    run: () => "hey! ask me anything about Konstantinos — try 'what does he do at MedLab?'"
   },
 
   thanks: {
     aliases: ["thank"],
-    run: () => "anytime. he's the one who did all the work though."
+    run: () => "anytime. finally, a question I can answer without checking my notes."
   },
 
   /* ---------- a few more, in the same spirit ---------- */
@@ -143,7 +143,7 @@ export const COMMANDS = {
   },
 
   history: {
-    desc: "a very short version of Kostas' story",
+    desc: "a very short version of Konstantinos' story",
     run: () =>
       "Chemistry (BSc, 2022) → Synthetic Chemistry, Biochemistry & Bioactive Compounds (MSc, 2024)\n" +
       "→ Data Science & Engineering (MSc, 2026). Machine Learning Engineer at MedLab since March 2025."
@@ -160,7 +160,7 @@ export const COMMANDS = {
   },
 
   contact: {
-    desc: "how to reach Kostas",
+    desc: "how to reach Konstantinos",
     run: ({ contact }) => ({
       text: "email   : " + contact.email +
             "\nlinkedin: " + contact.linkedin +
@@ -174,14 +174,14 @@ export const COMMANDS = {
   man: {
     run: ({ arg }) =>
       arg
-        ? "No manual entry for " + arg + ". This terminal only documents one human: Kostas.\nTry 'help', or 'whoami'."
-        : "What manual page do you want? (there's really only one: 'man kostas')"
+        ? "No manual entry for " + arg + ". This terminal only documents one human: Konstantinos.\nTry 'help', or 'whoami'."
+        : "What manual page do you want? (there's really only one: 'man Konstantinos')"
   },
 
   rm: {
     run: ({ arg }) =>
       /-rf/.test(arg) || /\*/.test(arg)
-        ? "nice try. this filesystem is read-only — Kostas' achievements don't delete that easily."
+        ? "nice try. this filesystem is read-only — Konstantinos' achievements don't delete that easily."
         : "rm: cannot remove '" + (arg || "") + "': Permission denied (and rude)."
   },
 
@@ -192,16 +192,16 @@ export const COMMANDS = {
 
   ping: {
     run: ({ arg }) =>
-      "PING " + (arg || "kostas") + ": reply in <50ms — he's responsive. for real contact, type 'contact'."
+      "PING " + (arg || "Konstantinos") + ": reply in <50ms — he's responsive. for real contact, type 'contact'."
   },
 
   coffee: {
     aliases: ["tea"],
-    run: () => "brewing... ☕  fun fact: most of this portfolio was built on exactly this."
+    run: () => "brewing... ☕ I run in a browser, but I respect the ritual."
   },
 
   whoareyou: {
-    run: () => "a tiny browser-only bot that lives on this page and only knows one topic: Kostas.\n(see 'whoami' for the full disclaimer.)"
+    run: () => "a tiny browser-only bot that lives on this page and only knows one topic: Konstantinos.\n(see 'whoami' for the full disclaimer.)"
   }
 };
 
@@ -210,7 +210,7 @@ export const COMMANDS = {
 // Add small talk here; anything not matched falls through to the model.
 export const SMALL_TALK = [
   [/^(what(?:'s| is) up|sup|how are you|how(?:'s| is) it going)$/,
-   "all good here — browsing ~/about and ready to answer questions about Kostas."]
+   "all good here — browsing ~/about and ready to answer questions about Konstantinos."]
 ];
 
 // ---- help text, generated from the registry above ----
@@ -218,7 +218,7 @@ function buildHelp() {
   const lines = Object.entries(COMMANDS)
     .filter(([, c]) => c.desc)              // only documented commands
     .map(([name, c]) => "  " + name.padEnd(8) + "  " + c.desc);
-  return "ask anything about Kostas in plain words, or use:\n" + lines.join("\n");
+  return "ask anything about Konstantinos in plain words, or use:\n" + lines.join("\n");
 }
 
 // Build a name → command lookup that also includes aliases.

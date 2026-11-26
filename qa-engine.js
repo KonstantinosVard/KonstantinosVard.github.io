@@ -31,15 +31,13 @@ const MODEL_DTYPE = "int8";
 const CONFIDENCE_THRESHOLD = 0.28;
 const INDEX_BATCH_SIZE = 4;
 
-// Shown when a question is off-topic (nothing about Kostas matched well).
-// Picked at random — edit / add freely to taste. Keep the playful "asking
-// Konstantinos" framing consistent with the loading state.
+// Shown when a question is off-topic (nothing about Konstantinos matched well).
 const OFF_TOPIC = [
   "Konstantinos doesn't know the answer to that one — he only briefed me on his own life.",
   "No way I'm asking him that. Try something about his work, studies, projects, or rowing.",
   "He's heads-down on a model right now — can't interrupt him for that.\nAsk me about his job, education, projects, or hobbies instead.",
   "I'd rather not bug Konstantinos with that one. I only field questions about him —\ntry his MedLab work, chemistry research, education, projects, or life.",
-  "That's outside what he told me. I'm strictly a Kostas-only assistant.\nType 'help' for the things I can actually answer.",
+  "That's outside what he told me. I'm strictly a Konstantinos-only assistant.\nType 'help' for the things I can actually answer.",
   "Hmm, he didn't prep me for that. I can talk about his career, degrees, projects, sports, or guitar though.",
   "Asked him — he just gave me a blank stare. Let's stick to questions about Konstantinos."
 ];
