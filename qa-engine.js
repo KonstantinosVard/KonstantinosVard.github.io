@@ -148,10 +148,19 @@ export function getSemanticIndex(onProgress) {
   return semanticIndexPromise;
 }
 
+// Each pool advances independently and starts over when the page is reloaded.
+const replyPositions = new WeakMap();
+
+function nextReply(pool) {
+  const index = replyPositions.get(pool) ?? 0;
+  replyPositions.set(pool, (index + 1) % pool.length);
+  return pool[index];
+}
+
 function pickReply(doc) {
   const reply = doc.answer;
   const text = Array.isArray(reply)
-    ? reply[Math.floor(Math.random() * reply.length)]
+    ? nextReply(reply)
     : reply;
   return { text, matched: true, askKonstantinos: doc.askKonstantinos !== false };
 }
@@ -167,7 +176,7 @@ export async function answer(question, onProgress = () => {}) {
   try {
     const { extractor, vectors } = await getSemanticIndex(onProgress);
     // Short conversational phrases are easily confused by semantic similarity.
-    // Use the authored examples, while retaining the same randomized reply pool.
+    // Use the authored examples, sharing the topic's reply cycle.
     const phrase = normalizePhrase(normalizedQuestion);
     const directReply = phrase && PORTFOLIO_DOCS.find(doc => doc.askKonstantinos === false &&
       doc.searchText.split(/[.!?\n]+/).some(example => normalizePhrase(example) === phrase));
@@ -195,7 +204,7 @@ export async function answer(question, onProgress = () => {}) {
     }
 
     if (bestIndex === -1 || bestScore < CONFIDENCE_THRESHOLD) {
-      return { ...OFF_TOPIC[Math.floor(Math.random() * OFF_TOPIC.length)], matched: false };
+      return { ...nextReply(OFF_TOPIC), matched: false };
     }
 
     return pickReply(PORTFOLIO_DOCS[bestIndex]);
