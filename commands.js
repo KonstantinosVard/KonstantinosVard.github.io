@@ -37,7 +37,6 @@ export const CONTACT = {
 export const COMMANDS = {
   help: {
     // `help` is generated from this registry — see buildHelp() below.
-    desc: "show this help",
     run: () => buildHelp()
   },
 
@@ -91,12 +90,10 @@ export const COMMANDS = {
   },
 
   pwd: {
-    desc: "print working directory",
     run: () => "/home/visitor/about-kostas"
   },
 
   whoami: {
-    desc: "who is at this terminal",
     run: () =>
       "visitor — using a browser-only semantic search assistant about Kostas." +
       "\nNo backend, API key, or server-side inference is used."
@@ -126,7 +123,6 @@ export const COMMANDS = {
   },
 
   echo: {
-    desc: "echo back text",
     run: ({ args }) => args.join(" ")
   },
 
@@ -143,7 +139,6 @@ export const COMMANDS = {
   /* ---------- a few more, in the same spirit ---------- */
 
   date: {
-    desc: "show the current date & time",
     run: () => new Date().toString()
   },
 
@@ -151,15 +146,16 @@ export const COMMANDS = {
     desc: "a very short version of Kostas' story",
     run: () =>
       "Chemistry (BSc, 2022) → Synthetic Chemistry, Biochemistry & Bioactive Compounds (MSc, 2024)\n" +
-      "→ Data Science & Engineering (MSc, 2026). Now a Machine Learning Engineer at MedLab."
+      "→ Data Science & Engineering (MSc, 2026). Machine Learning Engineer at MedLab since March 2025."
   },
 
   skills: {
     desc: "the short stack",
     run: () =>
-      "languages : Python, TypeScript/JavaScript, C, C++, SQL\n" +
-      "ml/tools  : DVC, MLflow, PostgreSQL, MinIO, Keycloak, FastAPI, Docker\n" +
-      "science   : NMR, DFT, synthesis, kinetics\n" +
+      "research   : machine/deep learning, explainable AI, biomedical data analysis, computational chemistry\n" +
+      "ML & MLOps : PyTorch, TensorFlow, scikit-learn, MLflow, DVC, Docker\n" +
+      "systems    : FastAPI, PostgreSQL, MinIO, Keycloak, Linux, Nginx, SSH, Tailscale\n" +
+      "languages  : Python, SQL, C/C++, TypeScript/JavaScript\n" +
       "for the long version, just ask — e.g. 'what tools does he use?'"
   },
 
