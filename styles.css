@@ -214,7 +214,8 @@ main{position:relative;z-index:1}
 
 /* ============ Life ============ */
 .life-card{
-  display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,32%,300px);
+  --life-image-height:clamp(200px,52svh,340px);
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,34%,320px);
   gap:clamp(1.4rem,3.5vw,2.6rem);align-items:center;
 }
 #panel-rowing .life-card{--life-accent:hsl(45 85% 62%)}
@@ -224,32 +225,32 @@ main{position:relative;z-index:1}
 #panel-homelab .life-card{--life-accent:var(--gold-dim)}
 .life-card h3 i{color:var(--life-accent,var(--gold));margin-right:.5rem}
 @media (min-width:821px){
-  @container life-panel (min-width:721px){
+  @container life-panel (min-width:861px){
     .life-card.single-media{align-items:stretch;grid-template-rows:auto;row-gap:1rem}
     .life-card.single-media > .life-media{grid-column:2;grid-row:1 / -1;position:relative;container-type:size;min-height:0}
     .life-card.single-media .life-media figure{
       position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-      width:min(100cqw,calc(100cqh * var(--image-ratio)));
-      height:auto;aspect-ratio:var(--image-ratio);max-width:100%;
+      width:min(100cqw,calc(100cqh * var(--image-ratio)),calc(var(--life-image-height) * var(--image-ratio)));
     }
-    .life-card.single-media .life-media img{object-fit:contain}
   }
 }
 .life-media{display:grid;gap:1rem;align-content:center;min-width:0}
+.single-media > .life-media{grid-template-columns:minmax(0,1fr)}
 .life-media figure{
+  --image-ratio:calc(640 / 426);
   margin:0;position:relative;border-radius:var(--r-md);overflow:hidden;
-  border:1px solid var(--line);aspect-ratio:3/2;width:100%;
+  border:1px solid var(--line);aspect-ratio:var(--image-ratio);
+  width:min(100%,calc(var(--life-image-height) * var(--image-ratio)));justify-self:center;
   transition:border-color .7s ease;
 }
-.life-media figure.tall{--image-ratio:calc(2328 / 3279);aspect-ratio:3/4}
-.life-media figure.square{--image-ratio:calc(3000 / 3139);aspect-ratio:1/1}
+.life-media figure.tall{--image-ratio:calc(2328 / 3279)}
+.life-media figure.square{--image-ratio:calc(3000 / 3139)}
+.life-media figure.podium{--image-ratio:calc(1184 / 666)}
 .life-media figure.homelab-logo{
-  --image-ratio:calc(1940 / 2032);aspect-ratio:1940/2032;max-width:340px;justify-self:center;
-  padding:6%;background:#fff;
+  --image-ratio:calc(1940 / 2032);padding:12px;background:#fff;
 }
-.life-media figure.homelab-logo img{object-fit:contain}
-.life-media figure.guitar{--image-ratio:calc(1088 / 837);aspect-ratio:1088/837}
-.life-media img{width:100%;height:100%;object-fit:cover}
+.life-media figure.guitar{--image-ratio:calc(1088 / 837)}
+.life-media img{width:100%;height:100%;object-fit:contain}
 .life-media figure:hover{border-color:hsl(var(--gold-h) 40% 70% / .45)}
 
 .life-media figcaption{
@@ -318,23 +319,20 @@ main{position:relative;z-index:1}
 /* Stack the life card based on the panel's own width (container query),
    so the fix works regardless of whether the sidebar is present. */
 .panel{container:life-panel / inline-size}
-@container (max-width:720px){
+@container life-panel (max-width:860px){
   .life-card{grid-template-columns:1fr}
   .life-media{
     order:2;
-    grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),340px));
+    grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));
     justify-content:center;
   }
-  .life-media figure.tall,
-  .life-media figure.square{max-width:320px;justify-self:center}
+  #panel-rowing .life-media figure{width:100%}
 }
 /* Fallback for browsers without container query support */
 @supports not (container-type:inline-size){
   @media (max-width:1000px){
     .life-card{grid-template-columns:1fr}
     .life-media{order:2}
-    .life-media figure.tall,
-    .life-media figure.square{max-width:320px;justify-self:center}
   }
 }
 
