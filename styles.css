@@ -514,7 +514,7 @@ body{overflow-y:scroll}
 /* ============ terminal chatbot ============ */
 .terminal{
   position:relative;isolation:isolate;
-  display:flex;flex:none;flex-direction:column;height:420px;
+  display:flex;flex:none;flex-direction:column;height:450px;
   margin-top:clamp(1.2rem,2.5vh,2rem);
   background:hsl(var(--bg-h) 14% 4.5%);
   border:1px solid var(--line-strong);border-radius:var(--r-lg);
@@ -535,6 +535,9 @@ body{overflow-y:scroll}
   margin-left:.5rem;color:var(--text-mute);font-size:.78rem;letter-spacing:.03em;
 }
 .term-label{flex:1 1 24rem;min-width:0}
+.term-welcome{display:none;margin-bottom:1rem;font-size:.78rem;line-height:1.6;color:var(--text-mute)}
+.term-welcome strong{display:block;color:var(--gold);font-weight:500}
+.term-welcome span{display:block;margin-top:.2rem}
 .bot-status{flex:1 1 12rem;min-width:0;text-align:right;overflow-wrap:anywhere;font-size:.72rem;line-height:1.5;letter-spacing:0;color:var(--text-soft)}
 .bot-status[data-state="ready"]{color:var(--gold-dim)}
 .term-body{
@@ -745,6 +748,7 @@ body{overflow-y:scroll}
   .terminal{min-width:0}
   .term-bar .term-title{min-width:0;overflow-wrap:anywhere}
   .term-bar .term-label{display:none}
+  .term-welcome{display:block}
   .term-input-row .ps1{top:.2rem;font-size:.75rem}
   .term-input{min-height:44px;font-size:16px}
   .contact-field input,.contact-field textarea{font-size:16px}

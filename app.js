@@ -297,6 +297,7 @@ if (document.fonts) {
     const COMMAND_INDEX = buildCommandIndex();
 
     const termRow = document.getElementById("termRow");
+    const termWelcome = termBody.querySelector(".term-welcome");
     const terminal = document.getElementById("terminal");
     const termPrompt = termRow.querySelector(".ps1");
     function fitTerminalInput() {
@@ -625,6 +626,7 @@ if (document.fonts) {
       pendingConfirm = null;
       terminal.classList.remove("confirming");
       [...termBody.children].forEach(c => { if (c !== termRow) c.remove(); });
+      if (termWelcome) termBody.insertBefore(termWelcome, termRow);
       termInput.disabled = false;
       termRow.removeAttribute("aria-busy");
       termRow.style.opacity = "";
