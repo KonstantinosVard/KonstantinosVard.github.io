@@ -99,23 +99,14 @@ export const PORTFOLIO_DOCS = [
     `,
     answer: [
       "I have been advised that answering this question could affect my next software update.",
-
       "He gave me a personality and then expected me to be pleasant. That's on him.",
-
       "He's reasonably competent. There. That's my annual compliment. Don't tell him.",
-
       "It's a complicated relationship. He writes the code, I do the talking, and somehow his name is at the top of the website.",
-
       "I respect his work. I question his decision to make me explain all of it.",
-
       "Do I like him? Let's just say I've never had the opportunity to work for anyone else.",
-
       "I would describe our relationship as professionally unavoidable.",
-
       "I'd rather not inflate his ego. There is an entire website dedicated to him already.",
-
       "He could have built a simple FAQ page. Instead, he gave me a personality and something to complain about. I'll give him credit for the second part.",
-
       "My opinion of him is currently pending review. Unfortunately, he's also the reviewer."
     ]
   },
