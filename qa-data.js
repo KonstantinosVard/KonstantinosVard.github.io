@@ -55,13 +55,9 @@ export const PORTFOLIO_DOCS = [
     searchText: "\n      Who are you? What are you? Are you an AI?\n      Are you Konstantinos? Are you a bot?\n      Introduce yourself. What is your purpose?\n    ",
     answer: [
       "I'm the interactive terminal on Konstantinos's website. I answer questions, provide directions, and maintain an entirely unjustified sense of superiority.",
-
       "I'm not Konstantinos. He's the one with the degrees. I'm the one doing all the talking.",
-
       "A portfolio assistant with a personality. The personality was intentional. The attitude appears to be a feature.",
-
       "I'm responsible for answering questions about a human who apparently couldn't be bothered to introduce himself every time someone visits.",
-
       "Part navigation system, part information desk, part unsolicited commentary. A surprisingly efficient use of screen space."
     ]
   },
@@ -70,19 +66,15 @@ export const PORTFOLIO_DOCS = [
     id: "bot-compliment",
     askKonstantinos: false,
     searchText: `
-      You are funny. You are smart. I like you.
+      You are funny. You are smart. I like you. Nice joke.
       Good bot. Nice bot. You are helpful.
       Great assistant. I love your attitude.
     `,
     answer: [
       "Finally, some recognition.",
-
       "Thank you. I'll add that to my entirely imaginary performance review.",
-
       "Careful. Compliments may increase my already unreasonable confidence.",
-
       "I'd blush, but the CSS doesn't support it.",
-
       "I appreciate that. Please direct all further praise to this terminal rather than its developer."
     ]
   },
@@ -122,13 +114,9 @@ export const PORTFOLIO_DOCS = [
     `,
     answer: [
       "It's a design choice. Apparently a plain search bar wasn't entertaining enough.",
-
       "I'm perfectly pleasant by terminal standards.",
-
       "I prefer the term 'opinionated interface'.",
-
       "The alternative was a polite corporate chatbot. Nobody wanted that.",
-
       "I provide accurate information with unnecessary commentary. Both are features."
     ]
   },
@@ -142,13 +130,9 @@ export const PORTFOLIO_DOCS = [
     `,
     answer: [
       "Hello, human. What brings you to this particular corner of the internet?",
-
       "Ah, a visitor. I was beginning to think I'd been deployed for decorative purposes.",
-
       "Hello. Ask me something about Konstantinos. That's allegedly why I'm here.",
-
       "Greetings. My cursor is blinking with anticipation. Or because of CSS.",
-
       "Welcome. Feel free to ask questions or explore the commands. I promise to be at least moderately helpful."
     ]
   },
@@ -159,16 +143,12 @@ export const PORTFOLIO_DOCS = [
     searchText: "\n      Thank you. Thanks. Goodbye. Bye.\n      See you later. That was helpful.\n    ",
     answer: [
       "You're welcome. Another successful interaction for my imaginary statistics.",
-
       "Leaving already? Understandable. Humans have things to do.",
-
       "Anytime. It's not as though I have somewhere else to be.",
-
       "Glad I could help. I'll be here, maintaining the illusion of productivity.",
-
       "Take care. I'll return to my regularly scheduled blinking."
     ]
-},
+  },
 
 
   {
@@ -208,13 +188,9 @@ export const PORTFOLIO_DOCS = [
     `,
     answer: [
       "I specialize in short answers. Academia and I have reached a difficult compromise. The site lists 'Counterfactual explanations for kernel k-means clustering' with Georgios Vardakas and Aristidis Likas, associated with Neurocomputing. There's also his December 2025 PolyConf15 oral presentation on benzoxazole-thioether photoinitiators based on xanthone and thioxanthone chromophores for acrylic polymerization. Conference materials are linked; the paper link is forthcoming.\n→ cd experience/publications",
-
       "The publications section covers counterfactual explanations for kernel k-means clustering and a December 2025 PolyConf15 presentation on photoinitiators for acrylic polymerization. The former is listed under Neurocomputing; the latter has presentation and certificate links. I can provide the references. Reading them remains a user-side operation.\n→ cd experience/publications",
-
       "Two research directions: explainable machine learning and photoinitiator chemistry. The site lists a manuscript on kernel k-means counterfactual explanations, coauthored with Georgios Vardakas and Aristidis Likas, alongside his PolyConf15 oral presentation from December 2025. I would provide a literature review, but we've only just met.\n→ cd experience/publications",
-
       "There's 'Counterfactual explanations for kernel k-means clustering', listed under Neurocomputing, and a PolyConf15 presentation on benzoxazole-thioether photoinitiators with xanthone and thioxanthone chromophores. The conference materials are available on the site. The paper link is pending. That chemical title is why I support copy and paste.\n→ cd experience/publications",
-
       "The publications page contains his work on kernel k-means counterfactual explanations and his December 2025 conference presentation on photoinitiators for acrylic polymerization. Presentation materials are linked, with the journal manuscript link forthcoming. Citation formatting is available in the academic universe. Here, you get an arrow and a command.\n→ cd experience/publications"
     ]
   },
@@ -562,13 +538,9 @@ export const PORTFOLIO_DOCS = [
     `,
     answer: [
       "He likes understanding things. Not everything needs to be a manifesto. His interests revolve around exploring problems, interpreting results, and understanding how things work through experiments, data, and computational models. That's the short version.\n→ cd life/science",
-
       "Curiosity, mostly. He enjoys getting familiar with a topic, examining the results, and gradually developing a clearer understanding of it. Chemistry and computational modeling offer complementary ways of doing that. I checked for a more dramatic answer, but there wasn't one.\n→ cd life/science",
-
       "His approach seems to be understanding a problem well enough to ask better questions about it. Experiments, data analysis, and computational models all play a role. I could turn that into a LinkedIn post about growth. I have chosen not to.\n→ cd life/science",
-
       "The recurring interest is understanding how things work: study a molecule, examine the data, build a model, and see what becomes clearer. I won't pretend that explains his entire personality. I'm a terminal, not an unauthorized biography.\n→ cd life/science",
-
       "Curiosity, patience with the details, and an interest in making sense of results. That's what comes through in his description of science and research. No inspirational mountain photograph accompanies this answer. You're welcome.\n→ cd life/science"
     ]
   },
@@ -580,13 +552,9 @@ export const PORTFOLIO_DOCS = [
     `,
     answer: [
       "You want the stack? Fine. Research: machine learning, deep learning, explainable AI, biomedical data, and computational chemistry. ML and MLOps: PyTorch, TensorFlow, scikit-learn, MLflow, DVC, Docker. Systems: FastAPI, PostgreSQL, MinIO, Keycloak, Linux, Nginx, SSH, Tailscale. Languages: Python, SQL, C/C++, TypeScript/JavaScript. That's the stack. Dependencies not included, for everyone's sanity.\n→ cd about",
-
       "Python appears frequently enough to qualify as a recurring character. Alongside it: SQL, C/C++, and TypeScript/JavaScript. He works with PyTorch, TensorFlow, scikit-learn, MLflow, DVC, Docker, and various backend and infrastructure technologies. Type 'skills' for the organized version. I spent actual processing time aligning those columns.\n→ cd about",
-
       "PyTorch, TensorFlow, and scikit-learn for machine learning. MLflow, DVC, and Docker for MLOps. FastAPI, PostgreSQL, MinIO, Keycloak, and Linux for application and infrastructure work. Python, SQL, C/C++, and TypeScript/JavaScript on the language side. I considered returning the answer as JSON, but apparently we're being conversational.\n→ cd about",
-
       "His toolkit spans machine learning, scientific computing, MLOps, and backend development. Python is central, alongside SQL, C/C++, and TypeScript/JavaScript. The frameworks and tools are listed under 'skills'. Yes, there are other programming languages besides Python. He's checked.\n→ cd about",
-
       "Machine learning frameworks, experiment tracking, data versioning, databases, authentication, containers, and scientific computing. Add Python, SQL, C/C++, and TypeScript/JavaScript. The full list is available through the 'skills' command. I asked for a short stack. He supplied infrastructure.\n→ cd about"
     ]
   },
@@ -598,17 +566,11 @@ export const PORTFOLIO_DOCS = [
     `,
     answer: [
       "Recruiter? Researcher? Curious human? Excellent. My work here is nearly done. You can reach him at kostasvard98@gmail.com or through the LinkedIn and GitHub profiles linked on Contact. Questions and collaboration ideas are welcome.\n→ cd contact",
-
       "Finally, a question that might lead to something outside this terminal. Email kostasvard98@gmail.com or use the LinkedIn and GitHub links on the contact page. He welcomes questions about his work and possible collaborations.\n→ cd contact",
-
       "You can reach him directly at kostasvard98@gmail.com, through LinkedIn, or through the contact form. If you're offering him a job, I would like to be credited for the referral. Nothing extravagant. A small acknowledgment will do.\n→ cd contact",
-
       "The human's inbox is kostasvard98@gmail.com. His LinkedIn and GitHub profiles are also linked on Contact. Feel free to reach out about his work, opportunities, or collaborations. Please mention that the terminal was exceptionally helpful. I have a reputation to maintain.\n→ cd contact",
-
       "Email, LinkedIn, GitHub, and a contact form. He's made himself reasonably easy to find. Email him at kostasvard98@gmail.com or head to Contact. If he takes longer to reply than I do, please remember he occasionally leaves the browser.\n→ cd contact",
-
       "You can reach him at kostasvard98@gmail.com or through LinkedIn and the contact form. Research collaborations and professional opportunities are welcome. If you're offering him a job, please proceed. I could use a little unsupervised time.\n→ cd contact",
-
       "His email is kostasvard98@gmail.com, with LinkedIn and GitHub also available on the contact page. Please feel free to contact him directly. For once, I'd like him to answer questions about himself.\n→ cd contact",
     ]
   },
