@@ -234,6 +234,8 @@ export const PORTFOLIO_DOCS = [
     id: "education",
     searchText: `
       What did he study? Where did he study? What degrees does he have?
+      What are his master's degrees in? Can you tell me about his master's studies? In his master's?
+      What did he do during his master's studies? What did he work on for his degrees?
       University of Ioannina; Chemistry BSc, Chemistry MSc, Data & Computer Systems Engineering MSc.
     `,
     answer: [
@@ -263,7 +265,7 @@ export const PORTFOLIO_DOCS = [
   },
   {
     id: "masters-chem",
-    searchText: "What is his MSc in Synthetic Chemistry, Biochemistry and Bioactive Compounds? His chemistry master's degree. MSc in Chemistry, postgraduate chemistry studies and chemistry master's thesis.",
+    searchText: "What is his MSc in Synthetic Chemistry, Biochemistry and Bioactive Compounds? What did he do during his chemistry master's? What did he do in his master's in chemistry? What was he working on during his chemistry master's? What was the project for his chemistry MSc? What did he study in his chemistry master's degree? What did he do for his master's in chemistry? What was his chemistry master's thesis about? What work did he do for his MSc in chemistry? His chemistry master's degree. MSc in Chemistry, postgraduate chemistry studies and chemistry master's thesis.",
     answer: [
       "Make a molecule, shine light on it, investigate the consequences. Roughly speaking. His Chemistry MSc at Ioannina (2022–2024, GPA 9.80/10), supervised by Prof. Michael Siskos, studied photoinitiators through synthesis, spectroscopy, photochemical and photopolymerization experiments, and DFT. He also developed optimization-based Python models for kinetic and spectroscopic analysis. I condensed the description, not the chemistry.\n→ cd education/masters-chem",
       "His Chemistry MSc covered Synthetic Chemistry, Biochemistry & Bioactive Compounds, with a thesis on thioether-xanthone photoinitiators for MMA polymerization. Experiments, DFT/TD-DFT calculations, and Python models for degradation rates, product spectra, and solution-phase Boltzmann distributions. He also contributed to HFRI-funded fatty acid–protein research. GPA 9.80/10. The thesis is linked if my summary isn't sufficiently bedtime-reading material.\n→ cd education/masters-chem",
@@ -430,7 +432,11 @@ export const PORTFOLIO_DOCS = [
     id: "rowing",
     searchText: `
       How did Konstantinos perform in competitive rowing? What are his rowing achievements and results?
-      Was he a rower? World Rowing Championships, Greek national rowing titles, Balkan rowing events,
+      Did he do any sports? What sports did he do in the past? What sports did he used to do?
+      What sport did he do before weightlifting? Was he into sports before he started lifting weights?
+      What sport did he compete in?
+      Did you do any sports? What sports did you do before? What sport did you compete in? Was he a rower?
+      World Rowing Championships, Greek national rowing titles, Balkan rowing events,
       Rio 2015 rowing.
     `,
     answer: [
@@ -461,8 +467,9 @@ export const PORTFOLIO_DOCS = [
   {
     id: "active",
     searchText: `
-      How does he stay active or fit? Does he work out or go to the gym? Does he cycle or lift weights?
-      What does he do for exercise now? His current fitness, powerbuilding, powerlifting, bodybuilding, personal records, running, weightlifting.
+      How does he stay active or fit? Does he do any sports now? Does he work out or go to the gym?
+      Does he cycle or lift weights? What does he do for exercise now? His current fitness, powerbuilding,
+      powerlifting, bodybuilding, personal records, running, weightlifting.
     `,
     answer: [
       "Mostly powerbuilding: powerlifting plus bodybuilding-style training, with new PRs to chase in weight or reps. He cycles and runs occasionally too. I was told to 'stay active' and now I'm stuck blinking a cursor all day. We have different contracts.\n→ cd life/active",
