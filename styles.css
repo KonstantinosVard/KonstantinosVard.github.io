@@ -481,11 +481,13 @@ body{overflow-y:scroll}
     #panel-about .about-grid .lede{margin-left:auto;margin-right:auto}
 
   }
-  /* shorter screens (e.g. 1366x768 laptops): drop the portrait, text runs full width,
-     terminal keeps guaranteed space and the input row is never clipped */
+  /* Short screens: keep the portrait visible at a compact size. */
   @media (max-height:780px){
-    #panel-about .about-grid{grid-template-columns:minmax(0,1fr)}
-    #panel-about .portrait{display:none}
+    #panel-about .portrait{display:block}
+    #panel-about .portrait img{width:clamp(100px,18svh,140px)}
+    @media (min-width:981px){
+      #panel-about .about-grid{grid-template-columns:minmax(0,1fr) 160px;gap:1.2rem}
+    }
     #panel-about .about-grid h1{font-size:1.65rem}
     #panel-about .role{font-size:.95rem!important;margin-bottom:.6rem!important}
     #panel-about .lede{font-size:.92rem;line-height:1.55;margin-bottom:.65em}
