@@ -11,3 +11,7 @@ Thumbs.db
 
 # possible temp dir
 temp/
+
+# model finetune dir
+training/
+

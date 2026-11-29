@@ -26,9 +26,9 @@ env.backends.onnx.wasm.numThreads = 1;
 
 // ---- search configuration ----
 // The INT8 file is about 23 MB, substantially smaller than the previous Q4 file.
-const MODEL_ID = "Xenova/all-MiniLM-L6-v2";
+const MODEL_ID = "Xenova/all-MiniLM-L6-v2-finetuned";
 const MODEL_DTYPE = "int8";
-const CONFIDENCE_THRESHOLD = 0.28;
+const CONFIDENCE_THRESHOLD = 0.42;
 const INDEX_BATCH_SIZE = 4;
 
 // Shown when a question is off-topic (nothing about Konstantinos matched well).
@@ -178,7 +178,7 @@ export async function answer(question, onProgress = () => {}) {
     // Short conversational phrases are easily confused by semantic similarity.
     // Use the authored examples, sharing the topic's reply cycle.
     const phrase = normalizePhrase(normalizedQuestion);
-    const directReply = phrase && PORTFOLIO_DOCS.find(doc => doc.askKonstantinos === false &&
+    const directReply = phrase && PORTFOLIO_DOCS.find(doc =>
       doc.searchText.split(/[.!?\n]+/).some(example => normalizePhrase(example) === phrase));
     if (directReply) return pickReply(directReply);
 

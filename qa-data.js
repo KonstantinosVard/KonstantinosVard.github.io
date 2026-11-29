@@ -233,9 +233,8 @@ export const PORTFOLIO_DOCS = [
   {
     id: "education",
     searchText: `
-      Where did he study? Where did he graduate? What is his education? What did he study?
-      What degrees does he have? What is his academic background? His schooling. His studies overall.
-      What is his educational background? Did he go to university? What did he get his degree in.
+      What did he study? Where did he study? What degrees does he have?
+      University of Ioannina; Chemistry BSc, Chemistry MSc, Data & Computer Systems Engineering MSc.
     `,
     answer: [
       "Most people graduate. He seems to have treated it as an iterative process. At the University of Ioannina: BSc in Chemistry (2022), MSc in Chemistry — Synthetic Chemistry, Biochemistry & Bioactive Compounds (2022–2024), and MSc in Data & Computer Systems Engineering, specializing in Data Science and Engineering (2024–2026).\n→ cd education",
@@ -430,8 +429,9 @@ export const PORTFOLIO_DOCS = [
   {
     id: "rowing",
     searchText: `
-      Did he do any sports? Was he an athlete? Tell me about his rowing. Was he a rower?
-      What medals or championships has he won? Did he go to the world championships? Rowing career.
+      How did Konstantinos perform in competitive rowing? What are his rowing achievements and results?
+      Was he a rower? World Rowing Championships, Greek national rowing titles, Balkan rowing events,
+      Rio 2015 rowing.
     `,
     answer: [
       "Yes, medals. No, I'm not polishing them. He started rowing at 12, following his father Thomas Vardakas, and competed for about a decade: 17 Greek national golds, 6 silvers, 2 bronzes, Balkan podium finishes, and 4th at the 2015 Worlds in Rio. The results table and World Rowing link can handle the rest.\n→ cd life/rowing",
@@ -444,8 +444,8 @@ export const PORTFOLIO_DOCS = [
   {
     id: "science-passion",
     searchText: `
-      Why did he choose chemistry? Why did he get into data science? What drew him to science?
-      What sparked his interest in research? What motivates him about science. Why does he love data.
+      Why did he choose chemistry? What motivates his interest in research?
+      Scientific curiosity; understanding how molecules behave and how computational models explain results.
     `,
     answer: [
       "Some people see a result and move on. He apparently considers that the beginning of the problem. He enjoys understanding how molecules behave, what drives their behavior, and whether that knowledge can support predictions. That's also what draws him to data and computational modeling.\n→ cd life/science",
