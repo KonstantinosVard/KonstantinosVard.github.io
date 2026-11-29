@@ -493,7 +493,7 @@ if (document.fonts) {
             prepareBot().catch(error => console.warn("Chatbot preparation failed:", error));
           }
           const message = waitingMessages[Math.floor(Math.random() * waitingMessages.length)];
-          typeOut(`${message} (≈${botPreparation.readiness}% ready)\nYou can use commands in the meantime. Ask your question again when the chatbot is ready.`, undefined, true);
+          typeOut(`${message} (≈${botPreparation.readiness}% ready)\nYou can use commands in the meantime. Ask your question again when the chatbot is ready.`);
           return;
         }
 
