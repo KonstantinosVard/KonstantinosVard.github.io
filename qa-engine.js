@@ -148,12 +148,26 @@ export function getSemanticIndex(onProgress) {
   return semanticIndexPromise;
 }
 
-// Each pool advances independently and starts over when the page is reloaded.
-const replyPositions = new WeakMap();
+// Each pool gets a shuffled bag of reply indices. Every reply is used once
+// before the bag is shuffled again, and a fresh page load gets a fresh order.
+const replyIndices = new WeakMap();
+
+function shuffledIndices(length) {
+  const indices = Array.from({ length }, (_, index) => index);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  return indices;
+}
 
 function nextReply(pool) {
-  const index = replyPositions.get(pool) ?? 0;
-  replyPositions.set(pool, (index + 1) % pool.length);
+  let indices = replyIndices.get(pool);
+  if (!indices || indices.length === 0) {
+    indices = shuffledIndices(pool.length);
+  }
+  const index = indices.pop();
+  replyIndices.set(pool, indices);
   return pool[index];
 }
 
