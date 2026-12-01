@@ -349,13 +349,16 @@ if (document.fonts) {
 
     let typing = false, finishTyping = null;
     let cancelPendingAnswer = null;
-    function typeOut(text, done) {
+    function typeOut(text, done, fromBot = false) {
       typing = true;
-      const line = print("", "sys");
+      const marker = fromBot
+        ? '<span class="bot-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5v2M8 2.5h4"/><rect x="4" y="5" width="12" height="11" rx="3"/><circle cx="8" cy="9.5" r=".7" fill="currentColor" stroke="none"/><circle cx="12" cy="9.5" r=".7" fill="currentColor" stroke="none"/><path d="M8 12.5h4"/></svg></span>'
+        : "";
+      const line = print("", fromBot ? "sys bot" : "sys");
       let i = 0, timer = null;
       const finish = () => {
         clearTimeout(timer);
-        line.innerHTML = linkify(text);
+        line.innerHTML = marker + linkify(text);
         termBody.scrollTop = termBody.scrollHeight;
         typing = false; finishTyping = null;
         done && done();
@@ -365,7 +368,7 @@ if (document.fonts) {
         // Reveal a few whole words at a steady pace, like streamed chat output.
         const chunk = text.slice(i).match(/^(?:\s*\S+){1}\s*/u)?.[0] || text.slice(i);
         i += chunk.length;
-        line.innerHTML = linkify(text.slice(0, i)) +
+        line.innerHTML = marker + linkify(text.slice(0, i)) +
           (i < text.length ? '<span class="stream-cursor" aria-hidden="true"></span>' : "");
         termBody.scrollTop = termBody.scrollHeight;
         if (i < text.length) timer = setTimeout(step, 40);
@@ -557,7 +560,7 @@ if (document.fonts) {
             termRow.removeAttribute("aria-busy");
             termRow.style.opacity = "";
             termInput.focus();
-          });
+          }, true);
         } catch (error) {
           if (cancelled) return;
           window.clearInterval(thinkingTimer);
@@ -576,7 +579,9 @@ if (document.fonts) {
           typeOut(
             "The chatbot couldn't finish that reply.\n" +
             "Technical detail: " + detail + "\n" +
-            "The commands ls, cd, pwd and cat still work normally."
+            "The commands ls, cd, pwd and cat still work normally.",
+            undefined,
+            true
           );
         } finally {
           window.clearInterval(thinkingTimer);
